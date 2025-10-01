@@ -17,21 +17,21 @@ build:
   stage: build
   script:
     - cd ./preparation && mvn --batch-mode --errors --fail-at-end --show-version clean compile
-    - cd ./withdrawal && mvn --batch-mode --errors --fail-at-end --show-version clean compile
+    - cd ../withdrawal && mvn --batch-mode --errors --fail-at-end --show-version clean compile
 
 test:
   stage: test
   script:
-    - cd ./preparation && mvn --batch-mode --errors --fail-at-end --show-version test
-    - cd ./withdrawal && mvn --batch-mode --errors --fail-at-end --show-version test
+    - cd ../preparation && mvn --batch-mode --errors --fail-at-end --show-version test
+    - cd ../withdrawal && mvn --batch-mode --errors --fail-at-end --show-version test
 
 package:
   stage: package
   script:
-    - cd ./preparation && mvn --batch-mode --errors --fail-at-end --show-version package
-    - cd ./withdrawal && mvn --batch-mode --errors --fail-at-end --show-version package
+    - cd ../preparation && mvn --batch-mode --errors --fail-at-end --show-version package
+    - cd ../withdrawal && mvn --batch-mode --errors --fail-at-end --show-version package
 
   artifacts:
     paths:
-      - preparation/target/*.jar
-      - withdrawal/target/*.jar
+      - ../preparation/target/*.jar
+      - ../withdrawal/target/*.jar
