@@ -1,6 +1,18 @@
 -- =========================================================
---  BASE PREPARATION
+--  BASE PREPARATION (rôles: ADMIN | EMPLOYEE)
 -- =========================================================
+
+-- =========================
+-- UTILISATEURS (admin/employee)
+-- =========================
+CREATE TABLE IF NOT EXISTS user_info (
+                                      id        BIGSERIAL PRIMARY KEY,
+                                      name      TEXT NOT NULL,
+                                      login     TEXT NOT NULL UNIQUE,                           -- email/identifiant
+                                      password  TEXT NOT NULL,                                  -- stocker un hash
+                                      role      TEXT NOT NULL CHECK (role IN ('ADMIN','EMPLOYEE')),
+                                      active    BOOLEAN NOT NULL DEFAULT TRUE
+);
 
 -- =========================
 -- PRODUITS
@@ -40,16 +52,6 @@ CREATE TABLE IF NOT EXISTS locker (
 );
 
 -- =========================
--- EMPLOYES
--- =========================
-CREATE TABLE IF NOT EXISTS employee (
-                                        id BIGSERIAL PRIMARY KEY,
-                                        login TEXT NOT NULL UNIQUE,
-                                        password_hash TEXT NOT NULL,
-                                        active BOOLEAN NOT NULL DEFAULT TRUE
-);
-
--- =========================
 -- COMMANDES ET LIGNES
 -- =========================
 CREATE TABLE IF NOT EXISTS customer_order (
@@ -76,7 +78,7 @@ CREATE TABLE IF NOT EXISTS order_line (
 CREATE TABLE IF NOT EXISTS order_prep_session (
                                                   id BIGSERIAL PRIMARY KEY,
                                                   order_id    BIGINT NOT NULL REFERENCES customer_order(id) ON DELETE CASCADE,
-                                                  employee_id BIGINT NOT NULL REFERENCES employee(id),
+                                                  employee_id BIGINT NOT NULL REFERENCES "user"(id),        -- rôle EMPLOYEE attendu côté app
                                                   started_at  TIMESTAMP NOT NULL DEFAULT now(),
                                                   ended_at    TIMESTAMP
 );
@@ -101,7 +103,7 @@ CREATE TABLE IF NOT EXISTS locker_assignment (
                                                  locker_id BIGINT NOT NULL REFERENCES locker(id) ON DELETE RESTRICT,
                                                  order_id  BIGINT NOT NULL REFERENCES customer_order(id) ON DELETE CASCADE,
                                                  prep_session_id BIGINT REFERENCES order_prep_session(id),
-                                                 employee_id BIGINT REFERENCES employee(id),
+                                                 employee_id BIGINT REFERENCES "user"(id),                 -- aligné sur la session côté app
                                                  temp TEXT NOT NULL CHECK (temp IN ('courant','frais','surgelés')),
                                                  qty_in INT NOT NULL DEFAULT 0 CHECK (qty_in >= 0),
                                                  started_at TIMESTAMP NOT NULL DEFAULT now(),
@@ -127,7 +129,5 @@ CREATE TABLE IF NOT EXISTS picking_aisle_status (
                                                     aisle CHAR(1) PRIMARY KEY,
                                                     status TEXT NOT NULL CHECK (status IN ('IN_PROGRESS','DONE')),
                                                     updated_at TIMESTAMP NOT NULL DEFAULT now(),
-                                                    updated_by BIGINT REFERENCES employee(id)
+                                                    updated_by BIGINT REFERENCES "user"(id)                   -- ADMIN/EMPLOYEE
 );
-
--- =========================
