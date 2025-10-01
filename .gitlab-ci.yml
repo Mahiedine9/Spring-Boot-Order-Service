@@ -1,0 +1,37 @@
+image: maven:3.9.6-eclipse-temurin-21
+
+stages:
+  - build
+  - test
+  - package
+
+cache:
+  key: maven
+  paths:
+    - .m2/repository
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+
+build:
+  stage: build
+  script:
+    - cd preparation && mvn --batch-mode --errors --fail-at-end --show-version clean compile
+    - cd withdrawal && mvn --batch-mode --errors --fail-at-end --show-version clean compile
+
+test:
+  stage: test
+  script:
+    - cd preparation && mvn --batch-mode --errors --fail-at-end --show-version test
+    - cd withdrawal && mvn --batch-mode --errors --fail-at-end --show-version test
+
+package:
+  stage: package
+  script:
+    - cd preparation && mvn --batch-mode --errors --fail-at-end --show-version package
+    - cd withdrawal && mvn --batch-mode --errors --fail-at-end --show-version package
+
+  artifacts:
+    paths:
+      - preparation/target/*.jar
+      - withdrawal/target/*.jar
