@@ -27,15 +27,9 @@ public class InMemoryProductRepository implements ProductRepository {
 
     @Override
     public void save(Product product) {
-        // Remove old location mapping if changing location
         product.getLocation().ifPresent(productsByLocation::remove);
 
         productsByCode.put(product.getCode(), product);
         product.getLocation().ifPresent(loc -> productsByLocation.put(loc, product));
-    }
-
-    // For testing or initialization
-    public void addProduct(Product product) {
-        productsByCode.put(product.getCode(), product);
     }
 }

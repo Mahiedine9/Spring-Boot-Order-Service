@@ -19,4 +19,8 @@ public class Product {
     public Optional<Location> getLocation() {
         return Optional.ofNullable(location);
     }
+
+    public static Product from(String code, String name) {
+        return new Product(code, name);
+    }
 }

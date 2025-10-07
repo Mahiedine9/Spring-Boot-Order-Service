@@ -1,6 +1,12 @@
 package com.ordermanagement.preparation.domain;
 
+import java.util.Objects;
+
 public enum Role {
     ADMIN,
-    EMPLOYEE
+    EMPLOYEE;
+
+    public boolean isAdmin() {
+        return Objects.equals(ADMIN, this);
+    }
 }
