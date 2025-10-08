@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 
 
 @Entity
-@Table(name = "docks")
+@Table(name = "dock")
 
 @Data
 @NoArgsConstructor
