@@ -1,0 +1,59 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: psql-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./script/sql/init_schema.sql:/docker-entrypoint-initdb.d/init_schema.sql:ro
+#      - ./script/sql/base_preparation.sql:/docker-entrypoint-initdb.d/base_preparation.sql:ro
+#      - ./script/sql/base_withdrawal.sql:/docker-entrypoint-initdb.d/base_withdrawal.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  preparation:
+    build:
+      context: .
+      dockerfile: preparation/Dockerfile
+    container_name: svc-preparation
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/preparation_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_JPA_HIBERNATE_DDL_AUTO: none
+      SPRING_SQL_INIT_MODE: never
+      SERVER_PORT: 8081
+    ports:
+      - "8081:8081"
+
+  withdrawal:
+    build:
+      context: .
+      dockerfile: withdrawal/Dockerfile
+    container_name: svc-withdrawal
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/withdrawal_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_JPA_HIBERNATE_DDL_AUTO: none
+      SPRING_SQL_INIT_MODE: never
+      SERVER_PORT: 8082
+    ports:
+      - "8082:8082"
+
+volumes:
+  db_data:
