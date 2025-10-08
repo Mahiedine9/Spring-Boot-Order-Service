@@ -1,8 +1,10 @@
 package com.ordermanagement.preparation.features.steps;
 
 import com.ordermanagement.preparation.application.ProductService;
+import com.ordermanagement.preparation.domain.exception.ProductServiceException;
 import com.ordermanagement.preparation.domain.model.Location;
 import com.ordermanagement.preparation.domain.model.Product;
+import com.ordermanagement.preparation.domain.model.ProductCode;
 import com.ordermanagement.preparation.domain.model.User;
 import com.ordermanagement.preparation.domain.port.ProductRepository;
 import com.ordermanagement.preparation.infra.InMemoryUserRepository;
@@ -50,7 +52,7 @@ public class ProductLocationSpec {
 
     @Étantdonné("un produit {string} existe dans le catalogue")
     public void produit_existe_dans_le_catalogue(String productCode) {
-        when(productRepository.findByCode(productCode))
+        when(productRepository.findByCode(ProductCode.from(productCode)))
                 .thenReturn(Optional.of(Product.from(productCode, "Produit " + productCode)));
     }
 
@@ -82,7 +84,7 @@ public class ProductLocationSpec {
         User user = userRepository.findByUsername(username).orElseThrow();
         Location location = Location.from(productLocation);
         try {
-            productService.assignLocationToProduct(user, productCode, location);
+            productService.assignLocationToProduct(user, ProductCode.from(productCode), location);
         } catch (Throwable e) {
             throwable = e;
         }
@@ -92,10 +94,12 @@ public class ProductLocationSpec {
     public void produit_apour_emplacement(String productCode, String productLocation) {
         Location location = Location.from(productLocation);
 
-        verify(productRepository).save(argThat(saved ->
-                saved.getCode().equals(productCode)
-                        && saved.getLocation().isPresent()
-                        && saved.getLocation().get().equals(location)
+        verify(productRepository).save(argThat(catalog ->
+                catalog.getProducts().stream().anyMatch(product ->
+                        product.getCode().equals(productCode)
+                                && product.getLocation().isPresent()
+                                && product.getLocation().get().equals(location)
+                )
         ));
     }
 
@@ -126,7 +130,7 @@ public class ProductLocationSpec {
     public void l_assignation_de_lemplacement_est_rejetee() {
         assertThat(throwable)
                 .isNotNull()
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(ProductServiceException.class);
         Mockito.verify(productRepository, times(0)).save(Mockito.any());
     }
 }
