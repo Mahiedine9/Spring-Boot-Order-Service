@@ -13,6 +13,8 @@ public class Location {
     private final Aisle aisle;
     private final Shelf shelf;
 
+    public static final Location EMPTY = new Location(null, null);
+
     public static Location of(Aisle aisle, Shelf shelf) {
         return new Location(aisle, shelf);
     }

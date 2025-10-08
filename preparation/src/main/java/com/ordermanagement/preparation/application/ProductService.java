@@ -21,28 +21,52 @@ public class ProductService {
                                         ProductCode productCode,
                                         Location productLocation) {
 
-        if (!user.getRole().isAdmin()) {
-            throw ProductServiceException.unauthorizedAccess();
-        }
+        validateAdmin(user);
+        ensureLocationIsFree(productLocation);
 
-        productRepository.findByLocation(productLocation).ifPresent(existingProduct -> {
-            throw ProductServiceException.locationOccupied(formatLocation(productLocation), existingProduct.getCode());
-        });
-
-        Product product = productRepository.findByCode(productCode)
-                .orElseThrow(() -> ProductServiceException.productNotFound(productCode));
-
+        Product product = findExistingProduct(productCode);
         product.setLocation(productLocation);
 
-        ProductCatalog catalog = ProductCatalog.with(Set.of(product));
-
-        productRepository.save(catalog);
+        updateCatalogWith(product);
     }
 
-    private Set<Product> findProductsWithoutLocation() {
+    public Set<Product> findProductsWithoutLocation() {
         return productRepository.get().getProducts().stream()
                 .filter(product -> product.getLocation().isEmpty())
                 .collect(Collectors.toSet());
+    }
+
+    public Set<Product> findAllProducts() {
+        return productRepository.get().getProducts();
+    }
+
+    private void validateAdmin(User user) {
+        if (!user.getRole().isAdmin()) {
+            throw ProductServiceException.unauthorizedAccess();
+        }
+    }
+
+    private void ensureLocationIsFree(Location productLocation) {
+        productRepository.findByLocation(productLocation).ifPresent(existingProduct -> {
+            throw ProductServiceException.locationOccupied(formatLocation(productLocation), existingProduct.getCode());
+        });
+    }
+
+    private Product findExistingProduct(ProductCode productCode) {
+        return productRepository.findByCode(productCode)
+                .orElseThrow(() -> ProductServiceException.productNotFound(productCode));
+    }
+
+    private void updateCatalogWith(Product updatedProduct) {
+        ProductCatalog currentCatalog = productRepository.get();
+
+        Set<Product> updatedProducts = currentCatalog.getProducts().stream()
+                .map(existing -> existing.getCode().equals(updatedProduct.getCode())
+                        ? updatedProduct
+                        : existing)
+                .collect(Collectors.toSet());
+
+        productRepository.save(ProductCatalog.with(updatedProducts));
     }
 
     private String formatLocation(Location location) {

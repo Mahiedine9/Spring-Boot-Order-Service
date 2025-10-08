@@ -17,7 +17,7 @@ Fonctionnalité: : Gestion des emplacements des produits
     Alors l'assignation de l'emplacement est rejetée
     Et le message d'erreur indique que l'emplacement "A12" est déjà occupé par le produit "P783"
 
-  Scénario: Un utilisateur standard tente d'assigner un emplacement à un produit
+  Scénario: Un utilisateur standard assigne un emplacement à un produit
     Étant donné un employé "user1" existe dans le système
     Et un produit "P002" existe dans le catalogue
     Et que l'emplacement "B05" est libre

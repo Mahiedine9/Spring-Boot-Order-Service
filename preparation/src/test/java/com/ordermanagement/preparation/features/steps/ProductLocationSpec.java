@@ -17,9 +17,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import java.util.Optional;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.argThat;
 import static org.mockito.Mockito.atMostOnce;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -94,13 +94,11 @@ public class ProductLocationSpec {
     public void produit_apour_emplacement(String productCode, String productLocation) {
         Location location = Location.from(productLocation);
 
-        verify(productRepository).save(argThat(catalog ->
-                catalog.getProducts().stream().anyMatch(product ->
-                        product.getCode().equals(productCode)
-                                && product.getLocation().isPresent()
-                                && product.getLocation().get().equals(location)
-                )
-        ));
+        Product product = productRepository.findByCode(ProductCode.from(productCode))
+                .orElseThrow();
+
+        assertTrue(product.getLocation().isPresent());
+        assertEquals(location, product.getLocation().get());
     }
 
     @Alors("aucun autre produit n'occupe l'emplacement {string}")

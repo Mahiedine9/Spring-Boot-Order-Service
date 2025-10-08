@@ -21,6 +21,6 @@ public class ProductServiceException extends RuntimeException {
     }
 
     public static ProductServiceException productNotFound(ProductCode productCode) {
-      return new ProductServiceException(PRODUCT_NOT_FOUND.formatted(productCode));
+      return new ProductServiceException(PRODUCT_NOT_FOUND.formatted(productCode.getValue()));
     }
   }
