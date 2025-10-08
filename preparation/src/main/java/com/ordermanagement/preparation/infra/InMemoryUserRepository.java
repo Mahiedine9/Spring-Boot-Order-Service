@@ -1,6 +1,6 @@
 package com.ordermanagement.preparation.infra;
 
-import com.ordermanagement.preparation.domain.User;
+import com.ordermanagement.preparation.domain.model.User;
 import org.springframework.stereotype.Repository;
 
 import java.util.HashMap;

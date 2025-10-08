@@ -1,4 +1,4 @@
-package com.ordermanagement.preparation.domain;
+package com.ordermanagement.preparation.domain.model;
 
 import lombok.Getter;
 import lombok.ToString;

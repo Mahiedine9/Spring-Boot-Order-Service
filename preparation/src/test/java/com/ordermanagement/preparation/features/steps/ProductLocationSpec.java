@@ -1,9 +1,9 @@
 package com.ordermanagement.preparation.features.steps;
 
 import com.ordermanagement.preparation.application.ProductService;
-import com.ordermanagement.preparation.domain.Location;
-import com.ordermanagement.preparation.domain.Product;
-import com.ordermanagement.preparation.domain.User;
+import com.ordermanagement.preparation.domain.model.Location;
+import com.ordermanagement.preparation.domain.model.Product;
+import com.ordermanagement.preparation.domain.model.User;
 import com.ordermanagement.preparation.domain.port.ProductRepository;
 import com.ordermanagement.preparation.infra.InMemoryUserRepository;
 import io.cucumber.java.fr.Alors;
@@ -61,18 +61,18 @@ public class ProductLocationSpec {
     }
 
     @Étantdonné("l'emplacement {string} est occupé par le produit {string}")
-    public void emplacement_occupe_par_le_produit(String locStr, String code) {
-        Location loc = Location.from(locStr);
+    public void emplacement_occupe_par_le_produit(String productLocation, String productCode) {
+        Location loc = Location.from(productLocation);
         when(productRepository.findByLocation(loc)).thenReturn(
                 Optional.of(
-                        Product.from(code, "Produit P123")
+                        Product.from(productCode, "Produit" + productCode)
                 ));
     }
 
     @Étantdonné("l'emplacement {string} est déjà assigné au produit {string}")
-    public void emplacement_deja_assigne_au_produit(String locStr, String code) {
-        Location loc = Location.from(locStr);
-        Product product = new Product(code, "Produit " + code);
+    public void emplacement_deja_assigne_au_produit(String productLocation, String productCode) {
+        Location loc = Location.from(productLocation);
+        Product product = Product.from(productCode, "Produit" + productCode);
         product.setLocation(loc);
         when(productRepository.findByLocation(loc)).thenReturn(Optional.of(product));
     }

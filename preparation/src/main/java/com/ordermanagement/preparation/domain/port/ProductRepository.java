@@ -1,7 +1,7 @@
 package com.ordermanagement.preparation.domain.port;
 
-import com.ordermanagement.preparation.domain.Location;
-import com.ordermanagement.preparation.domain.Product;
+import com.ordermanagement.preparation.domain.model.Location;
+import com.ordermanagement.preparation.domain.model.Product;
 
 import java.util.Optional;
 
