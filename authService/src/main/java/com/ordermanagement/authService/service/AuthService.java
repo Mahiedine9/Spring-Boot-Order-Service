@@ -1,5 +1,8 @@
 package com.ordermanagement.authService.service;
 
+import com.ordermanagement.authService.model.form.LoginForm;
+import com.ordermanagement.authService.model.form.RegisterForm;
+
 public interface AuthService {
 
     /**
@@ -12,9 +15,10 @@ public interface AuthService {
 
     /**
      * Login a user with a username and a password
-     * @param username the username of the user
-     * @param password the password of the user
+     * @param loginForm the login form
      * @return a token represented as a string if the user is authenticated, null otherwise
      */
-    String login(String username, String password);
+    String login(LoginForm loginForm);
+
+    String register(RegisterForm registerForm);
 }

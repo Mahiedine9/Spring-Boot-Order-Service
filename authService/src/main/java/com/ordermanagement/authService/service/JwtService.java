@@ -1,5 +1,6 @@
 package com.ordermanagement.authService.service;
 
+import com.ordermanagement.authService.model.enums.Role;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwsHeader;
@@ -29,14 +30,14 @@ public class JwtService {
      * @param authentication the authentication to generate the token from
      * @return A string representing the generated token
      */
-    public String generateToken(Authentication authentication) {
+    public String generateToken(Authentication authentication, Role role) {
         Instant now = Instant.now();
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .issuer("self")
                 .issuedAt(now)
                 .expiresAt(now.plus(1, ChronoUnit.HOURS)) //1 hour expiration
                 .subject(authentication.getName())
-                //.claim("role", role.getRoleName())
+                .claim("role", role.name())
                 .build();
         JwtEncoderParameters jwtEncoderParameters = JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(), claims);
         return this.jwtEncoder.encode(jwtEncoderParameters).getTokenValue();

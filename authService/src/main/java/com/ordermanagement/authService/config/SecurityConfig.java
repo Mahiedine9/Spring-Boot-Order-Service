@@ -20,6 +20,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
+import javax.crypto.spec.SecretKeySpec;
 import java.util.Base64;
 
 /**
@@ -33,14 +34,15 @@ public class SecurityConfig {
      */
     private final SecretKey jwtSecretKey;
 
+    private static final String STATIC_SECRET = "9v5YwK3Y7WqJ1GvQ9sO4G5l6K2r5bA8yE7p9Q0dI8Hk=";
+
     /**
      * Constructor for the SecurityConfig class
      * @throws Exception if the key generator cannot be initialized
      */
     public SecurityConfig() throws Exception {
-        KeyGenerator keyGenerator = KeyGenerator.getInstance("HmacSHA256");
-        keyGenerator.init(256); // 256-bit key
-        this.jwtSecretKey = keyGenerator.generateKey();
+        byte[] decodedKey = Base64.getDecoder().decode(STATIC_SECRET);
+        this.jwtSecretKey = new SecretKeySpec(decodedKey, 0, decodedKey.length, "HmacSHA256");;
     }
 
     /**
@@ -59,10 +61,10 @@ public class SecurityConfig {
                 )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/users/register", "/users/login").permitAll()
+                        .requestMatchers("/register", "/login").permitAll()
                         .requestMatchers("/hello/**").hasAnyRole("USER", "ADMIN")
                         .anyRequest().authenticated())
-                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
+                //.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
 

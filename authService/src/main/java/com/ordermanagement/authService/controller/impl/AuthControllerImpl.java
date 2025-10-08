@@ -3,6 +3,7 @@ package com.ordermanagement.authService.controller.impl;
 import com.ordermanagement.authService.controller.AuthController;
 import com.ordermanagement.authService.model.entity.Employee;
 import com.ordermanagement.authService.model.form.LoginForm;
+import com.ordermanagement.authService.model.form.RegisterForm;
 import com.ordermanagement.authService.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
@@ -21,9 +22,9 @@ public class AuthControllerImpl implements AuthController {
     private final AuthService authService;
 
     @Override
-    public ResponseEntity<?> loginUser(@RequestBody LoginForm login) {
-        log.info("Logging in user with username: {}", login.getUsername());
-        String token = authService.login(login.getUsername(), login.getPassword());
+    public ResponseEntity<?> loginEmployee(@RequestBody LoginForm loginForm) {
+        log.info("Logging in user with username: {}", loginForm.getUsername());
+        String token = authService.login(loginForm);
         if (token != null) {
             log.info("User logged in successfully");
             return ResponseEntity.ok(token);
@@ -31,5 +32,10 @@ public class AuthControllerImpl implements AuthController {
             log.warn("Invalid credentials");
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(new Exception("Invalid credentials"));
         }
+    }
+
+    @Override
+    public ResponseEntity<String> registerEmployee(RegisterForm registerForm) {
+        return  ResponseEntity.status(HttpStatus.CREATED).body(authService.register(registerForm));
     }
 }

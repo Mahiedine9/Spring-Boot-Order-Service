@@ -1,8 +1,7 @@
 package com.ordermanagement.authService.model.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import com.ordermanagement.authService.model.enums.Role;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -15,9 +14,13 @@ import lombok.NoArgsConstructor;
 public class Employee {
 
     @Id
-    private int employeeId;
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long employeeId;
 
     private String employeeName;
 
     private String password;
+
+    @Enumerated(EnumType.STRING)
+    private Role role;
 }
