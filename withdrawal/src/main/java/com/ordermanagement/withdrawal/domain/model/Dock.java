@@ -1,55 +1,22 @@
 package com.ordermanagement.withdrawal.domain.model;
 
-import jakarta.persistence.*;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
-
-
-@Entity
-@Table(name = "dock")
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class Dock {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    @NotNull
-    @Min(value = 1)
-    @Max(value = 30)
-    @Column(name = "number", nullable = false, unique = true)
     private Integer number;
-
-    @NotNull
-    @Column(name = "x", nullable = false)
     private Integer x;
-
-    @NotNull
-    @Column(name = "y", nullable = false)
     private Integer y;
-
-    @NotNull
-    @Min(value = 1)
-    @Column(name = "length", nullable = false)
     private Integer length;
-
-    @NotNull
-    @Min(value = 1)
-    @Column(name = "width", nullable = false)
     private Integer width;
+    private Boolean available;
 
-    @Column(name = "available", nullable = false)
-    private Boolean available = true;
-
-    
     public Dock(Integer number, Integer x, Integer y, Integer length, Integer width) {
         this.number = number;
         this.x = x;
@@ -59,23 +26,30 @@ public class Dock {
         this.available = true;
     }
 
-    
     public void occupy() {
+        if (!this.available) {
+            throw new IllegalStateException("Le quai " + number + " est déjà occupé");
+        }
         this.available = false;
     }
 
-    
     public void release() {
+        if (this.available) {
+            throw new IllegalStateException("Le quai " + number + " est déjà disponible");
+        }
         this.available = true;
     }
 
-   
     public boolean isAvailable() {
         return this.available;
     }
 
-
     public boolean isValidNumber() {
         return this.number != null && this.number >= 1 && this.number <= 30;
+    }
+
+    public boolean hasValidDimensions() {
+        return this.length != null && this.length > 0 
+            && this.width != null && this.width > 0;
     }
 }
