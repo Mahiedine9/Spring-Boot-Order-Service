@@ -1,25 +1,49 @@
 package com.ordermanagement.withdrawal.domain.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import lombok.*;
 
-
-
-@Entity
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class User {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
 
-    
-    private String name;
+    private Long id;
+    private String customerNo;
     private String login;
     private String password;
+    private String name;
+    private UserRole role;
+    
+    @Builder.Default
+    private Boolean active = true;
 
-    private String role;
+    public boolean isActive() {
+        return active != null && active;
+    }
 
-    //TODO: Add other fields and methods
+    public void activate() {
+        this.active = true;
+    }
 
+    public void deactivate() {
+        this.active = false;
+    }
+
+    public boolean isClient() {
+        return role == UserRole.CLIENT;
+    }
+
+    public boolean isEmployee() {
+        return role == UserRole.EMPLOYEE;
+    }
+
+    public boolean isAdmin() {
+        return role == UserRole.ADMIN;
+    }
+
+    public boolean hasRole(UserRole requiredRole) {
+        return this.role == requiredRole;
+    }
 }
