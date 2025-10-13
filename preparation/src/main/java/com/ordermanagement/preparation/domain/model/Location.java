@@ -1,19 +1,8 @@
 package com.ordermanagement.preparation.domain.model;
 
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.ToString;
+public record Location(Aisle aisle, Shelf shelf) {
 
-@Getter
-@ToString
-@EqualsAndHashCode
-@RequiredArgsConstructor
-public class Location {
-    private final Aisle aisle;
-    private final Shelf shelf;
-
-    public static final Location EMPTY = new Location(null, null);
+    public static final Location UNASSIGNED = new Location(null, null);
 
     public static Location of(Aisle aisle, Shelf shelf) {
         return new Location(aisle, shelf);
