@@ -51,9 +51,9 @@ public class ProductLocationSpec {
     }
 
     @Étantdonné("un produit {string} existe dans le catalogue")
-    public void produit_existe_dans_le_catalogue(String productCode) {
+    public void produit_existe_dans_le_catalogue(String productCode) { // TODO Cucumber mapper
         when(productRepository.findByCode(ProductCode.from(productCode)))
-                .thenReturn(Optional.of(Product.from(productCode, "Produit " + productCode)));
+                .thenReturn(Optional.of(Product.from(ProductCode.from(productCode), "Produit " + productCode)));
     }
 
     @Étantdonné("l'emplacement {string} est libre")
@@ -63,18 +63,18 @@ public class ProductLocationSpec {
     }
 
     @Étantdonné("l'emplacement {string} est occupé par le produit {string}")
-    public void emplacement_occupe_par_le_produit(String productLocation, String productCode) {
+    public void emplacement_occupe_par_le_produit(String productLocation, String productCode) { // TODO Cucumber mapper
         Location loc = Location.from(productLocation);
         when(productRepository.findByLocation(loc)).thenReturn(
                 Optional.of(
-                        Product.from(productCode, "Produit" + productCode)
+                        Product.from(ProductCode.from(productCode), "Produit" + productCode)
                 ));
     }
 
     @Étantdonné("l'emplacement {string} est déjà assigné au produit {string}")
-    public void emplacement_deja_assigne_au_produit(String productLocation, String productCode) {
+    public void emplacement_deja_assigne_au_produit(String productLocation, String productCode) { // TODO Cucumber mapper
         Location loc = Location.from(productLocation);
-        Product product = Product.from(productCode, "Produit" + productCode);
+        Product product = Product.from(ProductCode.from(productCode), "Produit" + productCode);
         product.setLocation(loc);
         when(productRepository.findByLocation(loc)).thenReturn(Optional.of(product));
     }

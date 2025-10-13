@@ -12,15 +12,17 @@ import java.util.Optional;
 @EqualsAndHashCode
 @RequiredArgsConstructor
 public class Product {
-    private final String code;
-    private final String name;
+
+    private final ProductCode code;
     private Location location;
+
+    private final String name; // TODO : is it really needed?
 
     public Optional<Location> getLocation() {
         return Optional.ofNullable(location);
     }
 
-    public static Product from(String code, String name) {
+    public static Product from(ProductCode code, String name) {
         return new Product(code, name);
     }
 }
