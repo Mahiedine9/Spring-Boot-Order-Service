@@ -11,7 +11,7 @@ public interface AuthService {
      * @param password the password of the user
      * @return true if the user is authenticated, false otherwise
      */
-    boolean authenticate(String username, String password);
+    boolean authenticate(String login, String password);
 
     /**
      * Login a user with a username and a password

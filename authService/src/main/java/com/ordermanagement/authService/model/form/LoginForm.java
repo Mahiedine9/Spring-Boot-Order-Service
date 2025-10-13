@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class LoginForm {
 
-    private String username;
+    private String login;
 
     private String password;
 }

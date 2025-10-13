@@ -22,7 +22,7 @@ public class AuthControllerImpl implements AuthController {
 
     @Override
     public ResponseEntity<?> loginEmployee(@RequestBody LoginForm loginForm) {
-        log.info("Logging in user with username: {}", loginForm.getUsername());
+        log.info("Logging in user with login: {}", loginForm.getLogin());
         String token = authService.login(loginForm);
         if (token != null) {
             log.info("User logged in successfully");

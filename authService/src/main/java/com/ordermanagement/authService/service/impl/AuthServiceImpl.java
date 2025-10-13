@@ -35,16 +35,16 @@ public class AuthServiceImpl implements AuthService {
     private final BCryptPasswordEncoder passwordEncoder;
 
     @Override
-    public boolean authenticate(String username, String password) {
-        Optional<Employee> employee = employeeRepository.findByEmployeeName(username);
+    public boolean authenticate(String login, String password) {
+        Optional<Employee> employee = employeeRepository.findByLogin(login);
         return employee.isPresent() && passwordEncoder.matches(password, employee.get().getPassword());
     }
 
     @Override
     public String login(LoginForm loginForm) {
-        if (authenticate(loginForm.getUsername(), loginForm.getPassword())) {
-            Authentication authentication = new UsernamePasswordAuthenticationToken(loginForm.getUsername(), null, List.of());
-            Optional<Employee> employee = employeeRepository.findByEmployeeName(loginForm.getUsername());
+        if (authenticate(loginForm.getLogin(), loginForm.getPassword())) {
+            Authentication authentication = new UsernamePasswordAuthenticationToken(loginForm.getLogin(), null, List.of());
+            Optional<Employee> employee = employeeRepository.findByLogin(loginForm.getLogin());
             if (employee.isPresent()) {
                 return jwtService.generateToken(authentication, employee.get().getRole());
             }
@@ -54,7 +54,13 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public String register(RegisterForm registerForm) {
-        Employee employee = new Employee(null, registerForm.getEmployeeName(), passwordEncoder.encode(registerForm.getPassword()), Role.EMPLOYEE);
+        Employee employee = new Employee(
+            null, 
+            registerForm.getEmployeeName(), 
+            registerForm.getLogin(),
+            passwordEncoder.encode(registerForm.getPassword()), 
+            Role.EMPLOYEE, 
+            true);
         try {
             employeeRepository.save(employee);
             return "Employee register !";

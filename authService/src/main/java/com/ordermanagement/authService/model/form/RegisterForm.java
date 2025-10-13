@@ -11,6 +11,8 @@ public class RegisterForm {
 
     private String employeeName;
 
+    private String login;
+
     private String password;
 
 }
