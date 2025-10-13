@@ -5,7 +5,7 @@ import com.ordermanagement.authservice.model.enums.Role;
 import com.ordermanagement.authservice.model.form.LoginForm;
 import com.ordermanagement.authservice.model.form.RegisterForm;
 import com.ordermanagement.authservice.repository.EmployeeRepository;
-import com.ordermanagement.authservice.service.authservice;
+import com.ordermanagement.authservice.service.AuthService;
 import com.ordermanagement.authservice.service.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -18,7 +18,7 @@ import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
-public class authserviceImpl implements authservice {
+public class AuthServiceImpl implements AuthService {
 
     /**
      * UserAccountRepository used to manage the user accounts with JPA

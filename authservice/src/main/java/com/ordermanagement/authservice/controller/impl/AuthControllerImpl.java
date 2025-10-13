@@ -3,7 +3,7 @@ package com.ordermanagement.authservice.controller.impl;
 import com.ordermanagement.authservice.controller.AuthController;
 import com.ordermanagement.authservice.model.form.LoginForm;
 import com.ordermanagement.authservice.model.form.RegisterForm;
-import com.ordermanagement.authservice.service.authservice;
+import com.ordermanagement.authservice.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,12 +18,12 @@ public class AuthControllerImpl implements AuthController {
 
     private static final Logger log = LoggerFactory.getLogger(AuthControllerImpl.class);
 
-    private final authservice authservice;
+    private final AuthService authService;
 
     @Override
     public ResponseEntity<?> loginEmployee(@RequestBody LoginForm loginForm) {
         log.info("Logging in user with login: {}", loginForm.getLogin());
-        String token = authservice.login(loginForm);
+        String token = authService.login(loginForm);
         if (token != null) {
             log.info("User logged in successfully");
             return ResponseEntity.ok(token);
@@ -35,6 +35,6 @@ public class AuthControllerImpl implements AuthController {
 
     @Override
     public ResponseEntity<String> registerEmployee(RegisterForm registerForm) {
-        return  ResponseEntity.status(HttpStatus.CREATED).body(authservice.register(registerForm));
+        return  ResponseEntity.status(HttpStatus.CREATED).body(authService.register(registerForm));
     }
 }

@@ -3,11 +3,11 @@ package com.ordermanagement.authservice.service;
 import com.ordermanagement.authservice.model.form.LoginForm;
 import com.ordermanagement.authservice.model.form.RegisterForm;
 
-public interface authservice {
+public interface AuthService {
 
     /**
      * Authenticate a user with a username and a password
-     * @param username the username of the user
+     * @param login the username of the user
      * @param password the password of the user
      * @return true if the user is authenticated, false otherwise
      */
