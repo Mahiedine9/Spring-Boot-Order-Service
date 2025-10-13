@@ -6,7 +6,7 @@ COPY authservice/pom.xml ./authservice/pom.xml
 COPY preparation/pom.xml ./preparation/pom.xml
 COPY withdrawal/pom.xml  ./withdrawal/pom.xml
 RUN mvn -q -DskipTests -pl authservice -am dependency:go-offline
-COPY authservice/src ./aut-service/src
+COPY authservice/src ./authservice/src
 RUN mvn -q -DskipTests -pl authservice -am package
 
 # Runtime

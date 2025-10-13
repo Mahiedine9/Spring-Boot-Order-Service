@@ -35,6 +35,7 @@ public class AuthControllerImpl implements AuthController {
 
     @Override
     public ResponseEntity<String> registerEmployee(RegisterForm registerForm) {
+        log.info("Register new Employee : {}", registerForm.getEmployeeName());
         return  ResponseEntity.status(HttpStatus.CREATED).body(authService.register(registerForm));
     }
 }
