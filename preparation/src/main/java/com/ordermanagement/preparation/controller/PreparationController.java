@@ -20,7 +20,7 @@ public class PreparationController {
 
     @PostMapping("/login")
     public String login(@RequestBody LoginForm loginForm) {
-        String url = "http://localhost:8082/login";
+        String url = "http://0.0.0.0:8080/login";
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         HttpEntity<LoginForm> request = new HttpEntity<>(loginForm, headers);
