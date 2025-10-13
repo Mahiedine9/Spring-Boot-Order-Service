@@ -8,8 +8,8 @@ public record LocationDto(String shelf, String aisle) {
     public static LocationDto from(Location location) {
 
         return LocationDto.builder()
-                .shelf(location.getShelf().value.toString())
-                .aisle(location.getAisle().name())
+                .shelf(location.shelf().value.toString())
+                .aisle(location.aisle().name())
                 .build();
     }
 }
