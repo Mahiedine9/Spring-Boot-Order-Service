@@ -1,7 +1,6 @@
 package com.ordermanagement.authService.controller.impl;
 
 import com.ordermanagement.authService.controller.AuthController;
-import com.ordermanagement.authService.model.entity.Employee;
 import com.ordermanagement.authService.model.form.LoginForm;
 import com.ordermanagement.authService.model.form.RegisterForm;
 import com.ordermanagement.authService.service.AuthService;
