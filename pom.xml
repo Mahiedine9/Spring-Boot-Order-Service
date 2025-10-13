@@ -22,7 +22,7 @@
     <modules>
         <module>preparation</module>
         <module>withdrawal</module>
-        <module>authService</module>
+        <module>authservice</module>
     </modules>
 
     <properties>
