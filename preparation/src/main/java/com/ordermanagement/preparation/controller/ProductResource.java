@@ -28,7 +28,8 @@ public class ProductResource {
 
     @GetMapping
     public GetProductsResponse getProductsWithoutLocation() {
-        final List<ProductDto> products = productService.findProductsWithoutLocation().stream()
+        final List<ProductDto> products = productService.findProductsWithoutLocation()
+                .stream()
                 .map(ProductDto::from)
                 .toList();
 
@@ -39,7 +40,8 @@ public class ProductResource {
 
     @GetMapping("/all")
     public GetProductsResponse getAllProducts() {
-        final List<ProductDto> products = productService.findAllProducts().stream()
+        final List<ProductDto> products = productService.findAllProducts()
+                .stream()
                 .map(ProductDto::from)
                 .toList();
 
