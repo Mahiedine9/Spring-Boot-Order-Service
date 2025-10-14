@@ -8,10 +8,6 @@ import org.springframework.stereotype.Component;
 public class ReadyOrderMapper {
 
     public ReadyOrder toDomain(ReadyOrderEntity entity) {
-        if (entity == null) {
-            return null;
-        }
-        
         return ReadyOrder.builder()
             .orderId(entity.getOrderId())
             .totalAmount(entity.getTotalAmount())
@@ -24,10 +20,6 @@ public class ReadyOrderMapper {
     }
 
     public ReadyOrderEntity toEntity(ReadyOrder domain) {
-        if (domain == null) {
-            return null;
-        }
-        
         return ReadyOrderEntity.builder()
             .orderId(domain.getOrderId())
             .totalAmount(domain.getTotalAmount())
@@ -40,10 +32,6 @@ public class ReadyOrderMapper {
     }
 
     public void updateEntity(ReadyOrder domain, ReadyOrderEntity entity) {
-        if (domain == null || entity == null) {
-            return;
-        }
-        
         entity.setTotalAmount(domain.getTotalAmount());
         entity.setReadyAt(domain.getReadyAt());
         entity.setStatus(domain.getStatus());
