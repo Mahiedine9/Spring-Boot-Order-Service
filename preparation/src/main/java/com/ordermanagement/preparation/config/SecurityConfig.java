@@ -21,28 +21,15 @@ import java.util.Base64;
 @EnableMethodSecurity
 public class SecurityConfig {
 
-    /**
-     * The secret key used to sign and verify JWT tokens, dynamically generated at startup to ensure security
-     */
     private final SecretKey jwtSecretKey;
 
     private static final String STATIC_SECRET = "9v5YwK3Y7WqJ1GvQ9sO4G5l6K2r5bA8yE7p9Q0dI8Hk=";
 
-    /**
-     * Constructor for the SecurityConfig class
-     * @throws Exception if the key generator cannot be initialized
-     */
-    public SecurityConfig() throws Exception {
+    public SecurityConfig() {
         byte[] decodedKey = Base64.getDecoder().decode(STATIC_SECRET);
-        this.jwtSecretKey = new SecretKeySpec(decodedKey, 0, decodedKey.length, "HmacSHA256");;
+        this.jwtSecretKey = new SecretKeySpec(decodedKey, 0, decodedKey.length, "HmacSHA256");
     }
 
-    /**
-     * Configures the security filter chain
-     * @param http The HttpSecurity object to configure
-     * @return The SecurityFilterChain object
-     * @throws Exception if the configuration fails
-     */
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http, JwtAuthenticationFilter jwtFilter) throws Exception {
         return http
@@ -54,25 +41,16 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/login").permitAll()
-                        .requestMatchers("/**").hasAnyRole("EMPLOYEE", "ADMIN")
-                        .anyRequest().authenticated())
+                        .requestMatchers("/**").hasAnyRole("EMPLOYEE", "ADMIN"))
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
 
-    /**
-     * Creates a JwtDecoder bean using the secret key
-     * @return the JwtDecoder bean
-     */
     @Bean
     public JwtDecoder jwtDecoder() {
         return NimbusJwtDecoder.withSecretKey(jwtSecretKey).macAlgorithm(MacAlgorithm.HS256).build();
     }
 
-    /**
-     * Creates a bean containing the secret key as a Base64-encoded string
-     * @return The secret key as a Base64-encoded string
-     */
     @Bean
     public String jwtSecretString() {
         return Base64.getEncoder().encodeToString(jwtSecretKey.getEncoded());

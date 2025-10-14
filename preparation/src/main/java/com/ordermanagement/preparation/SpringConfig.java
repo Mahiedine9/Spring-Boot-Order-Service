@@ -1,7 +1,10 @@
 package com.ordermanagement.preparation;
 
 import com.ordermanagement.preparation.application.ProductService;
+import com.ordermanagement.preparation.domain.port.PreparationZoneRepository;
 import com.ordermanagement.preparation.domain.port.ProductRepository;
+import com.ordermanagement.preparation.infra.InMemoryPreparationZoneRepository;
+import com.ordermanagement.preparation.infra.InMemoryProductRepository;
 import com.ordermanagement.preparation.infra.ProductEventPublisher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -18,5 +21,15 @@ public class SpringConfig {
     @Bean
     public RestTemplate restTemplate() {
         return new RestTemplate();
+    }
+
+    @Bean
+    public ProductRepository productRepository() {
+        return new InMemoryProductRepository();
+    }
+
+    @Bean
+    public PreparationZoneRepository preparationZoneRepository() {
+        return new InMemoryPreparationZoneRepository();
     }
 }

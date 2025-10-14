@@ -5,12 +5,10 @@ import com.ordermanagement.preparation.domain.model.Location;
 import com.ordermanagement.preparation.domain.model.Product;
 import com.ordermanagement.preparation.domain.model.ProductCode;
 import com.ordermanagement.preparation.domain.port.ProductRepository;
-import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 import java.util.Set;
 
-@Repository
 public class InMemoryProductRepository implements ProductRepository {
 
     private ProductCatalog productCatalog = ProductCatalog.with(Set.of(

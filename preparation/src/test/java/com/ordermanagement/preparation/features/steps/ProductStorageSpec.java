@@ -1,15 +1,13 @@
 package com.ordermanagement.preparation.features.steps;
 
+import com.ordermanagement.preparation.application.PreparationZoneService;
 import com.ordermanagement.preparation.application.ProductService;
 import com.ordermanagement.preparation.domain.exception.ProductServiceException;
 import com.ordermanagement.preparation.domain.model.Product;
 import com.ordermanagement.preparation.domain.model.ProductCode;
 import com.ordermanagement.preparation.domain.model.StorageLevel;
-import com.ordermanagement.preparation.domain.model.User;
 import com.ordermanagement.preparation.domain.port.ProductRepository;
-import com.ordermanagement.preparation.infra.InMemoryUserRepository;
 import io.cucumber.java.fr.Alors;
-import io.cucumber.java.fr.Etantdonné;
 import io.cucumber.java.fr.Quand;
 import io.cucumber.java.fr.Étantdonné;
 import org.mockito.Mockito;
@@ -30,7 +28,7 @@ public class ProductStorageSpec {
     private ProductService productService;
 
     @Autowired
-    private InMemoryUserRepository userRepository;
+    private PreparationZoneService preparationZoneService;
 
     @Autowired
     private ProductRepository productRepository;
@@ -48,11 +46,10 @@ public class ProductStorageSpec {
 
     @Quand("l'utilisateur {string} assigne le niveau de conservation {string} au produit {string}")
     public void l_utilisateur_assigne_le_niveau_de_conservation_au_produit(String username, String storageLevel, String productCode) {
-        User user = userRepository.findByUsername(username).orElseThrow();
         StorageLevel level = StorageLevel.from(storageLevel);
 
         try {
-            productService.assignStorageLevelToProduct(user, ProductCode.from(productCode), level);
+            productService.assignStorageLevelToProduct(ProductCode.from(productCode), level);
         } catch (Throwable e) {
             throwable = e;
         }

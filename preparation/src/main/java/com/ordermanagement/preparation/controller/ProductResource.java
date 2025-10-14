@@ -50,7 +50,7 @@ public class ProductResource {
                 .build();
     }
 
-    @PreAuthorize("has_role('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/{productCode}/location/{productLocation}")
     public AssignLocationResponse assignLocation(
             @PathVariable String productCode,
