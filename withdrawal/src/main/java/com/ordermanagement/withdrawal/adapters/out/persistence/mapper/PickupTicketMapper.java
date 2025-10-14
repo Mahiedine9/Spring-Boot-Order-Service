@@ -8,10 +8,6 @@ import org.springframework.stereotype.Component;
 public class PickupTicketMapper {
 
     public PickupTicket toDomain(PickupTicketEntity entity) {
-        if (entity == null) {
-            return null;
-        }
-        
         return PickupTicket.builder()
             .id(entity.getId())
             .orderId(entity.getOrderId())
@@ -25,10 +21,6 @@ public class PickupTicketMapper {
     }
 
     public PickupTicketEntity toEntity(PickupTicket domain) {
-        if (domain == null) {
-            return null;
-        }
-        
         return PickupTicketEntity.builder()
             .id(domain.getId())
             .orderId(domain.getOrderId())
@@ -42,10 +34,6 @@ public class PickupTicketMapper {
     }
 
     public void updateEntity(PickupTicket domain, PickupTicketEntity entity) {
-        if (domain == null || entity == null) {
-            return;
-        }
-        
         entity.setOrderId(domain.getOrderId());
         entity.setDockId(domain.getDockId());
         entity.setBarcode(domain.getBarcode());

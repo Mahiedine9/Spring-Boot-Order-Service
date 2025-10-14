@@ -11,21 +11,17 @@ public class DeliveryMapper {
         if (entity == null) {
             return null;
         }
-        
-        return new Delivery(
-            entity.getId(),
-            entity.getOrderId(),
-            entity.getDockId(),
-            entity.getEmployeeId(),
-            entity.getDeliveredAt()
-        );
+
+        return Delivery.builder()
+                .id(entity.getId())
+                .orderId(entity.getOrderId())
+                .dockId(entity.getDockId())
+                .employeeId(entity.getEmployeeId())
+                .deliveredAt(entity.getDeliveredAt())
+                .build();
     }
 
     public DeliveryEntity toEntity(Delivery domain) {
-        if (domain == null) {
-            return null;
-        }
-        
         return new DeliveryEntity(
             domain.getId(),
             domain.getOrderId(),
@@ -36,10 +32,6 @@ public class DeliveryMapper {
     }
 
     public void updateEntity(Delivery domain, DeliveryEntity entity) {
-        if (domain == null || entity == null) {
-            return;
-        }
-        
         entity.setOrderId(domain.getOrderId());
         entity.setDockId(domain.getDockId());
         entity.setEmployeeId(domain.getEmployeeId());

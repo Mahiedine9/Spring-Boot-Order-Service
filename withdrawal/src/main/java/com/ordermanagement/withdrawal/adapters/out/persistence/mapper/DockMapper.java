@@ -8,43 +8,30 @@ import org.springframework.stereotype.Component;
 public class DockMapper {
 
     public Dock toDomain(DockEntity entity) {
-        if (entity == null) {
-            return null;
-        }
-        
-        return new Dock(
-            entity.getId(),
-            entity.getNumber(),
-            entity.getX(),
-            entity.getY(),
-            entity.getLength(),
-            entity.getWidth(),
-            entity.getAvailable()
-        );
+        return Dock.builder()
+                .id(entity.getId())
+                .number(entity.getNumber())
+                .x(entity.getX())
+                .y(entity.getY())
+                .length(entity.getLength())
+                .width(entity.getWidth())
+                .available(entity.getAvailable())
+                .build();
     }
 
     public DockEntity toEntity(Dock domain) {
-        if (domain == null) {
-            return null;
-        }
-        
         return new DockEntity(
-            domain.getId(),
-            domain.getNumber(),
-            domain.getX(),
-            domain.getY(),
-            domain.getLength(),
-            domain.getWidth(),
-            domain.getAvailable()
+                domain.getId(),
+                domain.getNumber(),
+                domain.getX(),
+                domain.getY(),
+                domain.getLength(),
+                domain.getWidth(),
+                domain.getAvailable()
         );
     }
 
-    
     public void updateEntity(Dock domain, DockEntity entity) {
-        if (domain == null || entity == null) {
-            return;
-        }
-        
         entity.setNumber(domain.getNumber());
         entity.setX(domain.getX());
         entity.setY(domain.getY());
