@@ -8,6 +8,7 @@ import org.springframework.test.context.ActiveProfiles;
 @ActiveProfiles("test")
 
 @SpringBootTest
+@ActiveProfiles("test")
 class WithdrawalApplicationTests {
 
 	
