@@ -64,8 +64,8 @@ public class ProductLocationSpec {
 
     @Étantdonné("l'emplacement {string} est occupé par le produit {string}")
     public void emplacement_occupe_par_le_produit(String productLocation, String productCode) { // TODO Cucumber mapper
-        Location loc = Location.from(productLocation);
-        when(productRepository.findByLocation(loc)).thenReturn(
+        Location location = Location.from(productLocation);
+        when(productRepository.findByLocation(location)).thenReturn(
                 Optional.of(
                         Product.from(ProductCode.from(productCode), "Produit" + productCode)
                 ));
@@ -73,10 +73,10 @@ public class ProductLocationSpec {
 
     @Étantdonné("l'emplacement {string} est déjà assigné au produit {string}")
     public void emplacement_deja_assigne_au_produit(String productLocation, String productCode) { // TODO Cucumber mapper
-        Location loc = Location.from(productLocation);
+        Location location = Location.from(productLocation);
         Product product = Product.from(ProductCode.from(productCode), "Produit" + productCode);
-        product.setLocation(loc);
-        when(productRepository.findByLocation(loc)).thenReturn(Optional.of(product));
+        product.setLocation(location);
+        when(productRepository.findByLocation(location)).thenReturn(Optional.of(product));
     }
 
     @Quand("l'utilisateur {string} assigne l'emplacement {string} au produit {string}")
@@ -97,8 +97,7 @@ public class ProductLocationSpec {
         Product product = productRepository.findByCode(ProductCode.from(productCode))
                 .orElseThrow();
 
-        assertTrue(product.getLocation().isPresent());
-        assertEquals(location, product.getLocation().get());
+        assertEquals(product.getLocation(), location);
     }
 
     @Alors("aucun autre produit n'occupe l'emplacement {string}")
