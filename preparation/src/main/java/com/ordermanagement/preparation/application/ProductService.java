@@ -11,7 +11,6 @@ import com.ordermanagement.preparation.domain.port.ProductRepository;
 import com.ordermanagement.preparation.infra.ProductEventPublisher;
 import lombok.RequiredArgsConstructor;
 
-import java.time.Instant;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -33,16 +32,16 @@ public class ProductService {
 
         updateCatalogWith(product);
 
-        productEventPublisher.publish(ProductLocationAssigned.builder()
-                .productCode(product.getCode())
-                .location(product.getLocation().orElse(Location.UNASSIGNED))
-                .timestamp(Instant.now())
-                .build());
+        productEventPublisher.publish(
+                ProductLocationAssigned.builder()
+                        .product(product)
+                        .build()
+        );
     }
 
     public Set<Product> findProductsWithoutLocation() {
         return productRepository.get().getProducts().stream()
-                .filter(product -> product.getLocation().isEmpty())
+                .filter(product -> product.getLocation().equals(Location.UNASSIGNED))
                 .collect(Collectors.toSet());
     }
 

@@ -42,7 +42,7 @@ public class InMemoryProductRepository implements ProductRepository {
     @Override
     public Optional<Product> findByLocation(Location location) {
         return productCatalog.getProducts().stream()
-                .filter(p -> location.equals(p.getLocation().orElse(null)))
+                .filter(product -> location.equals(product.getLocation()))
                 .findFirst();
     }
 }
