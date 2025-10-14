@@ -14,10 +14,15 @@ import java.util.Set;
 public class InMemoryProductRepository implements ProductRepository {
 
     private ProductCatalog productCatalog = ProductCatalog.with(Set.of(
-            Product.from(ProductCode.from("A001"), "Product 1"),
-            Product.from(ProductCode.from("A501"), "Product 2"),
-            Product.from(ProductCode.from("A541"), "Product 3")
-            )
+            Product.builder()
+                    .productCode(ProductCode.from("A001"))
+                    .build(),
+            Product.builder()
+                    .productCode(ProductCode.from("A501"))
+                    .build(),
+            Product.builder()
+                    .productCode(ProductCode.from("A541"))
+                    .build())
     );
 
     @Override
@@ -33,7 +38,7 @@ public class InMemoryProductRepository implements ProductRepository {
     @Override
     public Optional<Product> findByCode(ProductCode productCode) {
         return productCatalog.getProducts().stream()
-                .filter(product -> product.getCode().getValue().equals(productCode.getValue()))
+                .filter(product -> product.getProductCode().getValue().equals(productCode.getValue()))
                 .findFirst();
     }
 

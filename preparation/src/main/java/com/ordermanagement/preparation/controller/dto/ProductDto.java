@@ -9,8 +9,7 @@ public record ProductDto(String code, String name, Location location) {
     public static ProductDto from(Product product) {
 
         return ProductDto.builder()
-                .code(product.getCode().getValue())
-                .name(product.getName())
+                .code(product.getProductCode().getValue())
                 .location(product.getLocation())
                 .build();
     }

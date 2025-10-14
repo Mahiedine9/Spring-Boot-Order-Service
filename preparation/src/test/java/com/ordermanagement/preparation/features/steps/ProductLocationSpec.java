@@ -41,7 +41,10 @@ public class ProductLocationSpec {
     @Étantdonné("un produit {string} existe dans le catalogue")
     public void produit_existe_dans_le_catalogue(String productCode) {
         when(productRepository.findByCode(ProductCode.from(productCode)))
-                .thenReturn(Optional.of(Product.from(ProductCode.from(productCode), "Produit " + productCode)));
+                .thenReturn(Optional.of(Product.builder()
+                        .productCode(ProductCode.from(productCode))
+                        .build()
+                ));
     }
 
     @Étantdonné("l'emplacement {string} est libre")
@@ -53,16 +56,21 @@ public class ProductLocationSpec {
     @Étantdonné("l'emplacement {string} est occupé par le produit {string}")
     public void emplacement_occupe_par_le_produit(String productLocation, String productCode) {
         Location location = Location.from(productLocation);
-        when(productRepository.findByLocation(location)).thenReturn(
-                Optional.of(
-                        Product.from(ProductCode.from(productCode), "Produit" + productCode)
+        when(productRepository.findByLocation(location))
+                .thenReturn(Optional.of(Product.builder()
+                        .productCode(ProductCode.from(productCode))
+                        .build()
                 ));
     }
 
     @Étantdonné("l'emplacement {string} est déjà assigné au produit {string}")
     public void emplacement_deja_assigne_au_produit(String productLocation, String productCode) {
         Location location = Location.from(productLocation);
-        Product product = Product.from(ProductCode.from(productCode), "Produit" + productCode);
+
+        Product product = Product.builder()
+                .productCode(ProductCode.from(productCode))
+                .build();
+
         product.setLocation(location);
         when(productRepository.findByLocation(location)).thenReturn(Optional.of(product));
     }
@@ -78,7 +86,7 @@ public class ProductLocationSpec {
     }
 
     @Alors("le produit {string} a pour emplacement {string}")
-    public void produit_apour_emplacement(String productCode, String productLocation) {
+    public void produit_a_pour_emplacement(String productCode, String productLocation) {
         Location location = Location.from(productLocation);
 
         Product product = productRepository.findByCode(ProductCode.from(productCode))
@@ -90,11 +98,6 @@ public class ProductLocationSpec {
     @Alors("aucun autre produit n'occupe l'emplacement {string}")
     public void aucun_autre_produit_n_occupe_l_emplacement(String productLocation) {
         verify(productRepository, atMostOnce()).findByLocation(Location.from(productLocation));
-    }
-
-    @Alors("un message d'erreur est affiché")
-    public void message_erreur_est_affiche() {
-        assertNotNull(throwable, "Expected an exception but none was thrown");
     }
 
     @Alors("le message d'erreur indique que l'emplacement {string} est déjà occupé par le produit {string}")
@@ -111,7 +114,7 @@ public class ProductLocationSpec {
     }
 
     @Alors("l'assignation de l'emplacement est rejetée")
-    public void l_assignation_de_lemplacement_est_rejetee() {
+    public void l_assignation_de_l_emplacement_est_rejetee() {
         assertThat(throwable)
                 .isNotNull()
                 .isInstanceOf(ProductServiceException.class);
