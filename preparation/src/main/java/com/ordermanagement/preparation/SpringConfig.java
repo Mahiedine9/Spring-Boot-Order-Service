@@ -1,5 +1,6 @@
 package com.ordermanagement.preparation;
 
+import com.ordermanagement.preparation.application.PreparationZoneService;
 import com.ordermanagement.preparation.application.ProductService;
 import com.ordermanagement.preparation.domain.port.PreparationZoneRepository;
 import com.ordermanagement.preparation.domain.port.ProductRepository;
@@ -31,5 +32,10 @@ public class SpringConfig {
     @Bean
     public PreparationZoneRepository preparationZoneRepository() {
         return new InMemoryPreparationZoneRepository();
+    }
+
+    @Bean
+    public PreparationZoneService preparationZoneService(PreparationZoneRepository preparationZoneRepository) {
+        return new PreparationZoneService(preparationZoneRepository);
     }
 }
