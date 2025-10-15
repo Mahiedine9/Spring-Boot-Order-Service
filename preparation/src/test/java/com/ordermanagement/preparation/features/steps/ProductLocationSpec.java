@@ -51,7 +51,7 @@ public class ProductLocationSpec {
     }
 
     @Étantdonné("l'emplacement {string} est occupé par le produit {string}")
-    public void emplacement_occupe_par_le_produit(String productLocation, String productCode) {
+    public void emplacement_occupe_par_le_produit(String productLocation, String productCode) { // TODO Cucumber mapper
         Location location = Location.from(productLocation);
         when(productRepository.findByLocation(location)).thenReturn(
                 Optional.of(
@@ -60,7 +60,7 @@ public class ProductLocationSpec {
     }
 
     @Étantdonné("l'emplacement {string} est déjà assigné au produit {string}")
-    public void emplacement_deja_assigne_au_produit(String productLocation, String productCode) {
+    public void emplacement_deja_assigne_au_produit(String productLocation, String productCode) { // TODO Cucumber mapper
         Location location = Location.from(productLocation);
         Product product = Product.from(ProductCode.from(productCode), "Produit" + productCode);
         product.setLocation(location);
