@@ -1,5 +1,6 @@
 package com.ordermanagement.withdrawal.application;
 
+import com.ordermanagement.withdrawal.domain.model.User;
 import com.ordermanagement.withdrawal.component.DeliveryDockCatalog;
 import com.ordermanagement.withdrawal.domain.model.Coordinate;
 import com.ordermanagement.withdrawal.domain.model.DeliveryDock;
@@ -72,8 +73,9 @@ class DeliveryDockServiceTest {
                 .size(Size.of(500, 300))
                 .build();
 
+
         // When
-        deliveryDockService.createDock(newDock);
+        deliveryDockService.createDock(User.adminFrom("admin"), newDock);
 
         // Then
         assertThat(deliveryDockRepository.get().getDeliveryDocks())
@@ -92,7 +94,7 @@ class DeliveryDockServiceTest {
                 .build();
 
         // When
-        deliveryDockService.updateDock(updatedDock);
+        deliveryDockService.updateDock(User.adminFrom("admin"), updatedDock);
 
         // Then
         assertThat(deliveryDockRepository.get().getDeliveryDocks())

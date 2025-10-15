@@ -3,6 +3,7 @@ package com.ordermanagement.withdrawal.application;
 import com.ordermanagement.withdrawal.component.DeliveryDockCatalog;
 import com.ordermanagement.withdrawal.domain.exception.DeliveryDockException;
 import com.ordermanagement.withdrawal.domain.model.DeliveryDock;
+import com.ordermanagement.withdrawal.domain.model.User;
 import com.ordermanagement.withdrawal.domain.port.DeliveryDockRepository;
 import lombok.RequiredArgsConstructor;
 
@@ -25,7 +26,15 @@ public class DeliveryDockService {
                 .orElseThrow(() -> DeliveryDockException.notFound(number));
     }
 
-    public void createDock(DeliveryDock dock) {
+    private void validateAdmin(User user) {
+        if (!user.getRole().isAdmin()) {
+            throw DeliveryDockException.unauthorizedAccess();
+        }
+    }
+    public void createDock(User user, DeliveryDock dock) {
+
+        validateAdmin(user);
+
         if (dockRepository.findByNumber(dock.getNumber()).isPresent()) {
             throw DeliveryDockException.alreadyExists(dock.getNumber());
         }
@@ -39,7 +48,7 @@ public class DeliveryDockService {
         dockRepository.save(DeliveryDockCatalog.with(updated));
     }
 
-    public void updateDock(DeliveryDock deliveryDock) {
+    public void updateDock(User user, DeliveryDock deliveryDock) {
         // TODO : take 2 docks into params?
         DeliveryDockCatalog current = dockRepository.get();
 
@@ -55,7 +64,7 @@ public class DeliveryDockService {
         dockRepository.save(DeliveryDockCatalog.with(updated));
     }
 
-    public void deleteDock(int number) {
+    public void deleteDock(User user, int number) {
         DeliveryDockCatalog current = dockRepository.get();
 
         if (current.getDeliveryDocks().stream().noneMatch(deliveryDock -> deliveryDock.getNumber() == number)) {
