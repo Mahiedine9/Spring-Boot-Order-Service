@@ -35,16 +35,11 @@ public class ProductLocationSpec {
 
     @Étantdonné("un administrateur {string} existe dans le système")
     public void administrateur_existe_dans_le_systeme(String username) {
-
-    }
-
-    @Étantdonné("un employé {string} existe dans le système")
-    public void employe_existe_dans_le_systeme(String username) {
-
+        // Do nothing, user existence is not checked in this context
     }
 
     @Étantdonné("un produit {string} existe dans le catalogue")
-    public void produit_existe_dans_le_catalogue(String productCode) { // TODO Cucumber mapper
+    public void produit_existe_dans_le_catalogue(String productCode) {
         when(productRepository.findByCode(ProductCode.from(productCode)))
                 .thenReturn(Optional.of(Product.from(ProductCode.from(productCode), "Produit " + productCode)));
     }
@@ -56,7 +51,7 @@ public class ProductLocationSpec {
     }
 
     @Étantdonné("l'emplacement {string} est occupé par le produit {string}")
-    public void emplacement_occupe_par_le_produit(String productLocation, String productCode) { // TODO Cucumber mapper
+    public void emplacement_occupe_par_le_produit(String productLocation, String productCode) {
         Location location = Location.from(productLocation);
         when(productRepository.findByLocation(location)).thenReturn(
                 Optional.of(
@@ -65,7 +60,7 @@ public class ProductLocationSpec {
     }
 
     @Étantdonné("l'emplacement {string} est déjà assigné au produit {string}")
-    public void emplacement_deja_assigne_au_produit(String productLocation, String productCode) { // TODO Cucumber mapper
+    public void emplacement_deja_assigne_au_produit(String productLocation, String productCode) {
         Location location = Location.from(productLocation);
         Product product = Product.from(ProductCode.from(productCode), "Produit" + productCode);
         product.setLocation(location);
