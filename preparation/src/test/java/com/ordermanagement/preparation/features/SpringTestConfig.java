@@ -13,9 +13,6 @@ public class SpringTestConfig {
     @MockBean
     private ProductRepository productRepository;
 
-    @MockBean
-    private InMemoryUserRepository userRepository;
-
     @Bean
     public ProductService productService(ProductRepository productRepository,
                                          ProductEventPublisher productEventPublisher) {

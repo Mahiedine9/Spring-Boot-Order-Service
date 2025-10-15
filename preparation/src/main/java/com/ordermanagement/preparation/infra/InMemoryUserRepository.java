@@ -13,7 +13,7 @@ public class InMemoryUserRepository {
     private final Map<String, User> users = new HashMap<>();
 
     public void addUser(User user) {
-        users.put(user.username(), user);
+        users.put(user.getUsername(), user);
     }
 
     public Optional<User> findByUsername(String username) {

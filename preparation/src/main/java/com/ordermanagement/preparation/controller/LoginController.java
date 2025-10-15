@@ -6,7 +6,6 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
@@ -14,7 +13,7 @@ import org.springframework.web.client.RestTemplate;
 @RestController
 @RequiredArgsConstructor
 @Component
-public class PreparationController {
+public class LoginController {
 
     final private RestTemplate restTemplate;
 
@@ -26,17 +25,5 @@ public class PreparationController {
         HttpEntity<LoginForm> request = new HttpEntity<>(loginForm, headers);
         ResponseEntity<String> response = restTemplate.postForEntity(url, request, String.class);
         return response.getBody();
-    }
-
-    @GetMapping("/employee")
-    @PreAuthorize("hasAnyRole('EMPLOYEE', 'ADMIN')")
-    public String employee() {
-        return "salut employee";
-    }
-
-    @GetMapping("/admin")
-    @PreAuthorize("hasRole('ADMIN')")
-    public String admin() {
-        return "salut admin";
     }
 }

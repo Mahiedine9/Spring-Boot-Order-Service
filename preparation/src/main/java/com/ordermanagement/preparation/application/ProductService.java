@@ -20,11 +20,9 @@ public class ProductService {
     private final ProductRepository productRepository;
     private final ProductEventPublisher productEventPublisher;
 
-    public void assignLocationToProduct(User user,
-                                        ProductCode productCode,
+    public void assignLocationToProduct(ProductCode productCode,
                                         Location productLocation) {
 
-        validateAdmin(user);
         ensureLocationIsFree(productLocation);
 
         Product product = findExistingProduct(productCode);
@@ -47,12 +45,6 @@ public class ProductService {
 
     public Set<Product> findAllProducts() {
         return productRepository.get().getProducts();
-    }
-
-    private void validateAdmin(User user) {
-        if (!user.role().isAdmin()) {
-            throw ProductServiceException.unauthorizedAccess();
-        }
     }
 
     private void ensureLocationIsFree(Location productLocation) {

@@ -5,9 +5,7 @@ import com.ordermanagement.preparation.domain.exception.ProductServiceException;
 import com.ordermanagement.preparation.domain.model.Location;
 import com.ordermanagement.preparation.domain.model.Product;
 import com.ordermanagement.preparation.domain.model.ProductCode;
-import com.ordermanagement.preparation.domain.model.User;
 import com.ordermanagement.preparation.domain.port.ProductRepository;
-import com.ordermanagement.preparation.infra.InMemoryUserRepository;
 import io.cucumber.java.fr.Alors;
 import io.cucumber.java.fr.Quand;
 import io.cucumber.java.fr.Étantdonné;
@@ -31,23 +29,18 @@ public class ProductLocationSpec {
     private ProductRepository productRepository;
 
     @Autowired
-    private InMemoryUserRepository userRepository;
-
-    @Autowired
     private ProductService productService;
 
     private Throwable throwable;
 
     @Étantdonné("un administrateur {string} existe dans le système")
     public void administrateur_existe_dans_le_systeme(String username) {
-        when(userRepository.findByUsername(username))
-                .thenReturn(Optional.of(User.adminFrom(username)));
+
     }
 
     @Étantdonné("un employé {string} existe dans le système")
     public void employe_existe_dans_le_systeme(String username) {
-        when(userRepository.findByUsername(username))
-                .thenReturn(Optional.of(User.employeeFrom(username)));
+
     }
 
     @Étantdonné("un produit {string} existe dans le catalogue")
@@ -80,11 +73,10 @@ public class ProductLocationSpec {
     }
 
     @Quand("l'utilisateur {string} assigne l'emplacement {string} au produit {string}")
-    public void administrateur_assigne_l_emplacement_au_produit(String username, String productLocation, String productCode) {
-        User user = userRepository.findByUsername(username).orElseThrow();
+    public void utilisateur_assigne_l_emplacement_au_produit(String username, String productLocation, String productCode) {
         Location location = Location.from(productLocation);
         try {
-            productService.assignLocationToProduct(user, ProductCode.from(productCode), location);
+            productService.assignLocationToProduct(ProductCode.from(productCode), location);
         } catch (Throwable e) {
             throwable = e;
         }
