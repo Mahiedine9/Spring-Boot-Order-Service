@@ -2,6 +2,7 @@
 FROM maven:3.9.9-eclipse-temurin-21 AS build
 WORKDIR /build
 COPY pom.xml ./pom.xml
+COPY authservice/pom.xml ./authservice/pom.xml
 COPY preparation/pom.xml ./preparation/pom.xml
 COPY withdrawal/pom.xml  ./withdrawal/pom.xml
 RUN mvn -q -DskipTests -pl preparation -am dependency:go-offline
