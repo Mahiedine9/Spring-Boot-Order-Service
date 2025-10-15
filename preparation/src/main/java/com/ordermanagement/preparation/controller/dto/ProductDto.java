@@ -8,12 +8,10 @@ import lombok.Builder;
 public record ProductDto(String code, String name, Location location) {
     public static ProductDto from(Product product) {
 
-        Location location = product.getLocation().orElse(Location.EMPTY);
-
         return ProductDto.builder()
-                .code(product.getCode())
+                .code(product.getCode().getValue())
                 .name(product.getName())
-                .location(location)
+                .location(product.getLocation())
                 .build();
     }
 }

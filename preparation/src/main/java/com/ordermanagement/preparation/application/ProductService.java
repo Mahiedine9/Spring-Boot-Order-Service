@@ -1,12 +1,14 @@
 package com.ordermanagement.preparation.application;
 
 import com.ordermanagement.preparation.component.ProductCatalog;
+import com.ordermanagement.preparation.domain.event.ProductLocationAssigned;
 import com.ordermanagement.preparation.domain.exception.ProductServiceException;
 import com.ordermanagement.preparation.domain.model.Location;
 import com.ordermanagement.preparation.domain.model.Product;
 import com.ordermanagement.preparation.domain.model.ProductCode;
 import com.ordermanagement.preparation.domain.model.User;
 import com.ordermanagement.preparation.domain.port.ProductRepository;
+import com.ordermanagement.preparation.infra.ProductEventPublisher;
 import lombok.RequiredArgsConstructor;
 
 import java.util.Set;
@@ -16,6 +18,7 @@ import java.util.stream.Collectors;
 public class ProductService {
 
     private final ProductRepository productRepository;
+    private final ProductEventPublisher productEventPublisher;
 
     public void assignLocationToProduct(User user,
                                         ProductCode productCode,
@@ -28,11 +31,17 @@ public class ProductService {
         product.setLocation(productLocation);
 
         updateCatalogWith(product);
+
+        productEventPublisher.publish(
+                ProductLocationAssigned.builder()
+                        .product(product)
+                        .build()
+        );
     }
 
     public Set<Product> findProductsWithoutLocation() {
         return productRepository.get().getProducts().stream()
-                .filter(product -> product.getLocation().isEmpty())
+                .filter(product -> product.getLocation().equals(Location.UNASSIGNED))
                 .collect(Collectors.toSet());
     }
 
@@ -41,14 +50,14 @@ public class ProductService {
     }
 
     private void validateAdmin(User user) {
-        if (!user.getRole().isAdmin()) {
+        if (!user.role().isAdmin()) {
             throw ProductServiceException.unauthorizedAccess();
         }
     }
 
     private void ensureLocationIsFree(Location productLocation) {
         productRepository.findByLocation(productLocation).ifPresent(existingProduct -> {
-            throw ProductServiceException.locationOccupied(formatLocation(productLocation), existingProduct.getCode());
+            throw ProductServiceException.locationOccupied(formatLocation(productLocation), existingProduct.getCode().getValue());
         });
     }
 
@@ -70,6 +79,6 @@ public class ProductService {
     }
 
     private String formatLocation(Location location) {
-        return location.getAisle().name() + String.format("%02d", location.getShelf().value);
+        return location.aisle().name() + String.format("%02d", location.shelf().value);
     }
 }

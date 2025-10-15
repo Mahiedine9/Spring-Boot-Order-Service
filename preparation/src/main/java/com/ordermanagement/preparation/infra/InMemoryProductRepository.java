@@ -16,9 +16,9 @@ public class InMemoryProductRepository implements ProductRepository {
     // TODO : Update with real catalog initialisation or from the db
 
     private ProductCatalog productCatalog = ProductCatalog.with(Set.of(
-            Product.from("A001", "Product 1"),
-            Product.from("A501", "Product 2"),
-            Product.from("A541", "Product 3")
+            Product.from(ProductCode.from("A001"), "Product 1"),
+            Product.from(ProductCode.from("A501"), "Product 2"),
+            Product.from(ProductCode.from("A541"), "Product 3")
             )
     );
 
@@ -35,14 +35,14 @@ public class InMemoryProductRepository implements ProductRepository {
     @Override
     public Optional<Product> findByCode(ProductCode productCode) {
         return productCatalog.getProducts().stream()
-                .filter(product -> product.getCode().equals(productCode.getValue()))
+                .filter(product -> product.getCode().getValue().equals(productCode.getValue()))
                 .findFirst();
     }
 
     @Override
     public Optional<Product> findByLocation(Location location) {
         return productCatalog.getProducts().stream()
-                .filter(p -> location.equals(p.getLocation().orElse(null)))
+                .filter(product -> location.equals(product.getLocation()))
                 .findFirst();
     }
 }

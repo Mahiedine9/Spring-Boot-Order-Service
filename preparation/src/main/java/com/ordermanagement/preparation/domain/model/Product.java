@@ -5,22 +5,18 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 
-import java.util.Optional;
-
 @Setter
 @Getter
 @EqualsAndHashCode
 @RequiredArgsConstructor
 public class Product {
-    private final String code;
-    private final String name;
-    private Location location;
 
-    public Optional<Location> getLocation() {
-        return Optional.ofNullable(location);
-    }
+    private final ProductCode code;
+    private Location location = Location.UNASSIGNED;
 
-    public static Product from(String code, String name) {
+    private final String name; // TODO : is it really needed?
+
+    public static Product from(ProductCode code, String name) {
         return new Product(code, name);
     }
 }

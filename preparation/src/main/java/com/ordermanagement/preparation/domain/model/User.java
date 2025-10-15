@@ -1,13 +1,6 @@
 package com.ordermanagement.preparation.domain.model;
 
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-
-@Getter
-@RequiredArgsConstructor
-public class User {
-    private final String username;
-    private final Role role;
+public record User(String username, Role role) {
 
     public static User employeeFrom(String username) {
         return new User(username, Role.EMPLOYEE);
