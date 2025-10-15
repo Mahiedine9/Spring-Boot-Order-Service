@@ -17,4 +17,12 @@ public class ReadyOrder {
     private Long dockId;
     private Long customerUserId;
     private LocalDateTime lastStatusChange;
+
+    public void assignDock(Long dockId) {
+        this.dockId = dockId;
+    }
+
+    public boolean isWaitingAtDock() {
+        return this.dockId != null && "WAITING_AT_DOCK".equals(this.status);
+    }
 }

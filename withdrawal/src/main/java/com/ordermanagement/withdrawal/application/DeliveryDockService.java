@@ -35,7 +35,7 @@ public class DeliveryDockService {
         Set<DeliveryDock> updated = new HashSet<>(current.getDeliveryDocks());
 
         updated.add(dock);
-
+        
         dockRepository.save(DeliveryDockCatalog.with(updated));
     }
 
