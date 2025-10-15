@@ -6,7 +6,6 @@ import com.ordermanagement.preparation.domain.exception.ProductServiceException;
 import com.ordermanagement.preparation.domain.model.Location;
 import com.ordermanagement.preparation.domain.model.Product;
 import com.ordermanagement.preparation.domain.model.ProductCode;
-import com.ordermanagement.preparation.domain.model.User;
 import com.ordermanagement.preparation.domain.port.ProductRepository;
 import com.ordermanagement.preparation.infra.ProductEventPublisher;
 import lombok.RequiredArgsConstructor;
@@ -20,11 +19,9 @@ public class ProductService {
     private final ProductRepository productRepository;
     private final ProductEventPublisher productEventPublisher;
 
-    public void assignLocationToProduct(User user,
-                                        ProductCode productCode,
+    public void assignLocationToProduct(ProductCode productCode,
                                         Location productLocation) {
 
-        validateAdmin(user);
         ensureLocationIsFree(productLocation);
 
         Product product = findExistingProduct(productCode);
@@ -47,12 +44,6 @@ public class ProductService {
 
     public Set<Product> findAllProducts() {
         return productRepository.get().getProducts();
-    }
-
-    private void validateAdmin(User user) {
-        if (!user.role().isAdmin()) {
-            throw ProductServiceException.unauthorizedAccess();
-        }
     }
 
     private void ensureLocationIsFree(Location productLocation) {

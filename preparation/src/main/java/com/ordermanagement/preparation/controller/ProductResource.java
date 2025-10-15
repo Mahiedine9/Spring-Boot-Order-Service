@@ -7,9 +7,9 @@ import com.ordermanagement.preparation.controller.dto.AssignLocationResponse;
 import com.ordermanagement.preparation.controller.dto.GetProductsResponse;
 import com.ordermanagement.preparation.domain.model.Location;
 import com.ordermanagement.preparation.domain.model.ProductCode;
-import com.ordermanagement.preparation.domain.model.User;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -50,6 +50,7 @@ public class ProductResource {
                 .build();
     }
 
+    @PreAuthorize("has_role('ADMIN')")
     @PostMapping("/{productCode}/location/{productLocation}")
     public AssignLocationResponse assignLocation(
             @PathVariable String productCode,
@@ -57,10 +58,7 @@ public class ProductResource {
 
         Location location = Location.from(productLocation);
 
-        // TODO : Update with auth
-
         productService.assignLocationToProduct(
-                User.adminFrom("Admin"),
                 ProductCode.from(productCode),
                 location
         );

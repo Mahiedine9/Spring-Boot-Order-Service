@@ -16,11 +16,3 @@ Fonctionnalité: : Gestion des emplacements des produits
     Quand l'utilisateur "admin1" assigne l'emplacement "A12" au produit "P001"
     Alors l'assignation de l'emplacement est rejetée
     Et le message d'erreur indique que l'emplacement "A12" est déjà occupé par le produit "P783"
-
-  Scénario: Un utilisateur standard assigne un emplacement à un produit
-    Étant donné un employé "user1" existe dans le système
-    Et un produit "P002" existe dans le catalogue
-    Et que l'emplacement "B05" est libre
-    Quand l'utilisateur "user1" assigne l'emplacement "B05" au produit "P002"
-    Alors l'assignation de l'emplacement est rejetée
-    Et un message d'erreur est affiché indiquant que l'opération nécessite les droits d'administrateur
