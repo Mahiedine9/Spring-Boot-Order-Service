@@ -11,6 +11,7 @@ import com.ordermanagement.preparation.domain.port.ProductRepository;
 import com.ordermanagement.preparation.infra.ProductEventPublisher;
 import lombok.RequiredArgsConstructor;
 
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -47,7 +48,7 @@ public class ProductService {
 
     public Set<Product> findProductsWithoutLocation() {
         return productRepository.get().getProducts().stream()
-                .filter(product -> product.getLocation().equals(Location.UNASSIGNED))
+                .filter(product -> Objects.isNull(product.getLocation()))
                 .collect(Collectors.toSet());
     }
 
