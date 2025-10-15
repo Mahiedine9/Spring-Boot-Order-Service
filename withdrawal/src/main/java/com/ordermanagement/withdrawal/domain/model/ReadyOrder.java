@@ -25,4 +25,9 @@ public class ReadyOrder {
     public boolean isWaitingAtDock() {
         return this.dockId != null && "WAITING_AT_DOCK".equals(this.status);
     }
+
+    public void updateStatus(String newStatus) {
+        this.status = newStatus;
+        this.lastStatusChange = LocalDateTime.now();
+    }
 }
