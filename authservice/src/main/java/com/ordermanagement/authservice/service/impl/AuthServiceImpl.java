@@ -20,18 +20,10 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
 
-    /**
-     * UserAccountRepository used to manage the user accounts with JPA
-     */
     private final EmployeeRepository employeeRepository;
 
-    /**
-     * JWTService used to generate tokens
-     */
     private final JwtService jwtService;
-    /**
-     * BCryptPasswordEncoder used to encode passwords
-     */
+
     private final BCryptPasswordEncoder passwordEncoder;
 
     @Override
