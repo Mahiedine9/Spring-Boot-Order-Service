@@ -28,4 +28,11 @@ public class InMemoryDeliveryDockRepository implements DeliveryDockRepository {
                 .filter(dock -> dock.getNumber().equals(number))
                 .findFirst();
     }
+
+    @Override
+    public Optional<DeliveryDock> findAvailableDock() {
+        return deliveryDockCatalog.getDeliveryDocks().stream()
+                .filter(DeliveryDock::isAvailable)
+                .findFirst();
+    }
 }

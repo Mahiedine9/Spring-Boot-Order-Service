@@ -15,6 +15,7 @@ public class UserMapper {
             .password(entity.getPassword())
             .name(entity.getName())
             .role(entity.getRole())
+            .isActive(entity.getIsActive())
             .build();
     }
 
@@ -26,6 +27,7 @@ public class UserMapper {
             .password(domain.getPassword())
             .name(domain.getName())
             .role(domain.getRole())
+            .isActive(domain.getIsActive())
             .build();
     }
 
@@ -35,5 +37,6 @@ public class UserMapper {
         entity.setPassword(domain.getPassword());
         entity.setName(domain.getName());
         entity.setRole(domain.getRole());
+        entity.setIsActive(domain.getIsActive());
     }
 }

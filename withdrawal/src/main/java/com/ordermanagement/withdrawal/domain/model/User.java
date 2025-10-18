@@ -12,4 +12,18 @@ public class User {
     private String password;
     private String name;
     private UserRole role;
+    private Boolean isActive;
+
+    public boolean isAdmin() {
+        return this.role == UserRole.ADMIN;
+    }
+    public boolean isEmployee() {
+        return this.role == UserRole.EMPLOYEE;
+    }
+    public boolean isClient() {
+        return this.role == UserRole.CLIENT;
+    }
+    public boolean isActive() {
+        return this.isActive;
+    }
 }

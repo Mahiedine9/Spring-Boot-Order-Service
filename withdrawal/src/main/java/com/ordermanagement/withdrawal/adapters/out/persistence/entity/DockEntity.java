@@ -45,6 +45,6 @@ public class DockEntity {
     @Column(name = "width", nullable = false)
     private Integer width;
 
-    @Column(name = "available", nullable = false)
-    private Boolean available = true;
+    @Column(name = "is_available", nullable = false)
+    private Boolean isAvailable = true;
 }

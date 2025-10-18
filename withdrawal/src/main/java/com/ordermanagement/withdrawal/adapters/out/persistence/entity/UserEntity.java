@@ -33,7 +33,7 @@ public class UserEntity {
     @Column(name = "role", nullable = false, length = 30)
     private UserRole role;
 
-    @Column(name = "active", nullable = false)
+    @Column(name = "is_active", nullable = false)
     @Builder.Default
-    private Boolean active = true;
+    private Boolean isActive = true;
 }

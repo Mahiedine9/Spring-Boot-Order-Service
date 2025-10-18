@@ -12,4 +12,6 @@ public interface DeliveryDockRepository {
     DeliveryDockCatalog get();
 
     void save(DeliveryDockCatalog catalog);
+
+    Optional<DeliveryDock> findAvailableDock();
 }

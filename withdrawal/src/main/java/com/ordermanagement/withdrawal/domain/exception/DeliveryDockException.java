@@ -13,4 +13,8 @@ public class DeliveryDockException extends RuntimeException {
     public static DeliveryDockException alreadyExists(Integer number) {
         return new DeliveryDockException("Delivery dock " + number + " already exists");
     }
+
+    public static DeliveryDockException noAvailableDock() {
+        return new DeliveryDockException("No available delivery dock found");
+    }
 }

@@ -9,4 +9,5 @@ public class DeliveryDock {
     private Integer number;
     private Coordinate coordinate;
     private Size size;
+    private boolean isAvailable;
 }
