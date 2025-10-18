@@ -14,9 +14,4 @@ public class SpringConfig {
                                          ProductEventPublisher productEventPublisher) {
         return new ProductService(productRepository, productEventPublisher);
     }
-
-    @Bean
-    public RestTemplate restTemplate() {
-        return new RestTemplate();
-    }
 }
