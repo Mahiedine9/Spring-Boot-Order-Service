@@ -53,7 +53,7 @@ class OrderServiceTest {
                 .customerUserId(101L)
                 .totalAmount(new BigDecimal("75.50"))
                 .status("WAITING_AT_DOCK")
-                .dockId(5L)
+                .dockNumber(5)
                 .readyAt(LocalDateTime.now())
                 .lastStatusChange(LocalDateTime.now())
                 .build();
@@ -63,7 +63,7 @@ class OrderServiceTest {
                 .customerUserId(102L)
                 .totalAmount(new BigDecimal("120.00"))
                 .status("DELIVERED")
-                .dockId(10L)
+                .dockNumber(10)
                 .readyAt(LocalDateTime.now())
                 .lastStatusChange(LocalDateTime.now())
                 .build();
@@ -148,7 +148,7 @@ class OrderServiceTest {
                 .customerUserId(100L)
                 .totalAmount(new BigDecimal("60.00"))
                 .status("WAITING_AT_DOCK")
-                .dockId(3L)
+                .dockNumber(3)
                 .readyAt(LocalDateTime.now())
                 .lastStatusChange(LocalDateTime.now())
                 .build();
@@ -169,7 +169,7 @@ class OrderServiceTest {
 
         assertThat(updated).isPresent();
         assertThat(updated.get().getStatus()).isEqualTo("WAITING_AT_DOCK");
-        assertThat(updated.get().getDockId()).isEqualTo(3L);
+        assertThat(updated.get().getDockNumber()).isEqualTo(3);
         assertThat(updated.get().getTotalAmount()).isEqualTo(new BigDecimal("60.00"));
     }
 
@@ -197,7 +197,7 @@ class OrderServiceTest {
         when(orderRepository.findById(1L)).thenReturn(Optional.of(order1));
         when(orderRepository.get()).thenReturn(catalog);
 
-        orderService.assignDockToOrder(1L, 7L);
+        orderService.assignDockToOrder(1L, 7);
 
         ArgumentCaptor<OrderCatalog> catalogCaptor = ArgumentCaptor.forClass(OrderCatalog.class);
         verify(orderRepository).save(catalogCaptor.capture());
@@ -208,14 +208,14 @@ class OrderServiceTest {
                 .findFirst();
 
         assertThat(updated).isPresent();
-        assertThat(updated.get().getDockId()).isEqualTo(7L);
+        assertThat(updated.get().getDockNumber()).isEqualTo(7);
     }
 
     @Test
     void assignDockToOrder_shouldThrowExceptionWhenOrderNotFound() {
         when(orderRepository.findById(999L)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> orderService.assignDockToOrder(999L, 5L))
+        assertThatThrownBy(() -> orderService.assignDockToOrder(999L, 5))
                 .isInstanceOf(ReadyOrderException.class);
 
         verify(orderRepository, never()).save(any());
@@ -268,4 +268,4 @@ class OrderServiceTest {
 
         verify(orderRepository, never()).save(any());
     }
-}
+}   
