@@ -46,6 +46,12 @@ public class ProductService {
         return productRepository.get().getProducts();
     }
 
+    private void validateAdmin(User user) {
+        if (!user.role().isAdmin()) {
+            throw ProductServiceException.unauthorizedAccess();
+        }
+    }
+
     private void ensureLocationIsFree(Location productLocation) {
         productRepository.findByLocation(productLocation).ifPresent(existingProduct -> {
             throw ProductServiceException.locationOccupied(formatLocation(productLocation), existingProduct.getCode().getValue());
