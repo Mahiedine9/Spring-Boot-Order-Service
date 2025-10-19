@@ -28,8 +28,8 @@ public class ReadyOrderEntity {
     @Column(name = "status", nullable = false)
     private String status;
    
-    @Column(name = "dock_id")
-    private Long dockId;
+    @Column(name = "dock_number")
+    private Integer dockNumber;
    
     @Column(name = "last_status_change", nullable = false)
     private LocalDateTime lastStatusChange;

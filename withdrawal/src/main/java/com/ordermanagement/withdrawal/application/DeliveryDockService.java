@@ -40,7 +40,6 @@ public class DeliveryDockService {
     }
 
     public void updateDock(DeliveryDock deliveryDock) {
-        // TODO : take 2 docks into params?
         DeliveryDockCatalog current = dockRepository.get();
 
         if (current.getDeliveryDocks().stream()

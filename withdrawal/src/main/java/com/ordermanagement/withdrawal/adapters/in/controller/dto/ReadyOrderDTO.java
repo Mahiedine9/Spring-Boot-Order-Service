@@ -1,6 +1,7 @@
 package com.ordermanagement.withdrawal.adapters.in.controller.dto;
 
 import com.ordermanagement.withdrawal.domain.model.ReadyOrder;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -19,7 +20,7 @@ public class ReadyOrderDTO {
     private Long customerUserId;
     private BigDecimal totalAmount;
     private String status;
-    private Long dockId;
+    private Integer dockNumber;
     private LocalDateTime readyAt;
     private LocalDateTime lastStatusChange;
 
@@ -29,7 +30,7 @@ public class ReadyOrderDTO {
                 .customerUserId(order.getCustomerUserId())
                 .totalAmount(order.getTotalAmount())
                 .status(order.getStatus())
-                .dockId(order.getDockId())
+                .dockNumber(order.getDockNumber())
                 .readyAt(order.getReadyAt())
                 .lastStatusChange(order.getLastStatusChange())
                 .build();

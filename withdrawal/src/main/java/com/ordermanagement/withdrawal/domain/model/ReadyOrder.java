@@ -6,6 +6,7 @@ import lombok.Data;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+
 @Data
 @Builder
 public class ReadyOrder {
@@ -14,20 +15,24 @@ public class ReadyOrder {
     private BigDecimal totalAmount;
     private LocalDateTime readyAt;
     private String status;
-    private Long dockId;
+    private Integer dockNumber;
     private Long customerUserId;
     private LocalDateTime lastStatusChange;
 
-    public void assignDock(Long dockId) {
-        this.dockId = dockId;
+    public void assignDock(Integer dockNumber) {
+        this.dockNumber = dockNumber;
     }
-
     public boolean isWaitingAtDock() {
-        return this.dockId != null && "WAITING_AT_DOCK".equals(this.status);
+        return this.dockNumber != null && "WAITING_AT_DOCK".equals(this.status);
     }
-
     public void updateStatus(String newStatus) {
         this.status = newStatus;
         this.lastStatusChange = LocalDateTime.now();
+    }
+    public boolean isReady() {
+        return "READY".equals(this.status);
+    }
+    public boolean hasDockAssigned() {
+        return this.dockNumber != null;
     }
 }

@@ -56,11 +56,11 @@ public class OrderRessource {
         return ResponseEntity.ok(dtos);
     }
 
-    @PostMapping("/{orderId}/assign-dock/{dockId}")
+    @PostMapping("/{orderId}/assign-dock/{dockNumber}")
     public ResponseEntity<Void> assignDock(
             @PathVariable Long orderId,
-            @PathVariable Long dockId) {
-        orderService.assignDockToOrder(orderId, dockId);
+            @PathVariable Integer dockNumber) {
+        orderService.assignDockToOrder(orderId, dockNumber);
         return ResponseEntity.ok().build();
     }
 

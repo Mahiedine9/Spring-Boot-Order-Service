@@ -43,9 +43,9 @@ public class OrderService {
         orderRepository.save(OrderCatalog.with(updated));
     }
 
-    public void assignDockToOrder(Long orderId, Long dockId) {
+    public void assignDockToOrder(Long orderId, Integer dockNumber) {
         ReadyOrder order = getOrder(orderId);
-        order.assignDock(dockId);
+        order.assignDock(dockNumber);
         updateOrder(order);
     }
 

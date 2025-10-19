@@ -10,10 +10,18 @@ import java.time.LocalDateTime;
 public class PickupTicket {
     private Long id;
     private Long orderId;
-    private Long dockId;
+    private Integer dockNumber;
     private String barcode;
     private String customerNoSnapshot;
     private String customerNameSnapshot;
     private LocalDateTime createdAt;
     private LocalDateTime endedAt;
+
+    public boolean isCompleted() {
+        return endedAt != null;
+    }
+
+    public void markAsCompleted() {
+        this.endedAt = LocalDateTime.now();
+    }
 }

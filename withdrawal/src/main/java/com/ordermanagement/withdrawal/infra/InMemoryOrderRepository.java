@@ -5,6 +5,9 @@ import com.ordermanagement.withdrawal.component.OrderCatalog;
 import com.ordermanagement.withdrawal.domain.model.ReadyOrder;
 import com.ordermanagement.withdrawal.domain.port.OrderRepository;
 
+import lombok.RequiredArgsConstructor;
+
+@RequiredArgsConstructor
 public class InMemoryOrderRepository implements OrderRepository {
 
     private OrderCatalog orderCatalog = OrderCatalog.EMPTY;

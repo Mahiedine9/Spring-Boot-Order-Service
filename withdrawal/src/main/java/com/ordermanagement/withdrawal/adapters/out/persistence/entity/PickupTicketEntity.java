@@ -21,8 +21,8 @@ public class PickupTicketEntity {
     @Column(name = "order_id", nullable = false)
     private Long orderId;
 
-    @Column(name = "dock_id", nullable = false)
-    private Long dockId;
+    @Column(name = "dock_number", nullable = false)
+    private Integer dockNumber;
 
     @Column(name = "barcode", nullable = false, unique = true, length = 50)
     private String barcode;

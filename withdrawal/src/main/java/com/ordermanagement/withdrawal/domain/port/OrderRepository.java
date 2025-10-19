@@ -7,7 +7,10 @@ import com.ordermanagement.withdrawal.domain.model.ReadyOrder;
 public interface OrderRepository {
 
     Optional<ReadyOrder> findById(Long id);
+
     OrderCatalog get();
+
     void save(OrderCatalog catalog);
+    
     Optional<ReadyOrder> findReadyOrderByCustomerUserId(Long customerUserId);
 }

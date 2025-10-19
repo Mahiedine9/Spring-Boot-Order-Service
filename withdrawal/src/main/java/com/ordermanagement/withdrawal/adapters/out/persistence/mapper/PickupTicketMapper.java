@@ -11,7 +11,7 @@ public class PickupTicketMapper {
         return PickupTicket.builder()
             .id(entity.getId())
             .orderId(entity.getOrderId())
-            .dockId(entity.getDockId())
+            .dockNumber(entity.getDockNumber())
             .barcode(entity.getBarcode())
             .customerNoSnapshot(entity.getCustomerNoSnapshot())
             .customerNameSnapshot(entity.getCustomerNameSnapshot())
@@ -24,7 +24,7 @@ public class PickupTicketMapper {
         return PickupTicketEntity.builder()
             .id(domain.getId())
             .orderId(domain.getOrderId())
-            .dockId(domain.getDockId())
+            .dockNumber(domain.getDockNumber())
             .barcode(domain.getBarcode())
             .customerNoSnapshot(domain.getCustomerNoSnapshot())
             .customerNameSnapshot(domain.getCustomerNameSnapshot())
@@ -35,7 +35,7 @@ public class PickupTicketMapper {
 
     public void updateEntity(PickupTicket domain, PickupTicketEntity entity) {
         entity.setOrderId(domain.getOrderId());
-        entity.setDockId(domain.getDockId());
+        entity.setDockNumber(domain.getDockNumber());
         entity.setBarcode(domain.getBarcode());
         entity.setCustomerNoSnapshot(domain.getCustomerNoSnapshot());
         entity.setCustomerNameSnapshot(domain.getCustomerNameSnapshot());

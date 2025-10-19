@@ -13,4 +13,12 @@ public class ReadyOrderException extends RuntimeException {
     public static ReadyOrderException noOrderForCustomer(String customerUserId) {
         return new ReadyOrderException("No ready order found for customer user id: " + customerUserId);
     }
+
+    public static ReadyOrderException alreadyAssigned(Long orderId) {
+        return new ReadyOrderException("Order with id " + orderId + " is already assigned to a pickup ticket");
+    }
+
+    public static ReadyOrderException notReady(Long orderId) {
+        return new ReadyOrderException("Order with id " + orderId + " is not in READY status");
+    }
 }

@@ -13,7 +13,7 @@ public class ReadyOrderMapper {
             .totalAmount(entity.getTotalAmount())
             .readyAt(entity.getReadyAt())
             .status(entity.getStatus())
-            .dockId(entity.getDockId())
+            .dockNumber(entity.getDockNumber())
             .customerUserId(entity.getCustomerUserId())
             .lastStatusChange(entity.getLastStatusChange())
             .build();
@@ -25,7 +25,7 @@ public class ReadyOrderMapper {
             .totalAmount(domain.getTotalAmount())
             .readyAt(domain.getReadyAt())
             .status(domain.getStatus())
-            .dockId(domain.getDockId())
+            .dockNumber(domain.getDockNumber())
             .customerUserId(domain.getCustomerUserId())
             .lastStatusChange(domain.getLastStatusChange())
             .build();
@@ -35,7 +35,7 @@ public class ReadyOrderMapper {
         entity.setTotalAmount(domain.getTotalAmount());
         entity.setReadyAt(domain.getReadyAt());
         entity.setStatus(domain.getStatus());
-        entity.setDockId(domain.getDockId());
+        entity.setDockNumber(domain.getDockNumber());
         entity.setCustomerUserId(domain.getCustomerUserId());
         entity.setLastStatusChange(domain.getLastStatusChange());
     }
