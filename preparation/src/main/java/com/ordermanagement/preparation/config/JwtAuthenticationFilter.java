@@ -33,18 +33,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
 
         String authHeader = request.getHeader("Authorization");
-        System.out.println("\n");
-        System.out.println(request);
-        System.out.println("\n");
 
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
             String token = authHeader.substring(7);
 
             try {
                 Jwt jwt = jwtDecoder.decode(token);
-                System.out.println("\n");
-                System.out.println(jwt.toString());
-                System.out.println("\n");
                 String username = jwt.getSubject();
                 String role = jwt.getClaimAsString("role");
                 SimpleGrantedAuthority authority = new SimpleGrantedAuthority("ROLE_" + role);
