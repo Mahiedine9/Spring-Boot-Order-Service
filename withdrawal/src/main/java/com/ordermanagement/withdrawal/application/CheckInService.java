@@ -26,8 +26,6 @@ public class CheckInService {
     private final OrderService orderService;
     private final DeliveryDockService dockService;
     private final PickupTicketService ticketService;
-    
-
 
     public PickupTicket checkinCustomer(String customerNo) {
         User customer = userRepository.findByCustomerNo(customerNo)
@@ -54,7 +52,7 @@ public class CheckInService {
 
         DeliveryDock availableDock = findAvailableDock();
 
-        availableDock.occupy();
+        availableDock.setAvailable(false);
         dockService.updateDock(availableDock);
 
         order.assignDock(availableDock.getNumber());
@@ -74,7 +72,6 @@ public class CheckInService {
 
         return ticket;
     }
-
 
     private DeliveryDock findAvailableDock() {
         Optional<DeliveryDock> dockOpt = dockRepository.findAvailableDock();

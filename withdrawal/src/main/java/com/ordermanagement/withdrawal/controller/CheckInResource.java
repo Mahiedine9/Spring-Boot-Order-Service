@@ -1,9 +1,9 @@
-package com.ordermanagement.withdrawal.adapters.in.controller;
+package com.ordermanagement.withdrawal.controller;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.ordermanagement.withdrawal.adapters.in.controller.dto.PickupTicketDTO;
+import com.ordermanagement.withdrawal.controller.dto.PickupTicketDto;
 import com.ordermanagement.withdrawal.application.CheckInService;
 import com.ordermanagement.withdrawal.domain.model.PickupTicket;
 
@@ -21,9 +21,9 @@ public class CheckInResource {
     private final CheckInService checkInService;
 
     @PostMapping("{customerNo}")
-    public ResponseEntity<PickupTicketDTO> checkIn(@PathVariable String customerNo) {
+    public ResponseEntity<PickupTicketDto> checkIn(@PathVariable String customerNo) {
         PickupTicket ticket = checkInService.checkinCustomer(customerNo);
         
-        return ResponseEntity.ok(PickupTicketDTO.fromDomain(ticket));
+        return ResponseEntity.ok(PickupTicketDto.from(ticket));
     }
 }

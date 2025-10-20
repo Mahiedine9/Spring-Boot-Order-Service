@@ -1,4 +1,4 @@
-package com.ordermanagement.withdrawal.adapters.in.controller;
+package com.ordermanagement.withdrawal.controller;
 
 import com.ordermanagement.withdrawal.application.DeliveryValidationService;
 import lombok.RequiredArgsConstructor;

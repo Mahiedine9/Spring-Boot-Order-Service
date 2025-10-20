@@ -1,4 +1,4 @@
-package com.ordermanagement.withdrawal.adapters.in.controller.dto;
+package com.ordermanagement.withdrawal.controller.dto;
 
 import java.time.LocalDateTime;
 
@@ -7,7 +7,7 @@ import com.ordermanagement.withdrawal.domain.model.PickupTicket;
 import lombok.Builder;
 
 @Builder
-public record PickupTicketDTO(
+public record PickupTicketDto(
     Long id,
     Long orderId,
     Integer dockNumber,
@@ -15,8 +15,8 @@ public record PickupTicketDTO(
     String customerName,
     LocalDateTime createdAt
 ) {
-    public static PickupTicketDTO fromDomain(PickupTicket ticket) {
-        return PickupTicketDTO.builder()
+    public static PickupTicketDto from(PickupTicket ticket) {
+        return PickupTicketDto.builder()
             .id(ticket.getId())
             .orderId(ticket.getOrderId())
             .dockNumber(ticket.getDockNumber())

@@ -6,11 +6,9 @@ import lombok.Data;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-
 @Data
 @Builder
 public class ReadyOrder {
-   
     private Long orderId;
     private BigDecimal totalAmount;
     private LocalDateTime readyAt;

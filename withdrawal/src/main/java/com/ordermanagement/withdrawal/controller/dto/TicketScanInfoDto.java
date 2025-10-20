@@ -1,18 +1,18 @@
-package com.ordermanagement.withdrawal.adapters.in.controller.dto;
+package com.ordermanagement.withdrawal.controller.dto;
 
 import com.ordermanagement.withdrawal.domain.model.TicketScanInfo;
 
 import lombok.Builder;
 
 @Builder
-public record TicketScanInfoDTO(
+public record TicketScanInfoDto(
     Long orderId,
     String status,
     String customerName,
     Integer dockNumber
 ) {
-    public static TicketScanInfoDTO fromDomain(TicketScanInfo domain) {
-        return TicketScanInfoDTO.builder()
+    public static TicketScanInfoDto from(TicketScanInfo domain) {
+        return TicketScanInfoDto.builder()
             .orderId(domain.getOrderId())
             .status(domain.getOrderStatus())
             .customerName(domain.getCustomerName())

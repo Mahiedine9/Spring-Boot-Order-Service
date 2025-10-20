@@ -1,8 +1,8 @@
-package com.ordermanagement.withdrawal.adapters.in.controller;
+package com.ordermanagement.withdrawal.controller;
 
 import org.springframework.web.bind.annotation.RestController;
 
-import com.ordermanagement.withdrawal.adapters.in.controller.dto.ReadyOrderDTO;
+import com.ordermanagement.withdrawal.controller.dto.ReadyOrderDto;
 import com.ordermanagement.withdrawal.application.OrderService;
 import com.ordermanagement.withdrawal.domain.model.ReadyOrder;
 
@@ -27,31 +27,31 @@ public class OrderRessource {
     private final OrderService orderService;
 
     @GetMapping
-    public ResponseEntity<Set<ReadyOrderDTO>> listOrders() {
+    public ResponseEntity<Set<ReadyOrderDto>> listOrders() {
         Set<ReadyOrder> orders = orderService.listOrders();
-        Set<ReadyOrderDTO> dtos = orders.stream()
-                .map(ReadyOrderDTO::fromDomain)
+        Set<ReadyOrderDto> dtos = orders.stream()
+                .map(ReadyOrderDto::from)
                 .collect(Collectors.toSet());
         return ResponseEntity.ok(dtos);
     }
 
     @GetMapping("/{orderId}")
-    public ResponseEntity<ReadyOrderDTO> getOrderById(@PathVariable Long orderId) {
+    public ResponseEntity<ReadyOrderDto> getOrderById(@PathVariable Long orderId) {
         ReadyOrder order = orderService.getOrder(orderId);
-        return ResponseEntity.ok(ReadyOrderDTO.fromDomain(order));
+        return ResponseEntity.ok(ReadyOrderDto.from(order));
     }
 
     @GetMapping("/customer/{customerUserId}")
-    public ResponseEntity<ReadyOrderDTO> getOrderByCustomerUserId(@PathVariable Long customerUserId) {
+    public ResponseEntity<ReadyOrderDto> getOrderByCustomerUserId(@PathVariable Long customerUserId) {
         ReadyOrder order = orderService.findReadyOrderByCustomerUserId(customerUserId);
-        return ResponseEntity.ok(ReadyOrderDTO.fromDomain(order));
+        return ResponseEntity.ok(ReadyOrderDto.from(order));
     }
 
     @GetMapping("/waiting")
-    public ResponseEntity<Set<ReadyOrderDTO>> listOrdersWaitingAtDock() {
+    public ResponseEntity<Set<ReadyOrderDto>> listOrdersWaitingAtDock() {
         Set<ReadyOrder> orders = orderService.listOrdersWaitingAtDock();
-        Set<ReadyOrderDTO> dtos = orders.stream()
-                .map(ReadyOrderDTO::fromDomain)
+        Set<ReadyOrderDto> dtos = orders.stream()
+                .map(ReadyOrderDto::from)
                 .collect(Collectors.toSet());
         return ResponseEntity.ok(dtos);
     }

@@ -1,4 +1,4 @@
-package com.ordermanagement.withdrawal.adapters.in.controller.dto;
+package com.ordermanagement.withdrawal.controller.dto;
 
 import com.ordermanagement.withdrawal.domain.model.ReadyOrder;
 
@@ -14,8 +14,7 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class ReadyOrderDTO {
-
+public class ReadyOrderDto {
     private Long orderId;
     private Long customerUserId;
     private BigDecimal totalAmount;
@@ -24,8 +23,8 @@ public class ReadyOrderDTO {
     private LocalDateTime readyAt;
     private LocalDateTime lastStatusChange;
 
-    public static ReadyOrderDTO fromDomain(ReadyOrder order) {
-        return ReadyOrderDTO.builder()
+    public static ReadyOrderDto from(ReadyOrder order) {
+        return ReadyOrderDto.builder()
                 .orderId(order.getOrderId())
                 .customerUserId(order.getCustomerUserId())
                 .totalAmount(order.getTotalAmount())

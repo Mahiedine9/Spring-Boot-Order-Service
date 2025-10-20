@@ -1,4 +1,4 @@
-package com.ordermanagement.withdrawal.adapters.in.controller.dto;
+package com.ordermanagement.withdrawal.controller.dto;
 
 import com.ordermanagement.withdrawal.domain.model.Coordinate;
 import com.ordermanagement.withdrawal.domain.model.DeliveryDock;
@@ -12,15 +12,15 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class DeliveryDockDTO {
+public class DeliveryDockDto {
 
     private Integer number;
     private Coordinate coordinate;
     private Size size;
     private Boolean available;
 
-    public static DeliveryDockDTO fromDomain(DeliveryDock dock) {
-        return DeliveryDockDTO.builder()
+    public static DeliveryDockDto from(DeliveryDock dock) {
+        return DeliveryDockDto.builder()
                 .number(dock.getNumber())
                 .coordinate(dock.getCoordinate())
                 .size(dock.getSize())

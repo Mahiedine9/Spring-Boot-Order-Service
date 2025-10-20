@@ -1,4 +1,4 @@
-package com.ordermanagement.withdrawal.adapters.in.controller;
+package com.ordermanagement.withdrawal.controller.dto;
 
 import com.ordermanagement.withdrawal.domain.model.Coordinate;
 import com.ordermanagement.withdrawal.domain.model.Size;
@@ -9,8 +9,8 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-class CreateDockRequest {
-    private Integer number;
+public class UpdateDockRequest {
     private Coordinate coordinate;
     private Size size;
+    private Boolean available;
 }

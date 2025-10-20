@@ -7,11 +7,12 @@ import java.util.Optional;
 
 public interface DeliveryDockRepository {
 
+    Optional<DeliveryDock> findAvailableDock();
+
     Optional<DeliveryDock> findByNumber(Integer number);
 
     DeliveryDockCatalog get();
 
     void save(DeliveryDockCatalog catalog);
 
-    Optional<DeliveryDock> findAvailableDock();
 }
