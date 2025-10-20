@@ -7,7 +7,6 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.ToString;
 
-import java.util.Collections;
 import java.util.Set;
 
 @Getter
@@ -17,5 +16,4 @@ import java.util.Set;
 @RequiredArgsConstructor(staticName = "with")
 public class PreparationZoneCatalog {
     private final Set<PreparationZone> preparationZones;
-    public static final PreparationZoneCatalog EMPTY = PreparationZoneCatalog.with(Collections.emptySet());
 }
