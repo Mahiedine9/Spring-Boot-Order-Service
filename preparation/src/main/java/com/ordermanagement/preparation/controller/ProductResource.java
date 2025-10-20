@@ -1,6 +1,5 @@
 package com.ordermanagement.preparation.controller;
 
-import com.ordermanagement.preparation.application.PreparationZoneService;
 import com.ordermanagement.preparation.application.ProductService;
 import com.ordermanagement.preparation.controller.dto.AssignStorageLevelResponse;
 import com.ordermanagement.preparation.controller.dto.LocationDto;
@@ -29,6 +28,7 @@ public class ProductResource {
     @NonNull
     private final ProductService productService;
 
+    // US : Admin — "Fournir une liste des produits dont l’emplacement n’est pas encore défini."
     @GetMapping
     public GetProductsResponse getProductsWithoutLocation() {
         final List<ProductDto> products = productService.findProductsWithoutLocation()
@@ -41,6 +41,7 @@ public class ProductResource {
                 .build();
     }
 
+    // US : (utile back-office) — lister tous les produits (pas strictement requis mais pratique)
     @GetMapping("/all")
     public GetProductsResponse getAllProducts() {
         final List<ProductDto> products = productService.findAllProducts()
@@ -53,6 +54,8 @@ public class ProductResource {
                 .build();
     }
 
+    // US : Admin — "permettre la saisie de localisation des produits" + contrainte d’unicité
+    //        Si l’emplacement est déjà pris, ProductService lève une ProductServiceException avec le produit concerné.
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/{productCode}/location/{productLocation}")
     public AssignLocationResponse assignLocation(
@@ -72,6 +75,7 @@ public class ProductResource {
                 .build();
     }
 
+    // US : Admin — "permettre la saisie et la modification du niveau de conservation température des produits"
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/{productCode}/storageLevel/{storageLevel}")
     public AssignStorageLevelResponse assignStorageLevel(
