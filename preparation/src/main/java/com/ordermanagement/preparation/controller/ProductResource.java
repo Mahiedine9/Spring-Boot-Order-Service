@@ -1,12 +1,15 @@
 package com.ordermanagement.preparation.controller;
 
+import com.ordermanagement.preparation.application.PreparationZoneService;
 import com.ordermanagement.preparation.application.ProductService;
+import com.ordermanagement.preparation.controller.dto.AssignStorageLevelResponse;
 import com.ordermanagement.preparation.controller.dto.LocationDto;
 import com.ordermanagement.preparation.controller.dto.ProductDto;
 import com.ordermanagement.preparation.controller.dto.AssignLocationResponse;
 import com.ordermanagement.preparation.controller.dto.GetProductsResponse;
 import com.ordermanagement.preparation.domain.model.Location;
 import com.ordermanagement.preparation.domain.model.ProductCode;
+import com.ordermanagement.preparation.domain.model.StorageLevel;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -50,7 +53,7 @@ public class ProductResource {
                 .build();
     }
 
-    @PreAuthorize("has_role('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/{productCode}/location/{productLocation}")
     public AssignLocationResponse assignLocation(
             @PathVariable String productCode,
@@ -66,6 +69,25 @@ public class ProductResource {
         return AssignLocationResponse.builder()
                 .productCode(productCode)
                 .location(LocationDto.from(location))
+                .build();
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PostMapping("/{productCode}/storageLevel/{storageLevel}")
+    public AssignStorageLevelResponse assignStorageLevel(
+            @PathVariable String productCode,
+            @PathVariable String storageLevel) {
+
+        StorageLevel level = StorageLevel.from(storageLevel);
+
+        productService.assignStorageLevelToProduct(
+                ProductCode.from(productCode),
+                level
+        );
+
+        return AssignStorageLevelResponse.builder()
+                .productCode(productCode)
+                .storageLevel(level)
                 .build();
     }
 }

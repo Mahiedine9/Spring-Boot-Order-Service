@@ -6,10 +6,12 @@ import com.ordermanagement.preparation.domain.exception.ProductServiceException;
 import com.ordermanagement.preparation.domain.model.Location;
 import com.ordermanagement.preparation.domain.model.Product;
 import com.ordermanagement.preparation.domain.model.ProductCode;
+import com.ordermanagement.preparation.domain.model.StorageLevel;
 import com.ordermanagement.preparation.domain.port.ProductRepository;
 import com.ordermanagement.preparation.infra.ProductEventPublisher;
 import lombok.RequiredArgsConstructor;
 
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -36,9 +38,17 @@ public class ProductService {
         );
     }
 
+    public void assignStorageLevelToProduct(ProductCode productCode, StorageLevel storageLevel) {
+
+        Product product = findExistingProduct(productCode);
+        product.setStorageLevel(storageLevel);
+
+        updateCatalogWith(product);
+    }
+
     public Set<Product> findProductsWithoutLocation() {
         return productRepository.get().getProducts().stream()
-                .filter(product -> product.getLocation().equals(Location.UNASSIGNED))
+                .filter(product -> Objects.isNull(product.getLocation()))
                 .collect(Collectors.toSet());
     }
 
@@ -48,7 +58,7 @@ public class ProductService {
 
     private void ensureLocationIsFree(Location productLocation) {
         productRepository.findByLocation(productLocation).ifPresent(existingProduct -> {
-            throw ProductServiceException.locationOccupied(formatLocation(productLocation), existingProduct.getCode().getValue());
+            throw ProductServiceException.locationOccupied(formatLocation(productLocation), existingProduct.getProductCode().getValue());
         });
     }
 
@@ -61,7 +71,7 @@ public class ProductService {
         ProductCatalog currentCatalog = productRepository.get();
 
         Set<Product> updatedProducts = currentCatalog.getProducts().stream()
-                .map(existing -> existing.getCode().equals(updatedProduct.getCode())
+                .map(existing -> existing.getProductCode().equals(updatedProduct.getProductCode())
                         ? updatedProduct
                         : existing)
                 .collect(Collectors.toSet());
