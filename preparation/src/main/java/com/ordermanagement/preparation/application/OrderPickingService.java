@@ -11,7 +11,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
-public class AislePickingService {
+public class OrderPickingService {
 
     private final ProductRepository productRepository;
 
@@ -34,5 +34,19 @@ public class AislePickingService {
 
         return !productsInAisle.isEmpty() &&
                 productsInAisle.stream().allMatch(Product::isPicked);
+    }
+
+    public List<Product> generatePickingList() {
+        return productRepository.get().getProducts().stream()
+                .filter(product -> !product.isPicked())
+                .toList();
+    }
+
+    public List<Product> getUnfinishedAisles() {
+        Set<Product> allProducts = productRepository.get().getProducts();
+
+        return allProducts.stream()
+                .filter(product -> !product.isPicked() && product.getLocation() != null)
+                .toList();
     }
 }

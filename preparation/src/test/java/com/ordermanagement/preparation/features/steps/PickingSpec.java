@@ -1,7 +1,6 @@
 package com.ordermanagement.preparation.features.steps;
 
-import com.ordermanagement.preparation.application.AislePickingService;
-import com.ordermanagement.preparation.application.PickingListService;
+import com.ordermanagement.preparation.application.OrderPickingService;
 import com.ordermanagement.preparation.component.ProductCatalog;
 import com.ordermanagement.preparation.domain.model.Aisle;
 import com.ordermanagement.preparation.domain.model.Location;
@@ -29,10 +28,7 @@ public class PickingSpec {
     private ProductRepository productRepository;
 
     @Autowired
-    private PickingListService pickingListService;
-
-    @Autowired
-    private AislePickingService aislePickingService;
+    private OrderPickingService orderPickingService;
 
     private List<Product> generatedPickingList;
 
@@ -139,7 +135,7 @@ public class PickingSpec {
     @Quand("l'employé demande la liste des produits à prélever")
     public void l_employe_demande_la_liste_des_produits_aprelever() {
         try {
-            generatedPickingList = pickingListService.generatePickingList();
+            generatedPickingList = orderPickingService.generatePickingList();
         } catch (Throwable t) {
             throwable = t;
         }
@@ -150,7 +146,7 @@ public class PickingSpec {
         Aisle aisle = Aisle.valueOf(aisleValue);
 
         try {
-            aislePickingService.validateAislePicking(aisle);
+            orderPickingService.validateAislePicking(aisle);
         } catch (Throwable e) {
             throwable = e;
         }
@@ -158,7 +154,7 @@ public class PickingSpec {
 
     @Quand("l'employé consulte l'état d'avancement du picking")
     public void employe_consulte_l_etat_d_avancement_du_picking() {
-        generatedPickingList = pickingListService.getUnfinishedAisles();
+        generatedPickingList = orderPickingService.getUnfinishedAisles();
     }
 
     @Quand("l'employé demande la liste des produits à préparer pour le niveau de conservation {string}")
@@ -182,7 +178,7 @@ public class PickingSpec {
     public void le_picking_de_lallee_est_marque_comme_termine(String aisleValue) {
         Aisle aisle = Aisle.valueOf(aisleValue);
 
-        assertThat(aislePickingService.isPickingComplete(aisle)).isTrue();
+        assertThat(orderPickingService.isPickingComplete(aisle)).isTrue();
     }
 
     @Alors("le système affiche les allées dont la préparation n'est pas encore terminée")

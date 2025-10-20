@@ -1,12 +1,18 @@
 package com.ordermanagement.preparation.domain.model;
 
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.ToString;
 
+@Getter
 @ToString
+@RequiredArgsConstructor
 public enum StorageLevel {
-    AMBIENT,
-    CHILLED,
-    FROZEN;
+    AMBIENT(1),
+    CHILLED(2),
+    FROZEN(3);
+
+    private final int priority;
 
     public static StorageLevel from(String value) {
 

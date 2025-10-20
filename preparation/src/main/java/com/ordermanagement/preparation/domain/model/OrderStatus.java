@@ -1,6 +1,15 @@
 package com.ordermanagement.preparation.domain.model;
 
 public enum OrderStatus {
-    IN_PROCESS,
-    READY_TO_DELIVER
+    PENDING,
+    READY_TO_DELIVER;
+
+    public static OrderStatus from(String value) {
+
+        return switch (value) {
+            case "En préparation" -> PENDING;
+            case "Prête à livrer" -> READY_TO_DELIVER;
+            default -> throw new IllegalArgumentException("Unknown order status: " + value);
+        };
+    }
 }

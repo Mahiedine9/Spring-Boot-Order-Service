@@ -1,41 +1,37 @@
 # language: fr
-Fonctionnalité: Préparation des commandes à livrer
-  En tant qu'employé
-  Je veux préparer les commandes à livrer dans les prochaines 60 minutes
-  Afin de ranger les produits correctement dans les casiers et que les commandes soient prêtes à livrer
+Fonctionnalité: Gestions des livraisons
 
-  Scénario: Consultation des commandes à préparer
-    Étant donné des commandes à livrer dans les 60 prochaines minutes
-    Quand l'utilisateur "employé1" demande la liste des commandes à préparer
-    Alors le système affiche la liste des commandes disponibles pour préparation
+  Scénario: Afficher la liste des commandes à préparer
+    Étant donné qu'il y a des commandes à livrer dans les 60 prochaines minutes
+    Quand l'employé demande la liste des commandes à préparer
+    Alors le système affiche toutes les commandes à préparer
+    Et chaque commande affiche son numéro et son statut
 
-  Scénario: Sélection d'une commande à préparer
-    Étant donné que la commande "CMD001" est disponible pour préparation
-    Quand l'utilisateur "employé1" sélectionne la commande "CMD001"
-    Alors le système affiche les produits à préparer pour cette commande par niveau de température
+  Scénario: Commencer la préparation d'une commande
+    Étant donné une commande 001 à préparer
+    Et un casier numéro 25
+    Quand l'employé commence la préparation de la commande 001 dans le casier 25 pour le niveau de température "ambient"
+    Alors le système fournit la liste des produits à préparer pour la commande 001 et ce niveau de température "ambient"
 
-  Scénario: Préparation des produits pour un casier et un niveau de température
-    Étant donné la commande "CMD001" sélectionnée
-    Et un casier numéro "C01" disponible pour ranger les produits
-    Et des produits à préparer pour le niveau de conservation "frais"
-    Quand l'utilisateur "employé1" ajoute le produit "P001" quantité 2 au casier "C01"
-    Alors le produit "P001" est associé au casier "C01"
-    Et la liste des produits à préparer pour ce niveau est mise à jour
+  Scénario: Ajouter un produit dans le casier
+    Étant donné une commande 156 à préparer
+    Et un casier numéro 25
+    Quand l'employé range le produit "P001" dans le casier 25
+    Alors le produit "P001" est associé au casier 25 pour la commande 156
 
-  Scénario: Remplissage du casier et poursuite avec les produits suivants
-    Étant donné le casier "C01" est presque plein
-    Quand l'utilisateur "employé1" ajoute un produit qui remplit le casier
-    Alors le système indique que le casier est plein
-    Et la liste des produits restants pour ce niveau est affichée
-    Quand l'utilisateur "employé1" continue à ajouter les produits suivants
-    Alors les produits sont rangés jusqu'à ce que le niveau de température soit complet
+  Scénario: Compléter le remplissage d'un casier
+    Étant donné le casier 15 en cours de préparation
+    Et le casier est plein
+    Quand l'employé termine le remplissage du casier 15
+    Alors le système enregistre les produits rangés
+    Et l'employé peut reprendre la préparation avec les produits restants
 
-  Scénario: Passage au niveau de température suivant
-    Étant donné tous les produits du niveau "frais" de la commande "CMD001" ont été rangés
-    Quand l'utilisateur "employé1" commence la préparation des produits du niveau "froids"
-    Alors le système affiche la liste des produits à préparer pour le niveau "froids"
+  Scénario: Passer au niveau de température suivant
+    Étant donné que tous les produits d'un niveau de température sont rangés
+    Quand l'employé passe au niveau de température suivant pour la commande 177
+    Alors le système fournit la liste des produits restants pour ce nouveau niveau
 
-  Scénario: Commande prête à livrer
-    Étant donné tous les produits de la commande "CMD001" ont été rangés dans les casiers
-    Quand l'utilisateur "employé1" termine la préparation
-    Alors le statut de la commande "CMD001" devient "prête à livrer"
+  Scénario: Finaliser la préparation d'une commande
+    Étant donné que tous les produits de la commande 167 ont été rangés dans les casiers
+    Quand l'employé termine la préparation de la commande 167
+    Alors le statut de la commande 167 devient "Prête à livrer"

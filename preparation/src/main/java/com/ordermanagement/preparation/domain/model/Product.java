@@ -17,5 +17,6 @@ public class Product {
     private Location location;
     private StorageLevel storageLevel;
     private Integer productQuantity;
+    private Integer lockerNumber;
     boolean isPicked;
 }

@@ -1,14 +1,12 @@
 package com.ordermanagement.preparation;
 
-import com.ordermanagement.preparation.application.AislePickingService;
-import com.ordermanagement.preparation.application.PickingListService;
-import com.ordermanagement.preparation.application.PreparationService;
+import com.ordermanagement.preparation.application.OrderPickingService;
 import com.ordermanagement.preparation.application.PreparationZoneService;
 import com.ordermanagement.preparation.application.ProductService;
-import com.ordermanagement.preparation.domain.port.CommandRepository;
-import com.ordermanagement.preparation.domain.port.LockerRepository;
+import com.ordermanagement.preparation.domain.port.OrderRepository;
 import com.ordermanagement.preparation.domain.port.PreparationZoneRepository;
 import com.ordermanagement.preparation.domain.port.ProductRepository;
+import com.ordermanagement.preparation.infra.InMemoryOrderRepository;
 import com.ordermanagement.preparation.infra.InMemoryPreparationZoneRepository;
 import com.ordermanagement.preparation.infra.InMemoryProductRepository;
 import com.ordermanagement.preparation.infra.ProductEventPublisher;
@@ -35,6 +33,11 @@ public class SpringConfig {
     }
 
     @Bean
+    public OrderRepository orderRepository() {
+        return new InMemoryOrderRepository();
+    }
+
+    @Bean
     public PreparationZoneRepository preparationZoneRepository() {
         return new InMemoryPreparationZoneRepository();
     }
@@ -45,12 +48,7 @@ public class SpringConfig {
     }
 
     @Bean
-    public AislePickingService aislePickingService(ProductRepository productRepository) {
-        return new AislePickingService(productRepository);
-    }
-
-    @Bean
-    public PickingListService pickingListService(ProductRepository productRepository) {
-        return new PickingListService(productRepository);
+    public OrderPickingService aislePickingService(ProductRepository productRepository) {
+        return new OrderPickingService(productRepository);
     }
 }

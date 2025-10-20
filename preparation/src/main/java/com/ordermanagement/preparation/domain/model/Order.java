@@ -12,7 +12,8 @@ import java.util.List;
 @Builder
 @EqualsAndHashCode
 public class Order {
-    private final String id;
+    private final OrderNumber orderNumber;
     private final List<Product> products;
     private OrderStatus status;
+    private LockerNumber lockerNumber;
 }
