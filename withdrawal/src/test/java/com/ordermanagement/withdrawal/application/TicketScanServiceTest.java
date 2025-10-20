@@ -62,7 +62,7 @@ class TicketScanServiceTest {
         TicketScanInfo info = scanService.scanBarcode("ABC123");
 
         assertEquals(101L, info.getOrderId());
-        assertEquals("READY", info.getOrderStatus());
+        assertEquals(OrderStatus.READY_TO_DELIVER, info.getOrderStatus());
         assertEquals("John Doe", info.getCustomerName());
         assertEquals(5, info.getDockNumber());
 

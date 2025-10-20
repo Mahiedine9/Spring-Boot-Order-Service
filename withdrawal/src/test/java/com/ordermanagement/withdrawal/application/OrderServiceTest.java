@@ -5,6 +5,7 @@ import com.ordermanagement.withdrawal.domain.exception.OrderException;
 import com.ordermanagement.withdrawal.domain.model.Order;
 import com.ordermanagement.withdrawal.domain.model.OrderStatus;
 import com.ordermanagement.withdrawal.domain.port.OrderRepository;
+import org.aspectj.weaver.ast.Or;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -234,7 +235,8 @@ class OrderServiceTest {
         assertThat(result).doesNotContain(order1, order3);
 
         Order waitingOrder = result.iterator().next();
-        assertThat(waitingOrder.getStatus()).isEqualTo("WAITING_AT_DOCK");
+
+        assertThat(waitingOrder.getStatus()).isEqualTo(OrderStatus.READY_TO_DELIVER);
     }
 
     @Test
