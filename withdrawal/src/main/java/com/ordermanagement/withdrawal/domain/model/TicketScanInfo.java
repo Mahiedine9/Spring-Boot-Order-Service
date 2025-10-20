@@ -9,7 +9,7 @@ import lombok.RequiredArgsConstructor;
 @Builder
 public class TicketScanInfo {
     private final Long orderId;
-    private final String orderStatus;
+    private final OrderStatus orderStatus;
     private final String customerName;
     private final Integer dockNumber;
 }

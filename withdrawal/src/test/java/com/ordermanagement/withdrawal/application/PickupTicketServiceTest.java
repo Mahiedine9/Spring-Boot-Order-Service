@@ -29,7 +29,7 @@ class PickupTicketServiceTest {
         service = new PickupTicketService(ticketRepository);
 
         ticket1 = PickupTicket.builder()
-                .id(1L)
+                .ticketId(1L)
                 .orderId(101L)
                 .barcode("BARCODE123")
                 .dockNumber(1)
@@ -38,7 +38,7 @@ class PickupTicketServiceTest {
                 .build();
 
         ticket2 = PickupTicket.builder()
-                .id(2L)
+                .ticketId(2L)
                 .orderId(102L)
                 .barcode("BARCODE456")
                 .dockNumber(2)
@@ -83,7 +83,7 @@ class PickupTicketServiceTest {
     @Test
     void createTicket_shouldSaveNewTicket_whenBarcodeNotExists() {
         PickupTicket newTicket = PickupTicket.builder()
-                .id(3L)
+                .ticketId(3L)
                 .orderId(103L)
                 .barcode("BARCODE789")
                 .dockNumber(3)
@@ -105,7 +105,7 @@ class PickupTicketServiceTest {
         when(ticketRepository.findByBarcode("BARCODE123")).thenReturn(Optional.of(ticket1));
 
         PickupTicket duplicate = PickupTicket.builder()
-                .id(3L)
+                .ticketId(3L)
                 .orderId(103L)
                 .barcode("BARCODE123")
                 .build();
@@ -117,7 +117,7 @@ class PickupTicketServiceTest {
     @Test
     void updateTicket_shouldReplaceTicket_whenIdExists() {
         PickupTicket updated = PickupTicket.builder()
-                .id(1L)
+                .ticketId(1L)
                 .orderId(101L)
                 .barcode("BARCODE_UPDATED")
                 .dockNumber(10)
@@ -135,7 +135,7 @@ class PickupTicketServiceTest {
     @Test
     void updateTicket_shouldThrowException_whenIdNotFound() {
         PickupTicket updated = PickupTicket.builder()
-                .id(999L)
+                .ticketId(999L)
                 .orderId(201L)
                 .barcode("BARCODE_NEW")
                 .build();

@@ -14,7 +14,6 @@ import java.util.Set;
 @EqualsAndHashCode
 @RequiredArgsConstructor(staticName = "with")
 public class PickupTicketCatalog {
-
     private final Set<PickupTicket> pickupTickets;
 
     public static final PickupTicketCatalog EMPTY = PickupTicketCatalog.with(Collections.emptySet());

@@ -3,8 +3,9 @@ package com.ordermanagement.withdrawal.application;
 import com.ordermanagement.withdrawal.domain.exception.PickupTicketException;
 import com.ordermanagement.withdrawal.domain.model.Delivery;
 import com.ordermanagement.withdrawal.domain.model.DeliveryDock;
+import com.ordermanagement.withdrawal.domain.model.Order;
+import com.ordermanagement.withdrawal.domain.model.OrderStatus;
 import com.ordermanagement.withdrawal.domain.model.PickupTicket;
-import com.ordermanagement.withdrawal.domain.model.ReadyOrder;
 import lombok.RequiredArgsConstructor;
 
 import java.time.LocalDateTime;
@@ -12,26 +13,26 @@ import java.time.LocalDateTime;
 @RequiredArgsConstructor
 public class DeliveryValidationService {
 
-    private final PickupTicketService ticketService;
+    private final PickupTicketService pickupTicketService;
     private final OrderService orderService;
-    private final DeliveryDockService dockService;
+    private final DeliveryDockService deliveryDockService;
     private final DeliveryService deliveryService;
 
     public void validateDelivery(String barcode, Long employeeId) {
-        PickupTicket ticket = ticketService.getTicketByBarcode(barcode);
+        PickupTicket ticket = pickupTicketService.getTicketByBarcode(barcode);
 
         if (ticket.isCompleted()) {
-            throw PickupTicketException.alreadyUsedWithTicketId(ticket.getId());
+            throw PickupTicketException.alreadyUsedWithTicketId(ticket.getTicketId());
         }
 
-        ReadyOrder order = orderService.getOrder(ticket.getOrderId());
+        Order order = orderService.getOrder(ticket.getOrderId());
 
-        DeliveryDock dock = dockService.getDock(ticket.getDockNumber());
+        DeliveryDock dock = deliveryDockService.getDock(ticket.getDockNumber());
 
         ticket.markAsCompleted();
-        ticketService.updateTicket(ticket);
+        pickupTicketService.updateTicket(ticket);
 
-        order.updateStatus("DELIVERED");
+        order.updateStatus(OrderStatus.DELIVERED);
         orderService.updateOrder(order);
 
         DeliveryDock releasedDock = DeliveryDock.builder()
@@ -40,7 +41,8 @@ public class DeliveryValidationService {
                 .size(dock.getSize())
                 .isAvailable(true)
                 .build();
-        dockService.updateDock(releasedDock);
+
+        deliveryDockService.updateDock(releasedDock);
 
         Delivery delivery = Delivery.builder()
                 .orderId(order.getOrderId())
@@ -48,6 +50,7 @@ public class DeliveryValidationService {
                 .employeeId(employeeId)
                 .deliveredAt(LocalDateTime.now())
                 .build();
+
         deliveryService.createDelivery(delivery);
     }
 }

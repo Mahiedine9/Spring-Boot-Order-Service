@@ -1,84 +1,55 @@
 package com.ordermanagement.withdrawal.application;
 
-import java.time.LocalDateTime;
-import java.util.Optional;
-import java.util.UUID;
-
-import com.ordermanagement.withdrawal.domain.exception.DeliveryDockException;
-import com.ordermanagement.withdrawal.domain.exception.ReadyOrderException;
-import com.ordermanagement.withdrawal.domain.exception.UserException;
+import com.ordermanagement.withdrawal.domain.exception.OrderException;
 import com.ordermanagement.withdrawal.domain.model.DeliveryDock;
+import com.ordermanagement.withdrawal.domain.model.Order;
 import com.ordermanagement.withdrawal.domain.model.PickupTicket;
-import com.ordermanagement.withdrawal.domain.model.ReadyOrder;
-import com.ordermanagement.withdrawal.domain.model.User;
-import com.ordermanagement.withdrawal.domain.port.DeliveryDockRepository;
-import com.ordermanagement.withdrawal.domain.port.OrderRepository;
-import com.ordermanagement.withdrawal.domain.port.UserRepository;
-
 import lombok.RequiredArgsConstructor;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
 
 @RequiredArgsConstructor
 public class CheckInService {
 
-    private final DeliveryDockRepository dockRepository;
-    private final OrderRepository orderRepository;
-    private final UserRepository userRepository;
     private final OrderService orderService;
-    private final DeliveryDockService dockService;
-    private final PickupTicketService ticketService;
+    private final DeliveryDockService deliveryDockService;
+    private final PickupTicketService pickupTicketService;
 
-    public PickupTicket checkinCustomer(String customerNo) {
-        User customer = userRepository.findByCustomerNo(customerNo)
-                .orElseThrow(() -> UserException.notFoundByCustomerNo(customerNo));
+    public PickupTicket customerCheckIn(Long customerId) {
 
-        if (!customer.isClient()) {
-            throw UserException.notAClient(customer.getLogin());
-        }
+        Order order = orderService.findOrderByCustomerId(customerId);
 
-        if (!customer.isActive()) {
-            throw UserException.notActive(customer.getLogin());
-        }
-
-        ReadyOrder order = orderRepository.findReadyOrderByCustomerUserId(customer.getId())
-                .orElseThrow(() -> ReadyOrderException.noOrderForCustomer(customerNo));
-
-        if (!order.isReady()) {
-            throw ReadyOrderException.notReady(order.getOrderId());
+        if (!order.getStatus().isReadyToDeliver()) {
+            throw OrderException.notReady(order.getOrderId());
         }
 
         if (order.hasDockAssigned()) {
-            throw ReadyOrderException.alreadyAssigned(order.getOrderId());
+            throw OrderException.alreadyAssigned(order.getOrderId());
         }
 
-        DeliveryDock availableDock = findAvailableDock();
+        DeliveryDock availableDock = deliveryDockService.findAvailableDock();
 
         availableDock.setAvailable(false);
-        dockService.updateDock(availableDock);
+        deliveryDockService.updateDock(availableDock);
 
         order.assignDock(availableDock.getNumber());
-        order.updateStatus("WAITING_AT_DOCK");
         orderService.updateOrder(order);
 
         String barcode = generateBarcode();
-        PickupTicket ticket = PickupTicket.builder()
+
+        PickupTicket pickupTicket = PickupTicket.builder()
                 .orderId(order.getOrderId())
                 .dockNumber(availableDock.getNumber())
                 .barcode(barcode)
-                .customerNoSnapshot(customer.getCustomerNo())
-                .customerNameSnapshot(customer.getName())
+                .customerNoSnapshot(customerId.toString())
+                .customerNameSnapshot(customerId.toString())
                 .createdAt(LocalDateTime.now())
                 .build();
-        ticketService.createTicket(ticket);
 
-        return ticket;
-    }
+        pickupTicketService.createTicket(pickupTicket);
 
-    private DeliveryDock findAvailableDock() {
-        Optional<DeliveryDock> dockOpt = dockRepository.findAvailableDock();
-        if (dockOpt.isEmpty()) {
-            throw DeliveryDockException.noAvailableDock();
-        }
-        return dockOpt.get();
+        return pickupTicket;
     }
 
     private String generateBarcode() {

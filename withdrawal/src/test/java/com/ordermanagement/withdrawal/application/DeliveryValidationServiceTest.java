@@ -2,8 +2,9 @@ package com.ordermanagement.withdrawal.application;
 
 import com.ordermanagement.withdrawal.domain.exception.PickupTicketException;
 import com.ordermanagement.withdrawal.domain.model.DeliveryDock;
+import com.ordermanagement.withdrawal.domain.model.OrderStatus;
 import com.ordermanagement.withdrawal.domain.model.PickupTicket;
-import com.ordermanagement.withdrawal.domain.model.ReadyOrder;
+import com.ordermanagement.withdrawal.domain.model.Order;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -22,7 +23,7 @@ class DeliveryValidationServiceTest {
     private DeliveryValidationService validationService;
 
     private PickupTicket ticket;
-    private ReadyOrder order;
+    private Order order;
     private DeliveryDock dock;
 
     @BeforeEach
@@ -37,7 +38,7 @@ class DeliveryValidationServiceTest {
         );
 
         ticket = PickupTicket.builder()
-                .id(1L)
+                .ticketId(1L)
                 .orderId(101L)
                 .dockNumber(5)
                 .barcode("ABC123")
@@ -45,9 +46,9 @@ class DeliveryValidationServiceTest {
                 .createdAt(LocalDateTime.now())
                 .build();
 
-        order = ReadyOrder.builder()
+        order = Order.builder()
                 .orderId(101L)
-                .status("READY")
+                .status(OrderStatus.READY_TO_DELIVER)
                 .build();
 
         dock = DeliveryDock.builder()
@@ -69,7 +70,7 @@ class DeliveryValidationServiceTest {
         assertTrue(ticket.isCompleted());
         verify(ticketService).updateTicket(ticket);
 
-        verify(orderService).updateOrder(argThat(o -> o.getStatus().equals("DELIVERED")));
+        verify(orderService).updateOrder(argThat(o -> o.getStatus().equals(OrderStatus.DELIVERED)));
 
         verify(dockService).updateDock(argThat(d -> d.isAvailable() && d.getNumber() == 5));
 

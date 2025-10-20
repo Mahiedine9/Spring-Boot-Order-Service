@@ -15,7 +15,7 @@ public class InMemoryPickupTicketRepository implements PickupTicketRepository {
     @Override
     public Optional<PickupTicket> findById(Long id) {
         return ticketCatalog.getPickupTickets().stream()
-                .filter(ticket -> ticket.getId().equals(id))
+                .filter(ticket -> ticket.getTicketId().equals(id))
                 .findFirst();
     }
 
@@ -23,13 +23,6 @@ public class InMemoryPickupTicketRepository implements PickupTicketRepository {
     public Optional<PickupTicket> findByBarcode(String barcode) {
         return ticketCatalog.getPickupTickets().stream()
                 .filter(ticket -> barcode.equals(ticket.getBarcode()))
-                .findFirst();
-    }
-
-    @Override
-    public Optional<PickupTicket> findByOrderId(Long orderId) {
-        return ticketCatalog.getPickupTickets().stream()
-                .filter(ticket -> orderId.equals(ticket.getOrderId()))
                 .findFirst();
     }
 

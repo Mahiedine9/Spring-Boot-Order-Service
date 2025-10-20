@@ -1,10 +1,11 @@
 package com.ordermanagement.withdrawal.application;
 
 import com.ordermanagement.withdrawal.component.OrderCatalog;
-import com.ordermanagement.withdrawal.domain.exception.ReadyOrderException;
-import com.ordermanagement.withdrawal.domain.model.ReadyOrder;
+import com.ordermanagement.withdrawal.domain.exception.OrderException;
+import com.ordermanagement.withdrawal.domain.model.Order;
 import com.ordermanagement.withdrawal.domain.port.OrderRepository;
 import lombok.RequiredArgsConstructor;
+
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -14,29 +15,29 @@ public class OrderService {
 
     private final OrderRepository orderRepository;
 
-    public Set<ReadyOrder> listOrders() {
-        return orderRepository.get().getReadyOrders();
+    public Set<Order> listOrders() {
+        return orderRepository.get().getOrders();
     }
 
-    public ReadyOrder getOrder(Long orderId) {
+    public Order getOrder(Long orderId) {
         return orderRepository.findById(orderId)
-                .orElseThrow(() -> ReadyOrderException.notFound(orderId));
+                .orElseThrow(() -> OrderException.notFound(orderId));
     }
 
-    public ReadyOrder findReadyOrderByCustomerUserId(Long customerUserId) {
-        return orderRepository.findReadyOrderByCustomerUserId(customerUserId)
-                .orElseThrow(() -> ReadyOrderException.noOrderForCustomer(customerUserId.toString()));
+    public Order findOrderByCustomerId(Long customerUserId) {
+        return orderRepository.findOrderByCustomer(customerUserId)
+                .orElseThrow(() -> OrderException.noOrderForCustomer(customerUserId.toString()));
     }
 
-    public void updateOrder(ReadyOrder order) {
+    public void updateOrder(Order order) {
         OrderCatalog current = orderRepository.get();
 
-        if (current.getReadyOrders().stream()
+        if (current.getOrders().stream()
                 .noneMatch(o -> Objects.equals(o.getOrderId(), order.getOrderId()))) {
-            throw ReadyOrderException.notFound(order.getOrderId());
+            throw OrderException.notFound(order.getOrderId());
         }
 
-        Set<ReadyOrder> updated = current.getReadyOrders().stream()
+        Set<Order> updated = current.getOrders().stream()
                 .map(existing -> Objects.equals(existing.getOrderId(), order.getOrderId()) ? order : existing)
                 .collect(Collectors.toSet());
 
@@ -44,14 +45,14 @@ public class OrderService {
     }
 
     public void assignDockToOrder(Long orderId, Integer dockNumber) {
-        ReadyOrder order = getOrder(orderId);
+        Order order = getOrder(orderId);
         order.assignDock(dockNumber);
         updateOrder(order);
     }
 
-    public Set<ReadyOrder> listOrdersWaitingAtDock() {
-        return orderRepository.get().getReadyOrders().stream()
-                .filter(ReadyOrder::isWaitingAtDock)
+    public Set<Order> listOrdersWaitingAtDock() {
+        return orderRepository.get().getOrders().stream()
+                .filter(Order::isWaitingAtDock)
                 .collect(Collectors.toSet());
     }
 }

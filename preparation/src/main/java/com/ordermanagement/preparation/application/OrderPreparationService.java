@@ -26,7 +26,7 @@ public class OrderPreparationService {
         OrderCatalog currentCatalog = orderRepository.get();
 
         Order targetOrder = currentCatalog.getOrders().stream()
-                .filter(order -> order.getOrderNumber().equals(orderNumber))
+                .filter(order -> order.getOrderId().equals(orderNumber))
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Order not found: " + orderNumber));
 
@@ -44,7 +44,7 @@ public class OrderPreparationService {
         OrderCatalog currentCatalog = orderRepository.get();
 
         Order targetOrder = currentCatalog.getOrders().stream()
-                .filter(order -> order.getOrderNumber().equals(orderNumber))
+                .filter(order -> order.getOrderId().equals(orderNumber))
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Order not found: " + orderNumber));
 
@@ -79,7 +79,7 @@ public class OrderPreparationService {
         OrderCatalog currentCatalog = orderRepository.get();
 
         Order targetOrder = currentCatalog.getOrders().stream()
-                .filter(o -> o.getOrderNumber().equals(orderNumber))
+                .filter(o -> o.getOrderId().equals(orderNumber))
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Order not found: " + orderNumber));
 
@@ -91,7 +91,7 @@ public class OrderPreparationService {
         OrderCatalog currentCatalog = orderRepository.get();
 
         Order order = currentCatalog.getOrders().stream()
-                .filter(o -> o.getOrderNumber().equals(orderNumber))
+                .filter(o -> o.getOrderId().equals(orderNumber))
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Order not found: " + orderNumber));
 
@@ -105,7 +105,7 @@ public class OrderPreparationService {
 
     public List<Product> getRemainingProducts(OrderNumber orderNumber, StorageLevel storageLevel) {
         Order order = orderRepository.get().getOrders().stream()
-                .filter(o -> o.getOrderNumber().equals(orderNumber))
+                .filter(o -> o.getOrderId().equals(orderNumber))
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Order not found: " + orderNumber));
 
@@ -116,7 +116,7 @@ public class OrderPreparationService {
 
     public StorageLevel getNextStorageLevel(OrderNumber orderNumber) {
         Order order = orderRepository.get().getOrders().stream()
-                .filter(o -> o.getOrderNumber().equals(orderNumber))
+                .filter(o -> o.getOrderId().equals(orderNumber))
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Order not found: " + orderNumber));
 
@@ -129,7 +129,7 @@ public class OrderPreparationService {
 
     private void saveUpdatedOrder(Order targetOrder, OrderCatalog catalog) {
         Set<Order> updatedOrders = catalog.getOrders().stream()
-                .map(o -> o.getOrderNumber().equals(targetOrder.getOrderNumber()) ? targetOrder : o)
+                .map(o -> o.getOrderId().equals(targetOrder.getOrderId()) ? targetOrder : o)
                 .collect(Collectors.toSet());
         orderRepository.save(OrderCatalog.with(updatedOrders));
     }

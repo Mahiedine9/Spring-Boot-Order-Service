@@ -1,23 +1,21 @@
 package com.ordermanagement.withdrawal.controller;
 
-import org.springframework.web.bind.annotation.RestController;
-
-import com.ordermanagement.withdrawal.controller.dto.ReadyOrderDto;
 import com.ordermanagement.withdrawal.application.OrderService;
-import com.ordermanagement.withdrawal.domain.model.ReadyOrder;
-
+import com.ordermanagement.withdrawal.controller.dto.ReadyOrderDto;
+import com.ordermanagement.withdrawal.domain.model.Order;
+import com.ordermanagement.withdrawal.domain.model.OrderStatus;
 import lombok.RequiredArgsConstructor;
-
-import java.util.Set;
-import java.util.stream.Collectors;
-
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 @RestController
@@ -28,7 +26,7 @@ public class OrderRessource {
 
     @GetMapping
     public ResponseEntity<Set<ReadyOrderDto>> listOrders() {
-        Set<ReadyOrder> orders = orderService.listOrders();
+        Set<Order> orders = orderService.listOrders();
         Set<ReadyOrderDto> dtos = orders.stream()
                 .map(ReadyOrderDto::from)
                 .collect(Collectors.toSet());
@@ -37,19 +35,19 @@ public class OrderRessource {
 
     @GetMapping("/{orderId}")
     public ResponseEntity<ReadyOrderDto> getOrderById(@PathVariable Long orderId) {
-        ReadyOrder order = orderService.getOrder(orderId);
+        Order order = orderService.getOrder(orderId);
         return ResponseEntity.ok(ReadyOrderDto.from(order));
     }
 
     @GetMapping("/customer/{customerUserId}")
     public ResponseEntity<ReadyOrderDto> getOrderByCustomerUserId(@PathVariable Long customerUserId) {
-        ReadyOrder order = orderService.findReadyOrderByCustomerUserId(customerUserId);
+        Order order = orderService.findOrderByCustomerId(customerUserId);
         return ResponseEntity.ok(ReadyOrderDto.from(order));
     }
 
     @GetMapping("/waiting")
     public ResponseEntity<Set<ReadyOrderDto>> listOrdersWaitingAtDock() {
-        Set<ReadyOrder> orders = orderService.listOrdersWaitingAtDock();
+        Set<Order> orders = orderService.listOrdersWaitingAtDock();
         Set<ReadyOrderDto> dtos = orders.stream()
                 .map(ReadyOrderDto::from)
                 .collect(Collectors.toSet());
@@ -66,10 +64,10 @@ public class OrderRessource {
 
     @PutMapping("/{orderId}/status")
     public ResponseEntity<Void> updateStatus(
-            @PathVariable Long orderId, 
+            @PathVariable Long orderId,
             @RequestParam String status) {
-        ReadyOrder order = orderService.getOrder(orderId);
-        order.updateStatus(status);
+        Order order = orderService.getOrder(orderId);
+        order.updateStatus(OrderStatus.from(status));
         orderService.updateOrder(order);
         return ResponseEntity.ok().build();
     }

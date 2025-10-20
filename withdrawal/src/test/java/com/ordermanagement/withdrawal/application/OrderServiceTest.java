@@ -1,8 +1,9 @@
 package com.ordermanagement.withdrawal.application;
 
 import com.ordermanagement.withdrawal.component.OrderCatalog;
-import com.ordermanagement.withdrawal.domain.exception.ReadyOrderException;
-import com.ordermanagement.withdrawal.domain.model.ReadyOrder;
+import com.ordermanagement.withdrawal.domain.exception.OrderException;
+import com.ordermanagement.withdrawal.domain.model.Order;
+import com.ordermanagement.withdrawal.domain.model.OrderStatus;
 import com.ordermanagement.withdrawal.domain.port.OrderRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -32,43 +33,43 @@ class OrderServiceTest {
     @InjectMocks
     private OrderService orderService;
 
-    private ReadyOrder order1;
-    private ReadyOrder order2;
-    private ReadyOrder order3;
+    private Order order1;
+    private Order order2;
+    private Order order3;
     private OrderCatalog catalog;
 
     @BeforeEach
     void setUp() {
-        order1 = ReadyOrder.builder()
+        order1 = Order.builder()
                 .orderId(1L)
                 .customerUserId(100L)
                 .totalAmount(new BigDecimal("50.00"))
-                .status("READY")
+                .status(OrderStatus.READY_TO_DELIVER)
                 .readyAt(LocalDateTime.now())
                 .lastStatusChange(LocalDateTime.now())
                 .build();
 
-        order2 = ReadyOrder.builder()
+        order2 = Order.builder()
                 .orderId(2L)
                 .customerUserId(101L)
                 .totalAmount(new BigDecimal("75.50"))
-                .status("WAITING_AT_DOCK")
+                .status(OrderStatus.READY_TO_DELIVER)
                 .dockNumber(5)
                 .readyAt(LocalDateTime.now())
                 .lastStatusChange(LocalDateTime.now())
                 .build();
 
-        order3 = ReadyOrder.builder()
+        order3 = Order.builder()
                 .orderId(3L)
                 .customerUserId(102L)
                 .totalAmount(new BigDecimal("120.00"))
-                .status("DELIVERED")
+                .status(OrderStatus.DELIVERED)
                 .dockNumber(10)
                 .readyAt(LocalDateTime.now())
                 .lastStatusChange(LocalDateTime.now())
                 .build();
 
-        Set<ReadyOrder> orders = new HashSet<>();
+        Set<Order> orders = new HashSet<>();
         orders.add(order1);
         orders.add(order2);
         orders.add(order3);
@@ -79,10 +80,11 @@ class OrderServiceTest {
     void listOrders_shouldReturnAllOrders() {
         when(orderRepository.get()).thenReturn(catalog);
 
-        Set<ReadyOrder> result = orderService.listOrders();
+        Set<Order> result = orderService.listOrders();
 
-        assertThat(result).hasSize(3);
-        assertThat(result).contains(order1, order2, order3);
+        assertThat(result)
+                .hasSize(3)
+                .contains(order1, order2, order3);
         verify(orderRepository).get();
     }
 
@@ -90,7 +92,7 @@ class OrderServiceTest {
     void listOrders_shouldReturnEmptySetWhenNoOrders() {
         when(orderRepository.get()).thenReturn(OrderCatalog.EMPTY);
 
-        Set<ReadyOrder> result = orderService.listOrders();
+        Set<Order> result = orderService.listOrders();
 
         assertThat(result).isEmpty();
         verify(orderRepository).get();
@@ -100,7 +102,7 @@ class OrderServiceTest {
     void getOrder_shouldReturnOrderWhenExists() {
         when(orderRepository.findById(1L)).thenReturn(Optional.of(order1));
 
-        ReadyOrder result = orderService.getOrder(1L);
+        Order result = orderService.getOrder(1L);
 
         assertThat(result).isEqualTo(order1);
         assertThat(result.getOrderId()).isEqualTo(1L);
@@ -112,42 +114,42 @@ class OrderServiceTest {
         when(orderRepository.findById(999L)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> orderService.getOrder(999L))
-                .isInstanceOf(ReadyOrderException.class);
-                
+                .isInstanceOf(OrderException.class);
+
 
         verify(orderRepository).findById(999L);
     }
 
     @Test
-    void findReadyOrderByCustomerUserId_shouldReturnOrderWhenExists() {
-        when(orderRepository.findReadyOrderByCustomerUserId(100L))
+    void findOrderByCustomerUserId_shouldReturnOrderWhenExistsId() {
+        when(orderRepository.findOrderByCustomer(100L))
                 .thenReturn(Optional.of(order1));
 
-        ReadyOrder result = orderService.findReadyOrderByCustomerUserId(100L);
+        Order result = orderService.findOrderByCustomerId(100L);
 
         assertThat(result).isEqualTo(order1);
         assertThat(result.getCustomerUserId()).isEqualTo(100L);
-        verify(orderRepository).findReadyOrderByCustomerUserId(100L);
+        verify(orderRepository).findOrderByCustomer(100L);
     }
 
     @Test
-    void findReadyOrderByCustomerUserId_shouldThrowExceptionWhenNotFound() {
-        when(orderRepository.findReadyOrderByCustomerUserId(999L))
+    void findOrderByCustomer_Id_shouldThrowExceptionWhenNotFound() {
+        when(orderRepository.findOrderByCustomer(999L))
                 .thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> orderService.findReadyOrderByCustomerUserId(999L))
-                .isInstanceOf(ReadyOrderException.class);
+        assertThatThrownBy(() -> orderService.findOrderByCustomerId(999L))
+                .isInstanceOf(OrderException.class);
 
-        verify(orderRepository).findReadyOrderByCustomerUserId(999L);
+        verify(orderRepository).findOrderByCustomer(999L);
     }
 
     @Test
     void updateOrder_shouldUpdateExistingOrder() {
-        ReadyOrder updatedOrder = ReadyOrder.builder()
+        Order updatedOrder = Order.builder()
                 .orderId(1L)
                 .customerUserId(100L)
                 .totalAmount(new BigDecimal("60.00"))
-                .status("WAITING_AT_DOCK")
+                .status(OrderStatus.READY_TO_DELIVER)
                 .dockNumber(3)
                 .readyAt(LocalDateTime.now())
                 .lastStatusChange(LocalDateTime.now())
@@ -161,25 +163,25 @@ class OrderServiceTest {
         verify(orderRepository).save(catalogCaptor.capture());
 
         OrderCatalog savedCatalog = catalogCaptor.getValue();
-        assertThat(savedCatalog.getReadyOrders()).hasSize(3);
+        assertThat(savedCatalog.getOrders()).hasSize(3);
 
-        Optional<ReadyOrder> updated = savedCatalog.getReadyOrders().stream()
+        Optional<Order> updated = savedCatalog.getOrders().stream()
                 .filter(o -> o.getOrderId().equals(1L))
                 .findFirst();
 
         assertThat(updated).isPresent();
-        assertThat(updated.get().getStatus()).isEqualTo("WAITING_AT_DOCK");
+        assertThat(updated.get().getStatus()).isEqualTo(OrderStatus.READY_TO_DELIVER);
         assertThat(updated.get().getDockNumber()).isEqualTo(3);
         assertThat(updated.get().getTotalAmount()).isEqualTo(new BigDecimal("60.00"));
     }
 
     @Test
     void updateOrder_shouldThrowExceptionWhenOrderNotFound() {
-        ReadyOrder nonExistentOrder = ReadyOrder.builder()
+        Order nonExistentOrder = Order.builder()
                 .orderId(999L)
                 .customerUserId(100L)
                 .totalAmount(new BigDecimal("50.00"))
-                .status("READY")
+                .status(OrderStatus.READY_TO_DELIVER)
                 .readyAt(LocalDateTime.now())
                 .lastStatusChange(LocalDateTime.now())
                 .build();
@@ -187,7 +189,7 @@ class OrderServiceTest {
         when(orderRepository.get()).thenReturn(catalog);
 
         assertThatThrownBy(() -> orderService.updateOrder(nonExistentOrder))
-                .isInstanceOf(ReadyOrderException.class);
+                .isInstanceOf(OrderException.class);
 
         verify(orderRepository, never()).save(any());
     }
@@ -203,7 +205,7 @@ class OrderServiceTest {
         verify(orderRepository).save(catalogCaptor.capture());
 
         OrderCatalog savedCatalog = catalogCaptor.getValue();
-        Optional<ReadyOrder> updated = savedCatalog.getReadyOrders().stream()
+        Optional<Order> updated = savedCatalog.getOrders().stream()
                 .filter(o -> o.getOrderId().equals(1L))
                 .findFirst();
 
@@ -216,7 +218,7 @@ class OrderServiceTest {
         when(orderRepository.findById(999L)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> orderService.assignDockToOrder(999L, 5))
-                .isInstanceOf(ReadyOrderException.class);
+                .isInstanceOf(OrderException.class);
 
         verify(orderRepository, never()).save(any());
     }
@@ -225,26 +227,26 @@ class OrderServiceTest {
     void listOrdersWaitingAtDock_shouldReturnOnlyWaitingOrders() {
         when(orderRepository.get()).thenReturn(catalog);
 
-        Set<ReadyOrder> result = orderService.listOrdersWaitingAtDock();
+        Set<Order> result = orderService.listOrdersWaitingAtDock();
 
         assertThat(result).hasSize(1);
         assertThat(result).contains(order2);
         assertThat(result).doesNotContain(order1, order3);
 
-        ReadyOrder waitingOrder = result.iterator().next();
+        Order waitingOrder = result.iterator().next();
         assertThat(waitingOrder.getStatus()).isEqualTo("WAITING_AT_DOCK");
     }
 
     @Test
     void listOrdersWaitingAtDock_shouldReturnEmptySetWhenNoWaitingOrders() {
-        Set<ReadyOrder> onlyReadyOrders = new HashSet<>();
-        onlyReadyOrders.add(order1);
-        onlyReadyOrders.add(order3);
-        OrderCatalog readyCatalog = OrderCatalog.with(onlyReadyOrders);
+        Set<Order> onlyOrders = new HashSet<>();
+        onlyOrders.add(order1);
+        onlyOrders.add(order3);
+        OrderCatalog readyCatalog = OrderCatalog.with(onlyOrders);
 
         when(orderRepository.get()).thenReturn(readyCatalog);
 
-        Set<ReadyOrder> result = orderService.listOrdersWaitingAtDock();
+        Set<Order> result = orderService.listOrdersWaitingAtDock();
 
         assertThat(result).isEmpty();
     }
@@ -253,7 +255,7 @@ class OrderServiceTest {
     void listOrdersWaitingAtDock_shouldReturnEmptySetWhenCatalogEmpty() {
         when(orderRepository.get()).thenReturn(OrderCatalog.EMPTY);
 
-        Set<ReadyOrder> result = orderService.listOrdersWaitingAtDock();
+        Set<Order> result = orderService.listOrdersWaitingAtDock();
 
         assertThat(result).isEmpty();
         verify(orderRepository).get();
@@ -264,7 +266,7 @@ class OrderServiceTest {
         when(orderRepository.get()).thenReturn(OrderCatalog.EMPTY);
 
         assertThatThrownBy(() -> orderService.updateOrder(order1))
-                .isInstanceOf(ReadyOrderException.class);
+                .isInstanceOf(OrderException.class);
 
         verify(orderRepository, never()).save(any());
     }

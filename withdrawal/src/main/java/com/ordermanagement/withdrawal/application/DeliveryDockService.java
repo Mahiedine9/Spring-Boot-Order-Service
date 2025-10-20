@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 
 import java.util.HashSet;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -35,7 +36,7 @@ public class DeliveryDockService {
         Set<DeliveryDock> updated = new HashSet<>(current.getDeliveryDocks());
 
         updated.add(dock);
-        
+
         dockRepository.save(DeliveryDockCatalog.with(updated));
     }
 
@@ -65,5 +66,13 @@ public class DeliveryDockService {
                 .collect(Collectors.toSet());
 
         dockRepository.save(DeliveryDockCatalog.with(updated));
+    }
+
+    public DeliveryDock findAvailableDock() {
+        Optional<DeliveryDock> availableDock = dockRepository.findAvailableDock();
+        if (availableDock.isEmpty()) {
+            throw DeliveryDockException.noAvailableDock();
+        }
+        return availableDock.get();
     }
 }

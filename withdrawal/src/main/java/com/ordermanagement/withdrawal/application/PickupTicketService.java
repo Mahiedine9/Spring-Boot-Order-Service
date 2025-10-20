@@ -6,59 +6,57 @@ import com.ordermanagement.withdrawal.domain.model.PickupTicket;
 import com.ordermanagement.withdrawal.domain.port.PickupTicketRepository;
 import lombok.RequiredArgsConstructor;
 
-import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @RequiredArgsConstructor
 public class PickupTicketService {
 
-    private final PickupTicketRepository ticketRepository;
+    private final PickupTicketRepository pickupTicketRepository;
 
     public Set<PickupTicket> listTickets() {
-        return ticketRepository.get().getPickupTickets();
+        return pickupTicketRepository.get().getPickupTickets();
     }
 
     public PickupTicket getTicket(Long id) {
-        return ticketRepository.findById(id)
+        return pickupTicketRepository.findById(id)
                 .orElseThrow(() -> PickupTicketException.notFoundWithTicketId(id));
     }
 
     public PickupTicket getTicketByBarcode(String barcode) {
-        return ticketRepository.findByBarcode(barcode)
+        return pickupTicketRepository.findByBarcode(barcode)
                 .orElseThrow(() -> PickupTicketException.notFoundWithBarcode(barcode));
     }
 
-    public PickupTicket getTicketByOrderId(Long orderId) {
-        return ticketRepository.findByOrderId(orderId)
-                .orElseThrow(() -> PickupTicketException.notFoundWithOrderId(orderId));
-    }
-
     public void createTicket(PickupTicket ticket) {
-        if (ticketRepository.findByBarcode(ticket.getBarcode()).isPresent()) {
+        if (pickupTicketRepository.findByBarcode(ticket.getBarcode()).isPresent()) {
             throw PickupTicketException.alreadyExistsWithBarcode(ticket.getBarcode());
         }
 
-        PickupTicketCatalog current = ticketRepository.get();
-        Set<PickupTicket> updated = new HashSet<>(current.getPickupTickets());
-        updated.add(ticket);
+        PickupTicketCatalog pickupTicketCatalog = pickupTicketRepository.get();
 
-        ticketRepository.save(PickupTicketCatalog.with(updated));
+        Set<PickupTicket> updated = Stream.concat(
+                        pickupTicketCatalog.getPickupTickets().stream(),
+                        Stream.of(ticket))
+                .collect(Collectors.toSet());
+
+        pickupTicketRepository.save(PickupTicketCatalog.with(updated));
     }
 
     public void updateTicket(PickupTicket ticket) {
-        PickupTicketCatalog current = ticketRepository.get();
+        PickupTicketCatalog current = pickupTicketRepository.get();
 
         if (current.getPickupTickets().stream()
-                .noneMatch(t -> Objects.equals(t.getId(), ticket.getId()))) {
-            throw PickupTicketException.notFoundWithTicketId(ticket.getId());
+                .noneMatch(t -> Objects.equals(t.getTicketId(), ticket.getTicketId()))) {
+            throw PickupTicketException.notFoundWithTicketId(ticket.getTicketId());
         }
 
         Set<PickupTicket> updated = current.getPickupTickets().stream()
-                .map(existing -> Objects.equals(existing.getId(), ticket.getId()) ? ticket : existing)
+                .map(existing -> Objects.equals(existing.getTicketId(), ticket.getTicketId()) ? ticket : existing)
                 .collect(Collectors.toSet());
 
-        ticketRepository.save(PickupTicketCatalog.with(updated));
+        pickupTicketRepository.save(PickupTicketCatalog.with(updated));
     }
 }

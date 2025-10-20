@@ -11,13 +11,10 @@ import com.ordermanagement.withdrawal.domain.port.DeliveryDockRepository;
 import com.ordermanagement.withdrawal.domain.port.DeliveryRepository;
 import com.ordermanagement.withdrawal.domain.port.OrderRepository;
 import com.ordermanagement.withdrawal.domain.port.PickupTicketRepository;
-import com.ordermanagement.withdrawal.domain.port.UserRepository;
 import com.ordermanagement.withdrawal.infra.InMemoryDeliveryDockRepository;
 import com.ordermanagement.withdrawal.infra.InMemoryDeliveryRepository;
 import com.ordermanagement.withdrawal.infra.InMemoryOrderRepository;
-
 import com.ordermanagement.withdrawal.infra.InMemoryPickupTicketRepository;
-import com.ordermanagement.withdrawal.infra.InMemoryUserRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestTemplate;
@@ -61,25 +58,14 @@ public class SpringConfig {
 
     @Bean
     public CheckInService checkInService(
-            DeliveryDockRepository dockRepository,
-            OrderRepository orderRepository,
-            UserRepository userRepository,
+            DeliveryDockService deliveryDockService,
             OrderService orderService,
-            DeliveryDockService dockService,
-            PickupTicketService ticketService) {
+            PickupTicketService pickupTicketService) {
         return new CheckInService(
-                dockRepository,
-                orderRepository,
-                userRepository,
                 orderService,
-                dockService,
-                ticketService
+                deliveryDockService,
+                pickupTicketService
         );
-    }
-
-    @Bean
-    public UserRepository userRepository() {
-        return new InMemoryUserRepository();
     }
 
     @Bean

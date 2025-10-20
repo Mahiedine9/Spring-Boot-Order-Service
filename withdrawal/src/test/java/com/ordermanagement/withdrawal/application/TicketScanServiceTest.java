@@ -2,8 +2,9 @@ package com.ordermanagement.withdrawal.application;
 
 import com.ordermanagement.withdrawal.domain.exception.PickupTicketException;
 import com.ordermanagement.withdrawal.domain.model.DeliveryDock;
+import com.ordermanagement.withdrawal.domain.model.OrderStatus;
 import com.ordermanagement.withdrawal.domain.model.PickupTicket;
-import com.ordermanagement.withdrawal.domain.model.ReadyOrder;
+import com.ordermanagement.withdrawal.domain.model.Order;
 import com.ordermanagement.withdrawal.domain.model.TicketScanInfo;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -21,7 +22,7 @@ class TicketScanServiceTest {
     private TicketScanService scanService;
 
     private PickupTicket ticket;
-    private ReadyOrder order;
+    private Order order;
     private DeliveryDock dock;
 
     @BeforeEach
@@ -33,7 +34,7 @@ class TicketScanServiceTest {
         scanService = new TicketScanService(ticketService, orderService, dockService);
 
         ticket = PickupTicket.builder()
-                .id(1L)
+                .ticketId(1L)
                 .orderId(101L)
                 .dockNumber(5)
                 .barcode("ABC123")
@@ -41,9 +42,9 @@ class TicketScanServiceTest {
                 .createdAt(LocalDateTime.now())
                 .build();
 
-        order = ReadyOrder.builder()
+        order = Order.builder()
                 .orderId(101L)
-                .status("READY")
+                .status(OrderStatus.READY_TO_DELIVER)
                 .build();
 
         dock = DeliveryDock.builder()

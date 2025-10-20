@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 @Data
 @Builder
 public class PickupTicket {
-    private Long id;
+    private Long ticketId;
     private Long orderId;
     private Integer dockNumber;
     private String barcode;
