@@ -13,7 +13,9 @@ import lombok.With;
 @EqualsAndHashCode
 public class Product {
     private final ProductCode productCode;
+    private String productLabel;
     private Location location;
     private StorageLevel storageLevel;
-    boolean picked;
+    private Integer productQuantity;
+    boolean isPicked;
 }

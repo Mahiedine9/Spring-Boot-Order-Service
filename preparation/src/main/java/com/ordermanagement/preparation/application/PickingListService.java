@@ -13,7 +13,7 @@ public class PickingListService {
 
     private final ProductRepository productRepository;
 
-    public List<Product> generatePickingListForNextFourHours() {
+    public List<Product> generatePickingList() {
         return productRepository.get().getProducts().stream()
                 .filter(product -> !product.isPicked())
                 .toList();

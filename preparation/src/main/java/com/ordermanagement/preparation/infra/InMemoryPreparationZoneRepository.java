@@ -4,7 +4,6 @@ import com.ordermanagement.preparation.component.PreparationZoneCatalog;
 import com.ordermanagement.preparation.domain.model.PreparationZone;
 import com.ordermanagement.preparation.domain.port.PreparationZoneRepository;
 
-import java.util.Optional;
 import java.util.Set;
 
 public class InMemoryPreparationZoneRepository implements PreparationZoneRepository {
@@ -35,12 +34,5 @@ public class InMemoryPreparationZoneRepository implements PreparationZoneReposit
     @Override
     public PreparationZoneCatalog get() {
         return this.preparationZoneCatalog;
-    }
-
-    @Override
-    public Optional<PreparationZone> findByNumber(Integer number) {
-        // return preparationZoneCatalog.getPreparationZones().stream()
-        //        .filter(preparationZone -> location);
-        return null;
     }
 }

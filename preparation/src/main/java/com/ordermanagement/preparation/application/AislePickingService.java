@@ -29,7 +29,7 @@ public class AislePickingService {
         productRepository.save(ProductCatalog.with(updatedProducts));
     }
 
-    public boolean isAisleFullyPicked(Aisle aisle) {
+    public boolean isPickingComplete(Aisle aisle) {
         List<Product> productsInAisle = productRepository.findByAisle(aisle);
 
         return !productsInAisle.isEmpty() &&
