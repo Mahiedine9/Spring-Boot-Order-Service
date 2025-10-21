@@ -67,7 +67,7 @@ class ProductResourceTest {
         GetProductsResponse response = productResource.getProductsWithoutLocation();
 
         assertThat(response.products()).hasSize(2);
-        assertThat(response.products()).extracting(ProductDto::code)
+        assertThat(response.products()).extracting(ProductDto::productCode)
                 .containsExactlyInAnyOrder("A001", "A002");
 
         verify(productService).findProductsWithoutLocation();
@@ -81,7 +81,7 @@ class ProductResourceTest {
         GetProductsResponse response = productResource.getAllProducts();
 
         assertThat(response.products()).hasSize(2);
-        assertThat(response.products()).extracting(ProductDto::code)
+        assertThat(response.products()).extracting(ProductDto::productCode)
                 .containsExactlyInAnyOrder("A001", "A002");
 
         verify(productService).findAllProducts();

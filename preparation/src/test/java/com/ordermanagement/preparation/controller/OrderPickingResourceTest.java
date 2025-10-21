@@ -67,7 +67,7 @@ class OrderPickingResourceTest {
         GetProductsResponse response = pickingResource.generatePickingList();
 
         assertThat(response.products()).hasSize(2);
-        assertThat(response.products()).extracting(ProductDto::code)
+        assertThat(response.products()).extracting(ProductDto::productCode)
                 .containsExactlyInAnyOrder("A001", "A002");
         verify(pickingService).generatePickingList();
         verifyNoMoreInteractions(pickingService);
@@ -80,7 +80,7 @@ class OrderPickingResourceTest {
         GetProductsResponse response = pickingResource.getUnfinishedAisles();
 
         assertThat(response.products()).hasSize(1);
-        assertThat(response.products().get(0).code()).isEqualTo("A002");
+        assertThat(response.products().get(0).productCode()).isEqualTo("A002");
         verify(pickingService).getUnfinishedAisles();
         verifyNoMoreInteractions(pickingService);
     }

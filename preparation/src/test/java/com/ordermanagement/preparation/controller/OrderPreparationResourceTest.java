@@ -87,7 +87,7 @@ class OrderPreparationResourceTest {
         GetProductsResponse response = orderPreparationResource.startPreparation(101, 1, "FROZEN");
 
         assertThat(response.products()).hasSize(2);
-        assertThat(response.products()).extracting(ProductDto::code).containsExactlyInAnyOrder("A001", "A002");
+        assertThat(response.products()).extracting(ProductDto::productCode).containsExactlyInAnyOrder("A001", "A002");
         verify(orderPreparationService).startPreparation(any(), any(), any());
         verifyNoMoreInteractions(orderPreparationService);
     }
@@ -124,7 +124,7 @@ class OrderPreparationResourceTest {
         GetProductsResponse response = orderPreparationResource.finishLocker(1);
 
         assertThat(response.products()).hasSize(1);
-        assertThat(response.products().get(0).code()).isEqualTo("A001");
+        assertThat(response.products().get(0).productCode()).isEqualTo("A001");
         verify(orderPreparationService).finishLocker(LockerNumber.from(1));
         verifyNoMoreInteractions(orderPreparationService);
     }
@@ -137,7 +137,7 @@ class OrderPreparationResourceTest {
         GetProductsResponse response = orderPreparationResource.getRemainingProducts(101, "FROZEN");
 
         assertThat(response.products()).hasSize(1);
-        assertThat(response.products().get(0).code()).isEqualTo("A002");
+        assertThat(response.products().get(0).productCode()).isEqualTo("A002");
         verify(orderPreparationService).getRemainingProducts(OrderNumber.from(101), StorageLevel.FROZEN);
         verifyNoMoreInteractions(orderPreparationService);
     }

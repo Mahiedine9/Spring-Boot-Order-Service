@@ -12,7 +12,6 @@ import com.ordermanagement.withdrawal.domain.port.DeliveryRepository;
 import com.ordermanagement.withdrawal.domain.port.OrderRepository;
 import com.ordermanagement.withdrawal.domain.port.PickupTicketRepository;
 import com.ordermanagement.withdrawal.infra.InMemoryDeliveryRepository;
-import com.ordermanagement.withdrawal.infra.InMemoryPickupTicketRepository;
 import com.ordermanagement.withdrawal.infra.jpa.DeliveryDockJpaRepository;
 import com.ordermanagement.withdrawal.infra.jpa.DeliveryDockRepositoryAdapter;
 import com.ordermanagement.withdrawal.infra.jpa.OrderJpaRepository;
@@ -51,11 +50,6 @@ public class SpringConfig {
     @Bean
     public PickupTicketService pickupTicketService(PickupTicketRepository ticketRepository) {
         return new PickupTicketService(ticketRepository);
-    }
-
-    @Bean
-    PickupTicketRepository pickupTicketRepository() {
-        return new InMemoryPickupTicketRepository();
     }
 
     @Bean
