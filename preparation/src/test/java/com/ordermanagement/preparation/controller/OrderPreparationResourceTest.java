@@ -65,8 +65,8 @@ class OrderPreparationResourceTest {
 
     @Test
     void testGetOrdersToPrepare() {
-        Order order1 = Order.builder().orderId(OrderNumber.from(101)).build();
-        Order order2 = Order.builder().orderId(OrderNumber.from(102)).build();
+        Order order1 = Order.builder().orderNumber(OrderNumber.from(101)).build();
+        Order order2 = Order.builder().orderNumber(OrderNumber.from(102)).build();
 
         when(orderPreparationService.getOrdersToPrepare())
                 .thenReturn(List.of(order1, order2));
@@ -124,7 +124,7 @@ class OrderPreparationResourceTest {
         GetProductsResponse response = orderPreparationResource.finishLocker(1);
 
         assertThat(response.products()).hasSize(1);
-        assertThat(response.products().get(0).productCode()).isEqualTo("A001");
+        assertThat(response.products().getFirst().productCode()).isEqualTo("A001");
         verify(orderPreparationService).finishLocker(LockerNumber.from(1));
         verifyNoMoreInteractions(orderPreparationService);
     }
@@ -137,7 +137,7 @@ class OrderPreparationResourceTest {
         GetProductsResponse response = orderPreparationResource.getRemainingProducts(101, "FROZEN");
 
         assertThat(response.products()).hasSize(1);
-        assertThat(response.products().get(0).productCode()).isEqualTo("A002");
+        assertThat(response.products().getFirst().productCode()).isEqualTo("A002");
         verify(orderPreparationService).getRemainingProducts(OrderNumber.from(101), StorageLevel.FROZEN);
         verifyNoMoreInteractions(orderPreparationService);
     }

@@ -15,7 +15,7 @@ public class InMemoryOrderRepository implements OrderRepository {
 
     private OrderCatalog orderCatalog = OrderCatalog.with(Set.of(
             Order.builder()
-                    .orderId(OrderNumber.from(5023))
+                    .orderNumber(OrderNumber.from(5023))
                     .products(List.of(
                             Product.builder()
                                     .productCode(ProductCode.from("A001"))
@@ -26,7 +26,7 @@ public class InMemoryOrderRepository implements OrderRepository {
                     .status(OrderStatus.PENDING)
                     .build(),
             Order.builder()
-                    .orderId(OrderNumber.from(5033))
+                    .orderNumber(OrderNumber.from(5033))
                     .products(List.of(
                             Product.builder()
                                     .productCode(ProductCode.from("A031"))

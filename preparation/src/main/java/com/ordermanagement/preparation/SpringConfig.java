@@ -9,10 +9,13 @@ import com.ordermanagement.preparation.domain.port.PreparationZoneRepository;
 import com.ordermanagement.preparation.domain.port.ProductRepository;
 import com.ordermanagement.preparation.infra.InMemoryOrderRepository;
 import com.ordermanagement.preparation.infra.ProductEventPublisher;
+import com.ordermanagement.preparation.infra.jpa.JpaOrderRepository;
+import com.ordermanagement.preparation.infra.jpa.JpaOrderRepositoryAdapter;
 import com.ordermanagement.preparation.infra.jpa.JpaPreparationZoneRepository;
 import com.ordermanagement.preparation.infra.jpa.JpaPreparationZoneRepositoryAdapter;
 import com.ordermanagement.preparation.infra.jpa.JpaProductRepository;
 import com.ordermanagement.preparation.infra.jpa.JpaProductRepositoryAdapter;
+import com.ordermanagement.preparation.infra.mappers.OrderDaoMapper;
 import com.ordermanagement.preparation.infra.mappers.PreparationZoneDaoMapper;
 import com.ordermanagement.preparation.infra.mappers.ProductDaoMapper;
 import org.springframework.context.annotation.Bean;
@@ -39,8 +42,10 @@ public class SpringConfig {
     }
 
     @Bean
-    public OrderRepository orderRepository() {
-        return new InMemoryOrderRepository();
+    public OrderRepository orderRepository(JpaOrderRepository jpaOrderRepository,
+                                           OrderDaoMapper orderDaoMapper
+    ) {
+        return new JpaOrderRepositoryAdapter(jpaOrderRepository, orderDaoMapper);
     }
 
     @Bean
@@ -72,5 +77,10 @@ public class SpringConfig {
     @Bean
     public PreparationZoneDaoMapper preparationZoneDaoMapper() {
         return new PreparationZoneDaoMapper();
+    }
+
+    @Bean
+    public OrderDaoMapper orderDaoMapper() {
+        return new OrderDaoMapper();
     }
 }

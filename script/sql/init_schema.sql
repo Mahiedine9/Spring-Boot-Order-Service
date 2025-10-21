@@ -12,8 +12,30 @@ CREATE TABLE IF NOT EXISTS preparation_db.products
     storage_level    VARCHAR(50),
     product_quantity INT,
     locker_number    INT,
-    picked           BOOLEAN DEFAULT FALSE
+    picked           BOOLEAN DEFAULT FALSE,
+    order_id         INT
 );
+
+CREATE TABLE IF NOT EXISTS preparation_db.preparation_zone (
+                                                               id SERIAL PRIMARY KEY,
+                                                               name VARCHAR(255),
+                                                               number INT,
+                                                               capacity INT,
+                                                               storage_level VARCHAR(50)
+);
+
+CREATE TABLE IF NOT EXISTS preparation_db.orders (
+                                                     id SERIAL PRIMARY KEY,
+                                                     order_number INTEGER UNIQUE NOT NULL,
+                                                     status VARCHAR(50),
+                                                     locker_number INTEGER
+);
+
+ALTER TABLE preparation_db.products
+    ADD CONSTRAINT fk_order
+        FOREIGN KEY (order_id)
+            REFERENCES preparation_db.orders (id)
+            ON DELETE CASCADE;
 
 INSERT INTO preparation_db.products(product_code, product_label, aisle, shelf, storage_level, product_quantity,
                                     locker_number, picked)
@@ -31,14 +53,6 @@ VALUES ('P001', 'Bouteille d eau', 'A', 1, 'AMBIENT', 2, NULL, FALSE),
        ('P012', 'Poulet congelé', NULL, NULL, 'FROZEN', 6, NULL, FALSE),
        ('P013', 'Steak haché', NULL, NULL, 'FROZEN', 4, NULL, FALSE);
 
-CREATE TABLE IF NOT EXISTS preparation_db.preparation_zone (
-                                                id SERIAL PRIMARY KEY,
-                                                name VARCHAR(255),
-                                                number INT,
-                                                capacity INT,
-                                                storage_level VARCHAR(50)
-);
-
 INSERT INTO preparation_db.preparation_zone(name, number, capacity, storage_level)
 VALUES ('Ambient Zone 1', 1, 50, 'AMBIENT'),
        ('Ambient Zone 2', 2, 50, 'AMBIENT'),
@@ -46,6 +60,18 @@ VALUES ('Ambient Zone 1', 1, 50, 'AMBIENT'),
        ('Chilled Zone 2', 4, 40, 'CHILLED'),
        ('Frozen Zone 1', 5, 30, 'FROZEN'),
        ('Frozen Zone 2', 6, 30, 'FROZEN');
+
+INSERT INTO preparation_db.orders (order_number, status, locker_number)
+VALUES
+    (167, 'READY_TO_DELIVER', 15),
+    (165, 'READY_TO_DELIVER', 13),
+    (177, 'PENDING', NULL),
+    (188, 'PENDING', NULL);
+
+UPDATE preparation_db.products SET order_id = 1 WHERE product_code IN ('P001', 'P002', 'P003');
+UPDATE preparation_db.products SET order_id = 2 WHERE product_code IN ('P004', 'P005');
+UPDATE preparation_db.products SET order_id = 3 WHERE product_code IN ('P006', 'P007', 'P008');
+UPDATE preparation_db.products SET order_id = 4 WHERE product_code IN ('P009', 'P010', 'P011', 'P012', 'P013');
 
 -- WITHDRAWAL
 

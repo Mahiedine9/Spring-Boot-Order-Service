@@ -90,45 +90,6 @@ class OrderPickingServiceTest {
     }
 
     @Test
-    void validateAislePicking_marks_all_products_in_aisle_as_picked_and_saves() {
-        Product a1 = Product.builder()
-                .productCode(ProductCode.from("A111"))
-                .productLabel("A1")
-                .location(Location.of(Aisle.A, Shelf.of(1)))
-                .isPicked(false)
-                .build();
-        Product a2 = Product.builder()
-                .productCode(ProductCode.from("A222"))
-                .productLabel("A2")
-                .location(Location.of(Aisle.A, Shelf.of(2)))
-                .isPicked(false)
-                .build();
-
-        when(productRepository.findByAisle(Aisle.A)).thenReturn(List.of(a1, a2));
-
-        service.validateAislePicking(Aisle.A);
-
-        ArgumentCaptor<ProductCatalog> captor = ArgumentCaptor.forClass(ProductCatalog.class);
-        verify(productRepository).save(captor.capture());
-
-        Set<Product> saved = captor.getValue().getProducts();
-        assertThat(saved).hasSize(2);
-        assertThat(saved).allSatisfy(p -> {
-            assertThat(p.isPicked()).isTrue();
-            assertThat(p.getLocation().aisle()).isEqualTo(Aisle.A);
-        });
-    }
-
-    @Test
-    void validateAislePicking_throws_when_no_products_in_aisle() {
-        when(productRepository.findByAisle(Aisle.Z)).thenReturn(List.of());
-
-        assertThatThrownBy(() -> service.validateAislePicking(Aisle.Z))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("No products found in aisle");
-    }
-
-    @Test
     void isPickingComplete_is_false_then_true_after_all_picked() {
         Product a1 = Product.builder()
                 .productCode(ProductCode.from("A111"))

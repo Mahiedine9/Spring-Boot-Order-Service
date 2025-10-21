@@ -85,7 +85,7 @@ class OrderPreparationServiceTest {
                 .build();
 
         order = Order.builder()
-                .orderId(orderNumber)
+                .orderNumber(orderNumber)
                 .products(List.of(pAmbientNotPicked, pChilledNotPicked, pChilledPicked, pFrozenNotPicked))
                 .status(OrderStatus.PENDING)
                 .lockerNumber(null)
@@ -167,14 +167,14 @@ class OrderPreparationServiceTest {
     @Test
     void getOrdersToPrepare_returns_only_pending_orders() {
         Order pending2 = Order.builder()
-                .orderId(OrderNumber.from(202))
+                .orderNumber(OrderNumber.from(202))
                 .products(List.of())
                 .status(OrderStatus.PENDING)
                 .lockerNumber(null)
                 .build();
 
         Order ready = Order.builder()
-                .orderId(OrderNumber.from(303))
+                .orderNumber(OrderNumber.from(303))
                 .products(List.of())
                 .status(OrderStatus.READY_TO_DELIVER)
                 .lockerNumber(null)

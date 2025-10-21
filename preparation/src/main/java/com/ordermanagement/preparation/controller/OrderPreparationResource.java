@@ -32,7 +32,7 @@ public class OrderPreparationResource {
     public OrderNumbersResponse getOrdersToPrepare() {
         List<Integer> orderNumbers = orderPreparationService.getOrdersToPrepare()
                 .stream()
-                .map(order -> order.getOrderId().getValue())
+                .map(order -> order.getOrderNumber().getValue())
                 .toList();
 
         return OrderNumbersResponse.builder()

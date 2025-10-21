@@ -80,7 +80,7 @@ class OrderPickingResourceTest {
         GetProductsResponse response = pickingResource.getUnfinishedAisles();
 
         assertThat(response.products()).hasSize(1);
-        assertThat(response.products().get(0).productCode()).isEqualTo("A002");
+        assertThat(response.products().getFirst().productCode()).isEqualTo("A002");
         verify(pickingService).getUnfinishedAisles();
         verifyNoMoreInteractions(pickingService);
     }

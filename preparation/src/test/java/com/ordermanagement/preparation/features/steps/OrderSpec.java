@@ -43,12 +43,12 @@ public class OrderSpec {
     public void il_y_a_des_commandes_alivrer_dans_les_prochaines_minutes() {
         Set<Order> orders = Set.of(
                 Order.builder()
-                        .orderId(OrderNumber.from(1232))
+                        .orderNumber(OrderNumber.from(1232))
                         .status(OrderStatus.PENDING)
                         .products(List.of())
                         .build(),
                 Order.builder()
-                        .orderId(OrderNumber.from(1233))
+                        .orderNumber(OrderNumber.from(1233))
                         .status(OrderStatus.PENDING)
                         .products(List.of())
                         .build()
@@ -61,7 +61,7 @@ public class OrderSpec {
         currentOrderNumber = OrderNumber.from(orderNumber);
         Set<Order> orders = Set.of(
                 Order.builder()
-                        .orderId(currentOrderNumber)
+                        .orderNumber(currentOrderNumber)
                         .status(OrderStatus.PENDING)
                         .products(List.of(
                                 Product.builder()
@@ -87,7 +87,7 @@ public class OrderSpec {
     public void le_casier_en_cours_de_preparation(int lockerNumber) {
         Set<Order> orders = Set.of(
                 Order.builder()
-                        .orderId(OrderNumber.from(156))
+                        .orderNumber(OrderNumber.from(156))
                         .status(OrderStatus.PENDING)
                         .lockerNumber(LockerNumber.from(lockerNumber))
                         .products(List.of(
@@ -122,7 +122,7 @@ public class OrderSpec {
     @Étantdonné("tous les produits d'un niveau de température sont rangés")
     public void tous_les_produits_dun_niveau_de_temperature_sont_ranges() {
         Order order = Order.builder()
-                .orderId(OrderNumber.from(177))
+                .orderNumber(OrderNumber.from(177))
                 .status(OrderStatus.PENDING)
                 .products(List.of(
                         Product.builder()
@@ -156,7 +156,7 @@ public class OrderSpec {
     @Étantdonné("tous les produits de la commande {int} ont été rangés dans les casiers")
     public void tous_les_produits_de_la_commande_ont_ete_ranges_dans_les_casiers(int orderNumber) {
         Order order = Order.builder()
-                .orderId(OrderNumber.from(orderNumber))
+                .orderNumber(OrderNumber.from(orderNumber))
                 .status(OrderStatus.PENDING)
                 .products(List.of(
                         Product.builder()
@@ -242,7 +242,7 @@ public class OrderSpec {
     @Alors("chaque commande affiche son numéro et son statut")
     public void chaque_commande_affiche_son_numero_et_son_statut() {
         pendingOrders.forEach(o -> {
-            assertThat(o.getOrderId()).isNotNull();
+            assertThat(o.getOrderNumber()).isNotNull();
             assertThat(o.getStatus()).isNotNull();
         });
     }
@@ -258,7 +258,7 @@ public class OrderSpec {
     @Alors("le produit {string} est associé au casier {int} pour la commande {int}")
     public void le_produit_est_associe_au_casier_pour_la_commande(String productCode, int lockerNumber, int orderNumber) {
         Order order = orderRepository.get().getOrders().stream()
-                .filter(o -> o.getOrderId().equals(OrderNumber.from(orderNumber)))
+                .filter(o -> o.getOrderNumber().equals(OrderNumber.from(orderNumber)))
                 .findFirst()
                 .orElseThrow();
 
@@ -294,7 +294,7 @@ public class OrderSpec {
     @Alors("le statut de la commande {int} devient {string}")
     public void le_statut_de_la_commande_devient(int orderNumber, String expectedStatus) {
         Order order = orderRepository.get().getOrders().stream()
-                .filter(o -> o.getOrderId().equals(OrderNumber.from(orderNumber)))
+                .filter(o -> o.getOrderNumber().equals(OrderNumber.from(orderNumber)))
                 .findFirst()
                 .orElseThrow(() -> new IllegalStateException("Order not found: " + orderNumber));
 
