@@ -3,6 +3,7 @@ package com.ordermanagement.preparation.infra.jpa;
 import com.ordermanagement.preparation.component.PreparationZoneCatalog;
 import com.ordermanagement.preparation.domain.model.PreparationZone;
 import com.ordermanagement.preparation.domain.port.PreparationZoneRepository;
+import com.ordermanagement.preparation.infra.dao.PreparationZoneDao;
 import com.ordermanagement.preparation.infra.mappers.PreparationZoneDaoMapper;
 import lombok.RequiredArgsConstructor;
 
@@ -17,9 +18,11 @@ public class JpaPreparationZoneRepositoryAdapter implements PreparationZoneRepos
 
     @Override
     public void save(PreparationZoneCatalog preparationZoneCatalog) {
-        var preparationZoneDaos = preparationZoneCatalog.getPreparationZones().stream()
+        Set<PreparationZoneDao> preparationZoneDaos = preparationZoneCatalog.getPreparationZones().stream()
                 .map(preparationZoneDaoMapper::toDao)
-                .toList();
+                .collect(Collectors.toSet());
+
+        jpaPreparationZoneRepository.deleteAll();
         jpaPreparationZoneRepository.saveAll(preparationZoneDaos);
     }
 

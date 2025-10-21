@@ -17,15 +17,15 @@ public class PreparationZoneService {
     private final PreparationZoneRepository preparationZoneRepository;
 
     public void createPreparationZone(PreparationZone preparationZone) {
-        PreparationZoneCatalog currentPreparationZones = preparationZoneRepository.get();
+        PreparationZoneCatalog currentCatalog = preparationZoneRepository.get();
 
-        Set<PreparationZone> updatedProducts = currentPreparationZones.getPreparationZones().stream()
-                .map(existing -> Objects.equals(existing.getName(), preparationZone.getName())
-                        ? preparationZone
-                        : existing)
+        Set<PreparationZone> updatedZones = currentCatalog.getPreparationZones().stream()
+                .filter(existing -> !Objects.equals(existing.getName(), preparationZone.getName()))
                 .collect(Collectors.toSet());
 
-        preparationZoneRepository.save(PreparationZoneCatalog.with(updatedProducts));
+        updatedZones.add(preparationZone);
+
+        preparationZoneRepository.save(PreparationZoneCatalog.with(updatedZones));
     }
 
     public void updatePreparationZone(PreparationZone updatedZone) {
@@ -41,6 +41,8 @@ public class PreparationZoneService {
         Set<PreparationZone> updatedZones = currentCatalog.getPreparationZones().stream()
                 .map(zone -> zone.getNumber().equals(updatedZone.getNumber()) ? updatedZone : zone)
                 .collect(Collectors.toSet());
+
+        updatedZones.add(updatedZone);
 
         preparationZoneRepository.save(PreparationZoneCatalog.with(updatedZones));
     }

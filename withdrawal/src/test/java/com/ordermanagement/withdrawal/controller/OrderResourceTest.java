@@ -18,7 +18,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.ResponseEntity;
 
 import com.ordermanagement.withdrawal.application.OrderService;
-import com.ordermanagement.withdrawal.controller.dto.ReadyOrderDto;
+import com.ordermanagement.withdrawal.controller.dto.OrderDto;
 import com.ordermanagement.withdrawal.domain.model.Order;
 import com.ordermanagement.withdrawal.domain.model.OrderStatus;
 
@@ -59,7 +59,7 @@ class OrderResourceTest {
     void testListOrders() {
         when(orderService.listOrders()).thenReturn(Set.of(order1, order2));
 
-        ResponseEntity<Set<ReadyOrderDto>> response = orderResource.listOrders();
+        ResponseEntity<Set<OrderDto>> response = orderResource.listOrders();
 
         assertThat(response.getStatusCode().is2xxSuccessful()).isTrue();
         assertThat(response.getBody()).hasSize(2);
@@ -71,7 +71,7 @@ class OrderResourceTest {
     void testGetOrderById() {
         when(orderService.getOrder(1L)).thenReturn(order1);
 
-        ResponseEntity<ReadyOrderDto> response = orderResource.getOrderById(1L);
+        ResponseEntity<OrderDto> response = orderResource.getOrderById(1L);
 
         assertThat(response.getStatusCode().is2xxSuccessful()).isTrue();
         assertThat(response.getBody()).isNotNull();
@@ -84,7 +84,7 @@ class OrderResourceTest {
     void testGetOrderByCustomerUserId() {
         when(orderService.findOrderByCustomerId(5L)).thenReturn(order2);
 
-        ResponseEntity<ReadyOrderDto> response = orderResource.getOrderByCustomerUserId(5L);
+        ResponseEntity<OrderDto> response = orderResource.getOrderByCustomerUserId(5L);
 
         assertThat(response.getStatusCode().is2xxSuccessful()).isTrue();
         assertThat(response.getBody()).isNotNull();
@@ -97,7 +97,7 @@ class OrderResourceTest {
     void testListOrdersWaitingAtDock() {
         when(orderService.listOrdersWaitingAtDock()).thenReturn(Set.of(order1));
 
-        ResponseEntity<Set<ReadyOrderDto>> response = orderResource.listOrdersWaitingAtDock();
+        ResponseEntity<Set<OrderDto>> response = orderResource.listOrdersWaitingAtDock();
 
         assertThat(response.getStatusCode().is2xxSuccessful()).isTrue();
         assertThat(response.getBody()).hasSize(1);

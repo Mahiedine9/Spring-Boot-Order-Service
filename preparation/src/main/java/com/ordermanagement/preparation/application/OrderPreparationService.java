@@ -30,7 +30,6 @@ public class OrderPreparationService {
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Order not found: " + orderNumber));
 
-        // Assign locker if not already assigned
         if (targetOrder.getLockerNumber() == null || !targetOrder.getLockerNumber().equals(lockerNumber)) {
             targetOrder.setLockerNumber(lockerNumber);
         }

@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class ReadyOrderDto {
+public class OrderDto {
     private Long orderId;
     private Long customerUserId;
     private double totalAmount;
@@ -22,8 +22,8 @@ public class ReadyOrderDto {
     private LocalDateTime readyAt;
     private LocalDateTime lastStatusChange;
 
-    public static ReadyOrderDto from(Order order) {
-        return ReadyOrderDto.builder()
+    public static OrderDto from(Order order) {
+        return OrderDto.builder()
                 .orderId(order.getOrderId())
                 .customerUserId(order.getCustomerUserId())
                 .totalAmount(order.getTotalAmount())

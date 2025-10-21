@@ -24,19 +24,20 @@ public class OrderPickingResource {
     @NonNull
     private final OrderPickingService pickingService;
 
-    @PreAuthorize("hasRole('EMPLOYEE')")
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     @GetMapping("/list")
     public GetProductsResponse generatePickingList() {
         List<ProductDto> products = pickingService.generatePickingList()
                 .stream()
                 .map(ProductDto::from)
                 .toList();
+
         return GetProductsResponse.builder()
                 .products(products)
                 .build();
     }
 
-    @PreAuthorize("hasRole('EMPLOYEE')")
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     @GetMapping("/unfinished")
     public GetProductsResponse getUnfinishedAisles() {
         List<ProductDto> products = pickingService.getUnfinishedAisles()
@@ -48,13 +49,13 @@ public class OrderPickingResource {
                 .build();
     }
 
-    @PreAuthorize("hasRole('EMPLOYEE')")
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     @PostMapping("/aisles/{aisle}/validate")
     public void validateAislePicking(@PathVariable String aisle) {
         pickingService.validateAislePicking(Aisle.valueOf(aisle.toUpperCase()));
     }
 
-    @PreAuthorize("hasRole('EMPLOYEE')")
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     @GetMapping("/aisles/{aisle}/status")
     public AislePickingStatusResponse getAislePickingStatus(@PathVariable String aisle) {
         boolean complete = pickingService.isPickingComplete(Aisle.valueOf(aisle.toUpperCase()));

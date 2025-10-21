@@ -21,7 +21,6 @@ import lombok.Setter;
 @AllArgsConstructor
 @Table(name = "products")
 public class ProductDao {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

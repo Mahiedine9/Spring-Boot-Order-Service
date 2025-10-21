@@ -1,64 +1,89 @@
--- =========================================================
---  PREPARATION — Base de données pour la préparation des commandes
--- =========================================================
+-- PREPARATION
 
 CREATE SCHEMA preparation_db;
 
+CREATE TABLE IF NOT EXISTS preparation_db.products
+(
+    id               SERIAL PRIMARY KEY,
+    product_code     VARCHAR(255) UNIQUE NOT NULL,
+    product_label    VARCHAR(255)        NOT NULL,
+    aisle            CHAR(1),
+    shelf            INT,
+    storage_level    VARCHAR(50),
+    product_quantity INT,
+    locker_number    INT,
+    picked           BOOLEAN DEFAULT FALSE
+);
 
+INSERT INTO preparation_db.products(product_code, product_label, aisle, shelf, storage_level, product_quantity,
+                                    locker_number, picked)
+VALUES ('P001', 'Bouteille d eau', 'A', 1, 'AMBIENT', 2, NULL, FALSE),
+       ('P002', 'Jus de fruits', 'A', 2, 'CHILLED', 1, NULL, FALSE),
+       ('P003', 'Yaourt', 'B', 1, 'CHILLED', 3, NULL, FALSE),
+       ('P004', 'Pain', 'C', 1, 'AMBIENT', 1, NULL, FALSE),
+       ('P005', 'Fromage', 'B', 2, 'CHILLED', 2, NULL, FALSE),
+       ('P006', 'Glace vanille', 'D', 1, 'FROZEN', 4, NULL, FALSE),
+       ('P007', 'Pizza surgelée', 'D', 2, 'FROZEN', 2, NULL, FALSE),
+       ('P008', 'Petit pois surgelés', 'E', 1, 'FROZEN', 5, NULL, FALSE),
+       ('P009', 'Filet de poisson', 'E', 2, 'FROZEN', 3, NULL, FALSE),
+       ('P010', 'Bonbons', NULL, NULL, 'AMBIENT', 10, NULL, FALSE),
+       ('P011', 'Chocolat', NULL, NULL, 'AMBIENT', 8, NULL, FALSE),
+       ('P012', 'Poulet congelé', NULL, NULL, 'FROZEN', 6, NULL, FALSE),
+       ('P013', 'Steak haché', NULL, NULL, 'FROZEN', 4, NULL, FALSE);
 
+CREATE TABLE IF NOT EXISTS preparation_db.preparation_zone (
+                                                id SERIAL PRIMARY KEY,
+                                                name VARCHAR(255),
+                                                number INT,
+                                                capacity INT,
+                                                storage_level VARCHAR(50)
+);
 
+INSERT INTO preparation_db.preparation_zone(name, number, capacity, storage_level)
+VALUES ('Ambient Zone 1', 1, 50, 'AMBIENT'),
+       ('Ambient Zone 2', 2, 50, 'AMBIENT'),
+       ('Chilled Zone 1', 3, 40, 'CHILLED'),
+       ('Chilled Zone 2', 4, 40, 'CHILLED'),
+       ('Frozen Zone 1', 5, 30, 'FROZEN'),
+       ('Frozen Zone 2', 6, 30, 'FROZEN');
 
-
-
----------------------------------------------------------
-
--- =========================================================
---  WITHDRAWAL — Base de données pour les retraits des commandes
--- =========================================================
+-- WITHDRAWAL
 
 CREATE SCHEMA withdrawal_db;
 
-CREATE TABLE IF NOT EXISTS withdrawal_db.delivery_docks (
-                                                            number    INTEGER PRIMARY KEY,
-                                                            x         INTEGER NOT NULL,
-                                                            y         INTEGER NOT NULL,
-                                                            width     INTEGER NOT NULL,
-                                                            length    INTEGER NOT NULL,
-                                                            available BOOLEAN NOT NULL
+CREATE TABLE IF NOT EXISTS withdrawal_db.delivery_docks
+(
+    number    INTEGER PRIMARY KEY,
+    x         INTEGER NOT NULL,
+    y         INTEGER NOT NULL,
+    width     INTEGER NOT NULL,
+    length    INTEGER NOT NULL,
+    available BOOLEAN NOT NULL
 );
 
--- Données de test
-INSERT INTO withdrawal_db.delivery_docks (number, x, y, width, length, available) VALUES
-                                                                                      (10,  5,  8,  300, 200, TRUE),
-                                                                                      (12,  6, 11,  320, 220, TRUE),
-                                                                                      (27, 22, 20,   52,  72, TRUE),
-                                                                                      (30, 23, 28,  500, 300, TRUE),
-                                                                                      (45, 40, 12,  450, 280, FALSE)
+INSERT INTO withdrawal_db.delivery_docks (number, x, y, width, length, available)
+VALUES (10, 5, 8, 300, 200, TRUE),
+       (12, 6, 11, 320, 220, TRUE),
+       (27, 22, 20, 52, 72, TRUE),
+       (30, 23, 28, 500, 300, TRUE),
+       (45, 40, 12, 450, 280, FALSE)
 ON CONFLICT (number) DO UPDATE
-    SET x = EXCLUDED.x,
-        y = EXCLUDED.y,
-        width = EXCLUDED.width,
-        length = EXCLUDED.length,
+    SET x         = EXCLUDED.x,
+        y         = EXCLUDED.y,
+        width     = EXCLUDED.width,
+        length    = EXCLUDED.length,
         available = EXCLUDED.available;
 
----------------------------------------------------------
-
--- =========================================================
---  AUTH — Base de données pour les utilisateurs
--- =========================================================
+-- AUTH
 
 CREATE SCHEMA auth_db;
 
--- =========================
--- Utilisateurs (admin | employé)
--- =========================
-CREATE TABLE IF NOT EXISTS auth_db.employees (
-                                         employee_id    BIGSERIAL PRIMARY KEY,
-                                         employee_name  TEXT NOT NULL,
-                                         login         TEXT NOT NULL UNIQUE,                           -- email/identifiant
-                                         password      TEXT NOT NULL,                                  -- stocker un hash
-                                         role          TEXT NOT NULL CHECK (role IN ('ADMIN','EMPLOYEE')),
-                                         active        BOOLEAN NOT NULL DEFAULT TRUE
+CREATE TABLE IF NOT EXISTS auth_db.employees
+(
+    employee_id   BIGSERIAL PRIMARY KEY,
+    employee_name TEXT    NOT NULL,
+    login         TEXT    NOT NULL UNIQUE,
+    password      TEXT    NOT NULL,
+    role          TEXT    NOT NULL CHECK (role IN ('ADMIN', 'EMPLOYEE')),
+    active        BOOLEAN NOT NULL DEFAULT TRUE
 );
-
----------------------------------------------------------
