@@ -5,6 +5,9 @@ package com.ordermanagement.withdrawal.domain.model;
 public enum OrderStatus {
     PENDING,
     READY_TO_DELIVER,
+
+    WAITING_AT_DOCK,
+
     DELIVERED;
 
     public static OrderStatus from(String status) {

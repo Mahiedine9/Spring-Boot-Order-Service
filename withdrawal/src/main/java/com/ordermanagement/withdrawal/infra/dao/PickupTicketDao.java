@@ -12,6 +12,7 @@ import java.time.LocalDateTime;
 public class PickupTicketDao {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ticket_id", unique = true)
     private Long ticketId;
 
@@ -36,4 +37,3 @@ public class PickupTicketDao {
     @Column(name = "ended_at")
     private LocalDateTime endedAt;
 }
-

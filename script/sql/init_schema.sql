@@ -89,8 +89,8 @@ INSERT INTO withdrawal_db.orders
 (order_id, total_amount, ready_at, status, dock_number, customer_user_id, last_status_change)
 VALUES
     (1, 50.00, NOW(), 'READY_TO_DELIVER', NULL, 7,  NOW()),
-    (2, 50.00, NOW(), 'PENDING',          NULL, 10, NOW()),
-    (3, 120.50, NOW(), 'WAITING_AT_DOCK', 12, 42, NOW()),
+    (2, 75.25, NOW() - INTERVAL '1 hour', 'WAITING_AT_DOCK', NULL, 10, NOW() - INTERVAL '1 hour'),
+    (3, 120.50, NOW(), 'PENDING', 12, 42, NOW()),
     (4, 15.75, NOW() - INTERVAL '2 day', 'DELIVERED', 10, 99, NOW() - INTERVAL '2 day'),
     (6, 200.00, NOW() - INTERVAL '3 hour', 'READY_TO_DELIVER', NULL, 33, NOW() - INTERVAL '3 hour')
 ON CONFLICT (order_id) DO UPDATE
@@ -101,9 +101,26 @@ ON CONFLICT (order_id) DO UPDATE
         customer_user_id = EXCLUDED.customer_user_id,
         last_status_change = EXCLUDED.last_status_change;
 
+-- Table des clients
+CREATE TABLE IF NOT EXISTS withdrawal_db.clients (
+    client_id BIGINT PRIMARY KEY,
+    name      TEXT NOT NULL
+);
+
+-- Données d'exemple pour clients (IDs choisis pour correspondre aux orders ci-dessus)
+INSERT INTO withdrawal_db.clients (client_id, name)
+VALUES
+    (7, 'Dupont'),
+    (10, 'Moreau'),
+    (42, 'Martin'),
+    (99, 'Durand'),
+    (33, 'Lefevre')
+ON CONFLICT (client_id) DO UPDATE
+    SET name = EXCLUDED.name;
+
 -- Table des pickup tickets (DAO JPA correspondante)
 CREATE TABLE IF NOT EXISTS withdrawal_db.pickup_tickets (
-    ticket_id               BIGINT PRIMARY KEY,
+    ticket_id               BIGSERIAL PRIMARY KEY,
     order_id                BIGINT NOT NULL,
     dock_number             INTEGER NULL,
     barcode                 TEXT NOT NULL UNIQUE,
@@ -116,19 +133,18 @@ CREATE TABLE IF NOT EXISTS withdrawal_db.pickup_tickets (
 -- Index utile pour recherche par barcode
 CREATE INDEX IF NOT EXISTS idx_withdrawal_pickup_ticket_barcode ON withdrawal_db.pickup_tickets (barcode);
 
--- Données d'exemple pour pickup_tickets
+-- Données d'exemple pour pickup_tickets (ON CONFLICT sur barcode pour idempotence)
 INSERT INTO withdrawal_db.pickup_tickets
-(ticket_id, order_id, dock_number, barcode, customer_no_snapshot, customer_name_snapshot, created_at, ended_at)
+(order_id, dock_number, barcode, customer_no_snapshot, customer_name_snapshot, created_at, ended_at)
 VALUES
-    (1001, 1,    NULL, 'TICKET-1001', 'CUST-7',  'Dupont', NOW() - INTERVAL '3 hour', NULL),
-    (1002, 3,    12,   'TICKET-1002', 'CUST-42', 'Martin', NOW() - INTERVAL '2 hour', NOW() - INTERVAL '30 minute'),
-    (1003, 4,    10,   'TICKET-1003', 'CUST-99', 'Durand', NOW() - INTERVAL '1 hour', NULL),
-    (1004, 6,    NULL, 'TICKET-1004', 'CUST-33', 'Lefevre', NOW(), NULL),
-    (1005, 2,    NULL, 'TICKET-1005', 'CUST-10', 'Moreau', NOW() - INTERVAL '5 hour', NOW() - INTERVAL '1 hour')
-ON CONFLICT (ticket_id) DO UPDATE
+    (1,    NULL, 'TICKET-1001', 'CUST-7',  'Dupont', NOW() - INTERVAL '3 hour', NULL),
+    (3,    12,   'TICKET-1002', 'CUST-42', 'Martin', NOW() - INTERVAL '2 hour', NOW() - INTERVAL '30 minute'),
+    (4,    10,   'TICKET-1003', 'CUST-99', 'Durand', NOW() - INTERVAL '1 hour', NULL),
+    (6,    NULL, 'TICKET-1004', 'CUST-33', 'Lefevre', NOW(), NULL),
+    (2,    NULL, 'TICKET-1005', 'CUST-10', 'Moreau', NOW() - INTERVAL '5 hour', NOW() - INTERVAL '1 hour')
+ON CONFLICT (barcode) DO UPDATE
     SET order_id = EXCLUDED.order_id,
         dock_number = EXCLUDED.dock_number,
-        barcode = EXCLUDED.barcode,
         customer_no_snapshot = EXCLUDED.customer_no_snapshot,
         customer_name_snapshot = EXCLUDED.customer_name_snapshot,
         created_at = EXCLUDED.created_at,
@@ -148,3 +164,4 @@ CREATE TABLE IF NOT EXISTS auth_db.employees
     role          TEXT    NOT NULL CHECK (role IN ('ADMIN', 'EMPLOYEE')),
     active        BOOLEAN NOT NULL DEFAULT TRUE
 );
+

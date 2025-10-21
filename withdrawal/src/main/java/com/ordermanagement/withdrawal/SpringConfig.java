@@ -7,6 +7,7 @@ import com.ordermanagement.withdrawal.application.DeliveryValidationService;
 import com.ordermanagement.withdrawal.application.OrderService;
 import com.ordermanagement.withdrawal.application.PickupTicketService;
 import com.ordermanagement.withdrawal.application.TicketScanService;
+import com.ordermanagement.withdrawal.domain.port.ClientRepository;
 import com.ordermanagement.withdrawal.domain.port.DeliveryDockRepository;
 import com.ordermanagement.withdrawal.domain.port.DeliveryRepository;
 import com.ordermanagement.withdrawal.domain.port.OrderRepository;
@@ -56,11 +57,13 @@ public class SpringConfig {
     public CheckInService checkInService(
             DeliveryDockService deliveryDockService,
             OrderService orderService,
-            PickupTicketService pickupTicketService) {
+            PickupTicketService pickupTicketService,
+            ClientRepository clientRepository) {
         return new CheckInService(
                 orderService,
                 deliveryDockService,
-                pickupTicketService
+                pickupTicketService,
+                clientRepository
         );
     }
 
