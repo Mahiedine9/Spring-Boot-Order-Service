@@ -118,7 +118,7 @@ class OrderResourceTest {
     void testUpdateStatus() {
         when(orderService.getOrder(1L)).thenReturn(order1);
 
-        ResponseEntity<Void> response = orderResource.updateStatus(1L, "Prête à livrer");
+        ResponseEntity<Void> response = orderResource.updateStatus(1L, String.valueOf(OrderStatus.READY_TO_DELIVER));
 
         assertThat(response.getStatusCode().is2xxSuccessful()).isTrue();
         verify(orderService).getOrder(1L);
