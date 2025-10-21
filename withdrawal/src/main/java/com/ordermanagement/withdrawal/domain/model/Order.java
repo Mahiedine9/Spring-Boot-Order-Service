@@ -20,7 +20,7 @@ public class Order {
         this.dockNumber = dockNumber;
     }
 
-    public boolean isWaitingAtDock() {
+    public boolean isReadyToDeliver() {
         return this.dockNumber != null && status.isReadyToDeliver();
     }
 

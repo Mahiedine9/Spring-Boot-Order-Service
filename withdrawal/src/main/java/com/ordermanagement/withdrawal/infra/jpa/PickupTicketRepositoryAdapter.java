@@ -8,6 +8,7 @@ import com.ordermanagement.withdrawal.infra.mappers.PickupTicketMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -16,21 +17,29 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class PickupTicketRepositoryAdapter implements PickupTicketRepository {
 
-    private final PickupTicketJpaRepository jpa;
+    private final PickupTicketJpaRepository pickupTicketJpaRepository;
 
     @Override
     public Optional<PickupTicket> findById(Long id) {
-        return jpa.findById(id).map(PickupTicketMapper::toDomain);
+        return pickupTicketJpaRepository.findById(id).map(PickupTicketMapper::toDomain);
     }
 
     @Override
     public Optional<PickupTicket> findByBarcode(String barcode) {
-        return jpa.findFirstByBarcode(barcode).map(PickupTicketMapper::toDomain);
+        return pickupTicketJpaRepository.findFirstByBarcode(barcode).map(PickupTicketMapper::toDomain);
+    }
+
+    @Override
+    public Optional<PickupTicket> findByOrderId(Long orderId) {
+        return pickupTicketJpaRepository.findByOrderId(orderId)
+                .stream()
+                .findFirst()
+                .map(PickupTicketMapper::toDomain);
     }
 
     @Override
     public PickupTicketCatalog get() {
-        Set<PickupTicket> tickets = jpa.findAll()
+        Set<PickupTicket> tickets = pickupTicketJpaRepository.findAll()
                 .stream()
                 .map(PickupTicketMapper::toDomain)
                 .collect(Collectors.toSet());
@@ -43,6 +52,6 @@ public class PickupTicketRepositoryAdapter implements PickupTicketRepository {
                 .stream()
                 .map(PickupTicketMapper::toEntity)
                 .collect(Collectors.toSet());
-        jpa.saveAll(entities);
+        pickupTicketJpaRepository.saveAll(entities);
     }
 }

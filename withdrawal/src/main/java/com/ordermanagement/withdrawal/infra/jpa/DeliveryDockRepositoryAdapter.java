@@ -16,11 +16,11 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class DeliveryDockRepositoryAdapter implements DeliveryDockRepository {
 
-    private final DeliveryDockJpaRepository jpa;
+    private final DeliveryDockJpaRepository deliveryDockJpaRepository;
 
     @Override
     public DeliveryDockCatalog get() {
-        Set<DeliveryDock> docks = jpa.findAll().stream()
+        Set<DeliveryDock> docks = deliveryDockJpaRepository.findAll().stream()
                 .map(DeliveryDockMapper::toDomain)
                 .collect(Collectors.toSet());
         return DeliveryDockCatalog.with(docks);
@@ -31,17 +31,17 @@ public class DeliveryDockRepositoryAdapter implements DeliveryDockRepository {
         Set<DeliveryDockDao> entities = catalog.getDeliveryDocks().stream()
                 .map(DeliveryDockMapper::toEntity)
                 .collect(Collectors.toSet());
-        jpa.deleteAll();
-        jpa.saveAll(entities);
+        deliveryDockJpaRepository.deleteAll();
+        deliveryDockJpaRepository.saveAll(entities);
     }
 
     @Override
     public Optional<DeliveryDock> findAvailableDock() {
-        return jpa.findFirstByAvailableTrue().map(DeliveryDockMapper::toDomain);
+        return deliveryDockJpaRepository.findFirstByAvailableTrue().map(DeliveryDockMapper::toDomain);
     }
 
     @Override
     public Optional<DeliveryDock> findByNumber(Integer number) {
-        return jpa.findById(number).map(DeliveryDockMapper::toDomain);
+        return deliveryDockJpaRepository.findById(number).map(DeliveryDockMapper::toDomain);
     }
 }

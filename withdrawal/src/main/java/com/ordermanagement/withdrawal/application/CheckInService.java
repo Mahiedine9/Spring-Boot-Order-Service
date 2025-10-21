@@ -41,7 +41,6 @@ public class CheckInService {
         deliveryDockService.updateDock(availableDock);
 
         order.assignDock(availableDock.getNumber());
-        // Set order status to PENDING when the client checks in
         order.updateStatus(OrderStatus.PENDING);
         orderService.updateOrder(order);
 

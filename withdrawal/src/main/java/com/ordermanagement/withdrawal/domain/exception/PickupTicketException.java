@@ -14,10 +14,6 @@ public class PickupTicketException extends RuntimeException {
         return new PickupTicketException("Pickup ticket " + ticketId + " not found");
     }
 
-    public static PickupTicketException notFoundWithOrderId(Long orderId) {
-        return new PickupTicketException("Pickup ticket for order " + orderId + " not found");
-    }
-
     public static PickupTicketException notFoundWithBarcode(String barcode) {
         return new PickupTicketException("Pickup ticket with barcode " + barcode + " not found");
     }

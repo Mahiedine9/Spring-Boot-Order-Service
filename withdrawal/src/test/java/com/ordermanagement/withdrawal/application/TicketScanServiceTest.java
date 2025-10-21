@@ -73,7 +73,7 @@ class TicketScanServiceTest {
 
     @Test
     void scanBarcode_shouldThrowException_whenTicketAlreadyUsed() {
-        ticket.markAsCompleted(); // endedAt != null
+        ticket.markAsCompleted();
 
         when(ticketService.getTicketByBarcode("ABC123")).thenReturn(ticket);
 

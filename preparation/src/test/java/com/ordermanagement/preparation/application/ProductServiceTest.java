@@ -1,4 +1,3 @@
-// java
 package com.ordermanagement.preparation.application;
 
 import com.ordermanagement.preparation.component.ProductCatalog;

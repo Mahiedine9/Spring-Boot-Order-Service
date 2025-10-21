@@ -5,7 +5,10 @@ import com.ordermanagement.withdrawal.domain.model.PickupTicket;
 import com.ordermanagement.withdrawal.domain.port.PickupTicketRepository;
 import lombok.RequiredArgsConstructor;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 public class InMemoryPickupTicketRepository implements PickupTicketRepository {
@@ -23,6 +26,14 @@ public class InMemoryPickupTicketRepository implements PickupTicketRepository {
     public Optional<PickupTicket> findByBarcode(String barcode) {
         return ticketCatalog.getPickupTickets().stream()
                 .filter(ticket -> barcode.equals(ticket.getBarcode()))
+                .findFirst();
+    }
+
+    @Override
+    public Optional<PickupTicket> findByOrderId(Long orderId) {
+        PickupTicketCatalog catalog = get();
+        return catalog.getPickupTickets().stream()
+                .filter(ticket -> ticket.getOrderId().equals(orderId))
                 .findFirst();
     }
 

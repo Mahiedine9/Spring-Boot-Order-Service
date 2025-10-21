@@ -6,27 +6,27 @@ import com.ordermanagement.withdrawal.infra.dao.OrderDao;
 
 public class OrderDaoMapper {
 
-    public OrderDao toDao(Order d) {
+    public OrderDao toDao(Order order) {
         return OrderDao.builder()
-                .orderId(d.getOrderId())
-                .totalAmount(d.getTotalAmount())
-                .readyAt(d.getReadyAt())
-                .status(d.getStatus().name())
-                .dockNumber(d.getDockNumber())
-                .customerUserId(d.getCustomerUserId())
-                .lastStatusChange(d.getLastStatusChange())
+                .orderId(order.getOrderId())
+                .totalAmount(order.getTotalAmount())
+                .readyAt(order.getReadyAt())
+                .status(order.getStatus().name())
+                .dockNumber(order.getDockNumber())
+                .customerUserId(order.getCustomerUserId())
+                .lastStatusChange(order.getLastStatusChange())
                 .build();
     }
 
-    public Order toDomain(OrderDao e) {
+    public Order toDomain(OrderDao orderDao) {
         return Order.builder()
-                .orderId(e.getOrderId())
-                .totalAmount(e.getTotalAmount())
-                .readyAt(e.getReadyAt())
-                .status(OrderStatus.from(e.getStatus()))
-                .dockNumber(e.getDockNumber())
-                .customerUserId(e.getCustomerUserId())
-                .lastStatusChange(e.getLastStatusChange())
+                .orderId(orderDao.getOrderId())
+                .totalAmount(orderDao.getTotalAmount())
+                .readyAt(orderDao.getReadyAt())
+                .status(OrderStatus.from(orderDao.getStatus()))
+                .dockNumber(orderDao.getDockNumber())
+                .customerUserId(orderDao.getCustomerUserId())
+                .lastStatusChange(orderDao.getLastStatusChange())
                 .build();
     }
 }

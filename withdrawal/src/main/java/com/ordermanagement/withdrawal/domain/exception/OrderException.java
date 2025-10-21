@@ -7,11 +7,11 @@ public class OrderException extends RuntimeException {
     }
 
     public static OrderException notFound(Long orderId) {
-        return new OrderException("Ready order not found with id: " + orderId);
+        return new OrderException("No order ready not found with id: " + orderId);
     }
 
     public static OrderException noOrderForCustomer(String customerUserId) {
-        return new OrderException("No ready order found for customer user id: " + customerUserId);
+        return new OrderException("No order ready found for customer user id: " + customerUserId);
     }
 
     public static OrderException alreadyAssigned(Long orderId) {

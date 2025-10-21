@@ -3,6 +3,7 @@ package com.ordermanagement.withdrawal;
 import com.ordermanagement.withdrawal.application.CheckInService;
 import com.ordermanagement.withdrawal.application.DeliveryDockService;
 import com.ordermanagement.withdrawal.application.DeliveryService;
+import com.ordermanagement.withdrawal.application.DeliveryStatisticsService;
 import com.ordermanagement.withdrawal.application.DeliveryValidationService;
 import com.ordermanagement.withdrawal.application.OrderService;
 import com.ordermanagement.withdrawal.application.PickupTicketService;
@@ -46,8 +47,9 @@ public class SpringConfig {
     }
 
     @Bean
-    public OrderService orderService(OrderRepository orderRepository) {
-        return new OrderService(orderRepository);
+    public OrderService orderService(OrderRepository orderRepository,
+                                     PickupTicketRepository pickupTicketRepository ) {
+        return new OrderService(orderRepository, pickupTicketRepository);
     }
 
     @Bean
@@ -110,5 +112,11 @@ public class SpringConfig {
     @Bean
     public OrderDaoMapper orderMapper() {
         return new OrderDaoMapper();
+    }
+
+    @Bean
+    public DeliveryStatisticsService deliveryStatisticsService(DeliveryService deliveryService,
+                                                               OrderService orderService) {
+        return new DeliveryStatisticsService(deliveryService, orderService);
     }
 }

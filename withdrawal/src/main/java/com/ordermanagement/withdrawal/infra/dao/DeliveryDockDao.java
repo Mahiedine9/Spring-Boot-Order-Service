@@ -5,7 +5,11 @@ import lombok.*;
 
 @Entity
 @Table(name = "delivery_docks", schema = "withdrawal_db")
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class DeliveryDockDao {
 
     @Id

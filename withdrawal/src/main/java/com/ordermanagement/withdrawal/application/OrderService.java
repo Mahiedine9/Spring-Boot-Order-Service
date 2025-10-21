@@ -1,9 +1,11 @@
 package com.ordermanagement.withdrawal.application;
 
 import com.ordermanagement.withdrawal.component.OrderCatalog;
+import com.ordermanagement.withdrawal.component.PickupTicketCatalog;
 import com.ordermanagement.withdrawal.domain.exception.OrderException;
 import com.ordermanagement.withdrawal.domain.model.Order;
 import com.ordermanagement.withdrawal.domain.port.OrderRepository;
+import com.ordermanagement.withdrawal.domain.port.PickupTicketRepository;
 import lombok.RequiredArgsConstructor;
 
 import java.util.Objects;
@@ -14,6 +16,7 @@ import java.util.stream.Collectors;
 public class OrderService {
 
     private final OrderRepository orderRepository;
+    private final PickupTicketRepository pickupTicketRepository;
 
     public Set<Order> listOrders() {
         return orderRepository.get().getOrders();
@@ -48,11 +51,16 @@ public class OrderService {
         Order order = getOrder(orderId);
         order.assignDock(dockNumber);
         updateOrder(order);
+
+        pickupTicketRepository.findByOrderId(orderId).ifPresent(ticket -> {
+            ticket.setDockNumber(dockNumber);
+            pickupTicketRepository.save(PickupTicketCatalog.with(Set.of(ticket)));
+        });
     }
 
     public Set<Order> listOrdersWaitingAtDock() {
         return orderRepository.get().getOrders().stream()
-                .filter(Order::isWaitingAtDock)
+                .filter(Order::isReadyToDeliver)
                 .collect(Collectors.toSet());
     }
 }

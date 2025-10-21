@@ -11,6 +11,8 @@ public interface PickupTicketRepository {
 
     Optional<PickupTicket> findByBarcode(String barcode);
 
+    Optional<PickupTicket> findByOrderId(Long orderId);
+
     PickupTicketCatalog get();
 
     void save(PickupTicketCatalog catalog);

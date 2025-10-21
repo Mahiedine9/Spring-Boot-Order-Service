@@ -5,6 +5,7 @@ import com.ordermanagement.withdrawal.domain.exception.OrderException;
 import com.ordermanagement.withdrawal.domain.model.Order;
 import com.ordermanagement.withdrawal.domain.model.OrderStatus;
 import com.ordermanagement.withdrawal.domain.port.OrderRepository;
+import com.ordermanagement.withdrawal.domain.port.PickupTicketRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -28,6 +29,9 @@ class OrderServiceTest {
 
     @Mock
     private OrderRepository orderRepository;
+
+    @Mock
+    private PickupTicketRepository pickupTicketRepository;
 
     @InjectMocks
     private OrderService orderService;

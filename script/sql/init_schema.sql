@@ -88,16 +88,17 @@ CREATE TABLE IF NOT EXISTS withdrawal_db.delivery_docks
 );
 
 INSERT INTO withdrawal_db.delivery_docks (number, x, y, width, length, available)
-VALUES (10, 5, 8, 300, 200, TRUE),
-       (12, 6, 11, 320, 220, TRUE),
-       (27, 22, 20, 52, 72, TRUE),
-       (30, 23, 28, 500, 300, TRUE),
-       (45, 40, 12, 450, 280, FALSE)
+VALUES
+    (10, 5, 8, 300, 200, TRUE),
+    (13, 6, 11, 320, 220, TRUE),
+    (15, 22, 20, 52, 72, TRUE),
+    (30, 23, 28, 500, 300, TRUE),
+    (45, 40, 12, 450, 280, TRUE)
 ON CONFLICT (number) DO UPDATE
-    SET x         = EXCLUDED.x,
-        y         = EXCLUDED.y,
-        width     = EXCLUDED.width,
-        length    = EXCLUDED.length,
+    SET x = EXCLUDED.x,
+        y = EXCLUDED.y,
+        width = EXCLUDED.width,
+        length = EXCLUDED.length,
         available = EXCLUDED.available;
 
 
@@ -114,11 +115,10 @@ CREATE TABLE IF NOT EXISTS withdrawal_db.orders (
 INSERT INTO withdrawal_db.orders
 (order_id, total_amount, ready_at, status, dock_number, customer_user_id, last_status_change)
 VALUES
-    (1, 50.00, NOW(), 'READY_TO_DELIVER', NULL, 7,  NOW()),
-    (2, 75.25, NOW() - INTERVAL '1 hour', 'READY_TO_DELIVER', NULL, 10, NOW() - INTERVAL '1 hour'),
-    (3, 120.50, NOW(), 'PENDING', 12, 42, NOW()),
-    (4, 15.75, NOW() - INTERVAL '2 day', 'DELIVERED', 10, 99, NOW() - INTERVAL '2 day'),
-    (6, 200.00, NOW() - INTERVAL '3 hour', 'READY_TO_DELIVER', NULL, 33, NOW() - INTERVAL '3 hour')
+    (1, 50.00, NOW() - INTERVAL '2 hour', 'READY_TO_DELIVER', 13, 7, NOW() - INTERVAL '2 hour'),
+    (2, 75.25, NOW() - INTERVAL '3 hour', 'READY_TO_DELIVER', 15, 10, NOW() - INTERVAL '3 hour'),
+    (3, 120.50, NOW() - INTERVAL '1 hour', 'PENDING', null, 42, NOW() - INTERVAL '1 hour'),
+    (4, 15.75, NOW() - INTERVAL '2 day', 'DELIVERED', null, 99, NOW() - INTERVAL '2 day')
 ON CONFLICT (order_id) DO UPDATE
     SET total_amount = EXCLUDED.total_amount,
         ready_at = EXCLUDED.ready_at,
@@ -137,8 +137,7 @@ VALUES
     (7, 'Dupont'),
     (10, 'Moreau'),
     (42, 'Martin'),
-    (99, 'Durand'),
-    (33, 'Lefevre')
+    (99, 'Durand')
 ON CONFLICT (client_id) DO UPDATE
     SET name = EXCLUDED.name;
 
@@ -158,11 +157,10 @@ CREATE INDEX IF NOT EXISTS idx_withdrawal_pickup_ticket_barcode ON withdrawal_db
 INSERT INTO withdrawal_db.pickup_tickets
 (order_id, dock_number, barcode, customer_no_snapshot, customer_name_snapshot, created_at, ended_at)
 VALUES
-    (1,    NULL, 'TICKET-1001', 'CUST-7',  'Dupont', NOW() - INTERVAL '3 hour', NULL),
-    (3,    12,   'TICKET-1002', 'CUST-42', 'Martin', NOW() - INTERVAL '2 hour', NOW() - INTERVAL '30 minute'),
-    (4,    10,   'TICKET-1003', 'CUST-99', 'Durand', NOW() - INTERVAL '1 hour', NULL),
-    (6,    NULL, 'TICKET-1004', 'CUST-33', 'Lefevre', NOW(), NULL),
-    (2,    NULL, 'TICKET-1005', 'CUST-10', 'Moreau', NOW() - INTERVAL '5 hour', NOW() - INTERVAL '1 hour')
+    (1, 13, 'TICKET-1001', 'CUST-7',  'Dupont', NOW() - INTERVAL '2 hour', NULL),
+    (2, 15, 'TICKET-1002', 'CUST-10', 'Moreau', NOW() - INTERVAL '3 hour', NULL),
+    (3, NULL, 'TICKET-1003', 'CUST-42', 'Martin', NOW() - INTERVAL '1 hour', NULL),
+    (4, NULL, 'TICKET-1004', 'CUST-99', 'Durand', NOW() - INTERVAL '2 day', NOW() - INTERVAL '1 day')
 ON CONFLICT (barcode) DO UPDATE
     SET order_id = EXCLUDED.order_id,
         dock_number = EXCLUDED.dock_number,

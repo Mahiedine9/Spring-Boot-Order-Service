@@ -110,7 +110,7 @@ class PreparationZoneServiceTest {
     void updatePreparationZone_updates_by_number_and_saves() {
         PreparationZone updated = PreparationZone.builder()
                 .name("Zone 2 (upd)")
-                .number(551) // existe dans le setUp
+                .number(551)
                 .capacity(999)
                 .storageLevel(StorageLevel.FROZEN)
                 .build();
@@ -134,7 +134,7 @@ class PreparationZoneServiceTest {
     void updatePreparationZone_throws_when_number_not_found() {
         PreparationZone unknown = PreparationZone.builder()
                 .name("Zone X")
-                .number(9999) // n’existe pas
+                .number(9999)
                 .capacity(1)
                 .storageLevel(StorageLevel.AMBIENT)
                 .build();

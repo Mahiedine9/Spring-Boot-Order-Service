@@ -1,5 +1,7 @@
 package com.ordermanagement.withdrawal.domain.model;
 
+import java.util.Objects;
+
 public enum OrderStatus {
     PENDING,
     READY_TO_DELIVER,
@@ -8,14 +10,14 @@ public enum OrderStatus {
     public static OrderStatus from(String value) {
 
         return switch (value) {
-            case "En préparation" -> PENDING;
-            case "Prête à livrer" -> READY_TO_DELIVER;
-            case "Livrée" -> DELIVERED;
+            case "PENDING", "En préparation" -> PENDING;
+            case "READY_TO_DELIVER", "Prête à livrer" -> READY_TO_DELIVER;
+            case "DELIVERED", "Livrée" -> DELIVERED;
             default -> throw new IllegalArgumentException("Unknown order status: " + value);
         };
     }
 
     public boolean isReadyToDeliver() {
-        return this == READY_TO_DELIVER;
+        return Objects.equals(this, READY_TO_DELIVER);
     }
 }
