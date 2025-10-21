@@ -3,7 +3,7 @@ package com.ordermanagement.withdrawal.infra.mappers;
 import com.ordermanagement.withdrawal.domain.model.Coordinate;
 import com.ordermanagement.withdrawal.domain.model.DeliveryDock;
 import com.ordermanagement.withdrawal.domain.model.Size;
-import com.ordermanagement.withdrawal.infra.dao.DeliveryDockEntity;
+import com.ordermanagement.withdrawal.infra.dao.DeliveryDockDao;
 
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -11,18 +11,21 @@ import java.util.stream.Collectors;
 public final class DeliveryDockMapper {
     private DeliveryDockMapper() {}
 
-    public static DeliveryDockEntity toEntity(DeliveryDock d) {
-        return DeliveryDockEntity.builder()
+    public static DeliveryDockDao toEntity(DeliveryDock d) {
+        if (d.getCoordinate() == null || d.getSize() == null) {
+            throw new IllegalArgumentException("Coordinate and Size must not be null");
+        }
+        return DeliveryDockDao.builder()
                 .number(d.getNumber())
-                .x(d.getCoordinate().x())
-                .y(d.getCoordinate().y())
-                .width(d.getSize().width())
-                .length(d.getSize().length())
+                .x((int) d.getCoordinate().getX())
+                .y((int) d.getCoordinate().getY())
+                .width((int) d.getSize().getWidth())
+                .length((int) d.getSize().getLength())
                 .available(d.isAvailable())
                 .build();
     }
 
-    public static DeliveryDock toDomain(DeliveryDockEntity e) {
+    public static DeliveryDock toDomain(DeliveryDockDao e) {
         return DeliveryDock.builder()
                 .number(e.getNumber())
                 .coordinate(Coordinate.of(e.getX(), e.getY()))
@@ -31,7 +34,7 @@ public final class DeliveryDockMapper {
                 .build();
     }
 
-    public static Set<DeliveryDock> toDomainSet(Set<DeliveryDockEntity> entities) {
+    public static Set<DeliveryDock> toDomainSet(Set<DeliveryDockDao> entities) {
         return entities.stream().map(DeliveryDockMapper::toDomain).collect(Collectors.toSet());
     }
 }

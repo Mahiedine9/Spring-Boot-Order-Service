@@ -6,10 +6,10 @@ import lombok.*;
 @Entity
 @Table(name = "delivery_docks", schema = "withdrawal_db")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
-public class DeliveryDockEntity {
+public class DeliveryDockDao {
 
     @Id
-    @Column(name = "number")
+    @Column(name = "number", unique = true)
     private Integer number;
 
     @Column(name = "x", nullable = false)
