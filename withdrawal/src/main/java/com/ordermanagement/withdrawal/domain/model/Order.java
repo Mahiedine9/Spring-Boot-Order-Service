@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 @Builder
 public class Order {
     private Long orderId;
-    private double totalAmount;
+    private Double totalAmount;
     private LocalDateTime readyAt;
     private OrderStatus status;
     private Integer dockNumber;
