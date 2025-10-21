@@ -3,14 +3,13 @@ package com.ordermanagement.withdrawal.domain.model;
 import lombok.Builder;
 import lombok.Data;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Data
 @Builder
 public class Order {
     private Long orderId;
-    private BigDecimal totalAmount;
+    private double totalAmount;
     private LocalDateTime readyAt;
     private OrderStatus status;
     private Integer dockNumber;

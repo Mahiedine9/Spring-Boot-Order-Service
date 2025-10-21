@@ -6,13 +6,34 @@ import com.ordermanagement.withdrawal.domain.model.OrderStatus;
 import com.ordermanagement.withdrawal.domain.port.OrderRepository;
 import lombok.RequiredArgsConstructor;
 
+import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 
 @RequiredArgsConstructor
 public class InMemoryOrderRepository implements OrderRepository {
 
-    private OrderCatalog orderCatalog = OrderCatalog.EMPTY;
+    private OrderCatalog orderCatalog = OrderCatalog.with(Set.of(
+        Order.builder()
+            .orderId(1L)
+            .totalAmount(50.00)
+            .readyAt(LocalDateTime.now())
+            .status(OrderStatus.READY_TO_DELIVER)
+            .dockNumber(null)
+            .customerUserId(7L)
+            .lastStatusChange(LocalDateTime.now())
+            .build(),
+        Order.builder()
+            .orderId(2L)
+            .totalAmount(50.00)
+            .readyAt(LocalDateTime.now())
+            .status(OrderStatus.PENDING)
+            .dockNumber(null)
+            .customerUserId(10L)
+            .lastStatusChange(LocalDateTime.now())
+            .build()
+    ));
 
     @Override
     public Optional<Order> findById(Long id) {

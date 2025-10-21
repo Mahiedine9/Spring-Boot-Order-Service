@@ -7,7 +7,6 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Data
@@ -17,7 +16,7 @@ import java.time.LocalDateTime;
 public class ReadyOrderDto {
     private Long orderId;
     private Long customerUserId;
-    private BigDecimal totalAmount;
+    private double totalAmount;
     private OrderStatus status;
     private Integer dockNumber;
     private LocalDateTime readyAt;

@@ -5,7 +5,6 @@ import com.ordermanagement.withdrawal.domain.exception.OrderException;
 import com.ordermanagement.withdrawal.domain.model.Order;
 import com.ordermanagement.withdrawal.domain.model.OrderStatus;
 import com.ordermanagement.withdrawal.domain.port.OrderRepository;
-import org.aspectj.weaver.ast.Or;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -44,7 +43,7 @@ class OrderServiceTest {
         order1 = Order.builder()
                 .orderId(1L)
                 .customerUserId(100L)
-                .totalAmount(new BigDecimal("50.00"))
+                .totalAmount(50.00)
                 .status(OrderStatus.READY_TO_DELIVER)
                 .readyAt(LocalDateTime.now())
                 .lastStatusChange(LocalDateTime.now())
@@ -53,7 +52,7 @@ class OrderServiceTest {
         order2 = Order.builder()
                 .orderId(2L)
                 .customerUserId(101L)
-                .totalAmount(new BigDecimal("75.50"))
+                .totalAmount(75.50)
                 .status(OrderStatus.READY_TO_DELIVER)
                 .dockNumber(5)
                 .readyAt(LocalDateTime.now())
@@ -63,7 +62,7 @@ class OrderServiceTest {
         order3 = Order.builder()
                 .orderId(3L)
                 .customerUserId(102L)
-                .totalAmount(new BigDecimal("120.00"))
+                .totalAmount(120.00)
                 .status(OrderStatus.DELIVERED)
                 .dockNumber(10)
                 .readyAt(LocalDateTime.now())
@@ -149,7 +148,7 @@ class OrderServiceTest {
         Order updatedOrder = Order.builder()
                 .orderId(1L)
                 .customerUserId(100L)
-                .totalAmount(new BigDecimal("60.00"))
+                .totalAmount(60.00)
                 .status(OrderStatus.READY_TO_DELIVER)
                 .dockNumber(3)
                 .readyAt(LocalDateTime.now())
@@ -181,7 +180,7 @@ class OrderServiceTest {
         Order nonExistentOrder = Order.builder()
                 .orderId(999L)
                 .customerUserId(100L)
-                .totalAmount(new BigDecimal("50.00"))
+                .totalAmount(50.00)
                 .status(OrderStatus.READY_TO_DELIVER)
                 .readyAt(LocalDateTime.now())
                 .lastStatusChange(LocalDateTime.now())

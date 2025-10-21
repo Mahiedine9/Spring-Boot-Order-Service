@@ -1,6 +1,5 @@
 package com.ordermanagement.preparation.controller;
 
-import com.ordermanagement.preparation.application.PreparationZoneService;
 import com.ordermanagement.preparation.application.ProductService;
 import com.ordermanagement.preparation.controller.dto.AssignStorageLevelResponse;
 import com.ordermanagement.preparation.controller.dto.LocationDto;
