@@ -13,7 +13,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Optional;
@@ -172,7 +171,7 @@ class OrderServiceTest {
         assertThat(updated).isPresent();
         assertThat(updated.get().getStatus()).isEqualTo(OrderStatus.READY_TO_DELIVER);
         assertThat(updated.get().getDockNumber()).isEqualTo(3);
-        assertThat(updated.get().getTotalAmount()).isEqualTo(new BigDecimal("60.00"));
+        assertThat(updated.get().getTotalAmount()).isEqualTo(60.00);
     }
 
     @Test
