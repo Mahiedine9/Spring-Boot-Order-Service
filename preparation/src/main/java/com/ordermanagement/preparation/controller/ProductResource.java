@@ -30,6 +30,7 @@ public class ProductResource {
 
     // US : Admin — "Fournir une liste des produits dont l’emplacement n’est pas encore défini."
     @GetMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public GetProductsResponse getProductsWithoutLocation() {
         final List<ProductDto> products = productService.findProductsWithoutLocation()
                 .stream()
@@ -41,7 +42,8 @@ public class ProductResource {
                 .build();
     }
 
-    // US : (utile back-office) — lister tous les produits (pas strictement requis mais pratique)
+    // US : (utile back-office) — lister tous les produits (pas strictement requis, mais pratique)
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/all")
     public GetProductsResponse getAllProducts() {
         final List<ProductDto> products = productService.findAllProducts()
