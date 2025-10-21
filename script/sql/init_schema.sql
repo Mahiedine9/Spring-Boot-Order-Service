@@ -61,15 +61,6 @@ CREATE TABLE IF NOT EXISTS withdrawal_db.delivery_docks
     available BOOLEAN NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS withdrawal_db.delivery_docks (
-                                                            number    INTEGER PRIMARY KEY,
-                                                            x         INTEGER NOT NULL,
-                                                            y         INTEGER NOT NULL,
-                                                            width     INTEGER NOT NULL,
-                                                            length    INTEGER NOT NULL,
-                                                            available BOOLEAN NOT NULL
-);
-
 INSERT INTO withdrawal_db.delivery_docks (number, x, y, width, length, available)
 VALUES (10, 5, 8, 300, 200, TRUE),
        (12, 6, 11, 320, 220, TRUE),
