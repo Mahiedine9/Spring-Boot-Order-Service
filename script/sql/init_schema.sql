@@ -90,8 +90,8 @@ CREATE TABLE IF NOT EXISTS withdrawal_db.delivery_docks
 INSERT INTO withdrawal_db.delivery_docks (number, x, y, width, length, available)
 VALUES
     (10, 5, 8, 300, 200, TRUE),
-    (13, 6, 11, 320, 220, TRUE),
-    (15, 22, 20, 52, 72, TRUE),
+    (13, 6, 11, 320, 220, FALSE),
+    (15, 22, 20, 52, 72, FALSE),
     (30, 23, 28, 500, 300, TRUE),
     (45, 40, 12, 450, 280, TRUE)
 ON CONFLICT (number) DO UPDATE
