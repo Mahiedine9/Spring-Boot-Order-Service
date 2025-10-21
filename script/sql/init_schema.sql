@@ -61,6 +61,15 @@ CREATE TABLE IF NOT EXISTS withdrawal_db.delivery_docks
     available BOOLEAN NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS withdrawal_db.delivery_docks (
+                                                            number    INTEGER PRIMARY KEY,
+                                                            x         INTEGER NOT NULL,
+                                                            y         INTEGER NOT NULL,
+                                                            width     INTEGER NOT NULL,
+                                                            length    INTEGER NOT NULL,
+                                                            available BOOLEAN NOT NULL
+);
+
 INSERT INTO withdrawal_db.delivery_docks (number, x, y, width, length, available)
 VALUES (10, 5, 8, 300, 200, TRUE),
        (12, 6, 11, 320, 220, TRUE),
@@ -73,6 +82,31 @@ ON CONFLICT (number) DO UPDATE
         width     = EXCLUDED.width,
         length    = EXCLUDED.length,
         available = EXCLUDED.available;
+
+
+CREATE TABLE IF NOT EXISTS withdrawal_db.orders (
+                                                    order_id            BIGINT PRIMARY KEY,
+                                                    total_amount        NUMERIC(10,2) NOT NULL,
+                                                    ready_at            TIMESTAMP NULL,
+                                                    status              TEXT NOT NULL CHECK (status IN ('PENDING','READY_TO_DELIVER','WAITING_AT_DOCK','DELIVERED','CANCELLED')),
+                                                    dock_number         INTEGER NULL,
+                                                    customer_user_id    BIGINT NOT NULL,
+                                                    last_status_change  TIMESTAMP NOT NULL
+);
+
+INSERT INTO withdrawal_db.orders
+(order_id, total_amount, ready_at, status, dock_number, customer_user_id, last_status_change)
+VALUES
+    (1, 50.00, NOW(), 'READY_TO_DELIVER', NULL, 7,  NOW()),
+    (2, 50.00, NOW(), 'PENDING',          NULL, 10, NOW())
+ON CONFLICT (order_id) DO UPDATE
+    SET total_amount = EXCLUDED.total_amount,
+        ready_at = EXCLUDED.ready_at,
+        status = EXCLUDED.status,
+        dock_number = EXCLUDED.dock_number,
+        customer_user_id = EXCLUDED.customer_user_id,
+        last_status_change = EXCLUDED.last_status_change;
+
 
 -- AUTH
 

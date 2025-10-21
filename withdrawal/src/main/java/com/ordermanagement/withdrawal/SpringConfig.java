@@ -11,15 +11,14 @@ import com.ordermanagement.withdrawal.domain.port.DeliveryDockRepository;
 import com.ordermanagement.withdrawal.domain.port.DeliveryRepository;
 import com.ordermanagement.withdrawal.domain.port.OrderRepository;
 import com.ordermanagement.withdrawal.domain.port.PickupTicketRepository;
-import com.ordermanagement.withdrawal.infra.InMemoryDeliveryDockRepository;
 import com.ordermanagement.withdrawal.infra.InMemoryDeliveryRepository;
-import com.ordermanagement.withdrawal.infra.InMemoryOrderRepository;
 import com.ordermanagement.withdrawal.infra.InMemoryPickupTicketRepository;
 import com.ordermanagement.withdrawal.infra.jpa.DeliveryDockJpaRepository;
 import com.ordermanagement.withdrawal.infra.jpa.DeliveryDockRepositoryAdapter;
+import com.ordermanagement.withdrawal.infra.jpa.OrderJpaRepository;
+import com.ordermanagement.withdrawal.infra.jpa.OrderRepositoryAdapter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 import org.springframework.web.client.RestTemplate;
 
 @Configuration
@@ -40,8 +39,8 @@ public class SpringConfig {
     }
 
     @Bean
-    public OrderRepository orderRepository() {
-        return new InMemoryOrderRepository();
+    public OrderRepository orderRepository(OrderJpaRepository jpa) {
+        return new OrderRepositoryAdapter(jpa);
     }
 
     @Bean
