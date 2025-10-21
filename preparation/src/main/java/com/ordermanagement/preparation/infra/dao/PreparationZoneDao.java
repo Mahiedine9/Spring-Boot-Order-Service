@@ -12,12 +12,12 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "preparation_zone")
 @Getter
 @Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Table(name = "preparation_zone")
 public class PreparationZoneDao {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

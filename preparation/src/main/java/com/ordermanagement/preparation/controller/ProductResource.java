@@ -1,11 +1,11 @@
 package com.ordermanagement.preparation.controller;
 
 import com.ordermanagement.preparation.application.ProductService;
+import com.ordermanagement.preparation.controller.dto.AssignLocationResponse;
 import com.ordermanagement.preparation.controller.dto.AssignStorageLevelResponse;
+import com.ordermanagement.preparation.controller.dto.GetProductsResponse;
 import com.ordermanagement.preparation.controller.dto.LocationDto;
 import com.ordermanagement.preparation.controller.dto.ProductDto;
-import com.ordermanagement.preparation.controller.dto.AssignLocationResponse;
-import com.ordermanagement.preparation.controller.dto.GetProductsResponse;
 import com.ordermanagement.preparation.domain.model.Location;
 import com.ordermanagement.preparation.domain.model.ProductCode;
 import com.ordermanagement.preparation.domain.model.StorageLevel;
@@ -20,17 +20,16 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-@RequiredArgsConstructor
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/products")
 public class ProductResource {
 
     @NonNull
     private final ProductService productService;
 
-    // US : Admin — "Fournir une liste des produits dont l’emplacement n’est pas encore défini."
-    @GetMapping
     @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping
     public GetProductsResponse getProductsWithoutLocation() {
         final List<ProductDto> products = productService.findProductsWithoutLocation()
                 .stream()
@@ -42,7 +41,6 @@ public class ProductResource {
                 .build();
     }
 
-    // US : (utile back-office) — lister tous les produits (pas strictement requis, mais pratique)
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/all")
     public GetProductsResponse getAllProducts() {
@@ -56,8 +54,6 @@ public class ProductResource {
                 .build();
     }
 
-    // US : Admin — "permettre la saisie de localisation des produits" + contrainte d’unicité
-    //        Si l’emplacement est déjà pris, ProductService lève une ProductServiceException avec le produit concerné.
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/{productCode}/location/{productLocation}")
     public AssignLocationResponse assignLocation(
@@ -77,7 +73,6 @@ public class ProductResource {
                 .build();
     }
 
-    // US : Admin — "permettre la saisie et la modification du niveau de conservation température des produits"
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/{productCode}/storageLevel/{storageLevel}")
     public AssignStorageLevelResponse assignStorageLevel(

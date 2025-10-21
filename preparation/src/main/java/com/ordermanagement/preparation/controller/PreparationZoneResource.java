@@ -21,15 +21,14 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-@RequiredArgsConstructor
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/zones")
 public class PreparationZoneResource {
 
     @NonNull
     private final PreparationZoneService preparationZoneService;
 
-    // US: "lister des zones liées à un niveau"
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/level/{storageLevel}")
     public GetPreparationZonesResponse getByLevel(@PathVariable String storageLevel) {
@@ -44,7 +43,6 @@ public class PreparationZoneResource {
                 .build();
     }
 
-    // US: "ajouter une zone" (name, number, capacity, level) -- minimaliste via path vars
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/{name}/{number}/{capacity}/{storageLevel}")
     public PreparationZoneResponse createPreparationZone(
@@ -67,7 +65,6 @@ public class PreparationZoneResource {
                 .build();
     }
 
-    // US: Modifier une zone par numéro
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{number}/{name}/{capacity}/{storageLevel}")
     public PreparationZoneResponse updatePreparationZone(
@@ -90,7 +87,6 @@ public class PreparationZoneResource {
                 .build();
     }
 
-    // US: Supprimer une zone par nom
     @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{name}")
     @ResponseStatus
