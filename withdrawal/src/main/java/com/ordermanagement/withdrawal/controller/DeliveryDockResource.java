@@ -9,6 +9,8 @@ import com.ordermanagement.withdrawal.controller.dto.UpdateDockResponse;
 import com.ordermanagement.withdrawal.domain.model.DeliveryDock;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,6 +32,7 @@ public class DeliveryDockResource {
     private final DeliveryDockService dockService;
 
     @GetMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public Set<DeliveryDockDto> listDocks() {
         return dockService.listDocks()
                 .stream()
@@ -38,12 +41,14 @@ public class DeliveryDockResource {
     }
 
     @GetMapping("/{number}")
+    @PreAuthorize("hasRole('ADMIN')")
     public DeliveryDockDto getDock(@PathVariable Integer number) {
         DeliveryDock dock = dockService.getDock(number);
         return DeliveryDockDto.from(dock);
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public CreateDockResponse createDock(@RequestBody CreateDockRequest request) {
         DeliveryDock dock = DeliveryDock.builder()
                 .number(request.getNumber())
@@ -60,6 +65,7 @@ public class DeliveryDockResource {
     }
 
     @PutMapping("/{number}")
+    @PreAuthorize("hasRole('ADMIN')")
     public UpdateDockResponse updateDock(
             @PathVariable Integer number,
             @RequestBody UpdateDockRequest request) {
@@ -84,6 +90,7 @@ public class DeliveryDockResource {
     }
 
     @DeleteMapping("/{number}")
+    @PreAuthorize("hasRole('ADMIN')")
     public void deleteDock(@PathVariable Integer number) {
         dockService.deleteDock(number);
     }
