@@ -18,13 +18,13 @@ import java.util.List;
 public class OrderPreparationResource {
 
     @NonNull
-    private final OrderPreparationService service;
+    private final OrderPreparationService orderPreparationService;
 
     // US: "fournir la liste des commandes à préparer" (on renvoie minimal: les numéros)
     @GetMapping("/to-prepare")
     public List<Integer> getOrdersToPrepare() {
-        return service.getOrdersToPrepare().stream()
-                .map(o -> o.getOrderNumber().getValue())
+        return orderPreparationService.getOrdersToPrepare().stream()
+                .map(order -> order.getOrderId().getValue())
                 .toList();
     }
 
@@ -34,7 +34,7 @@ public class OrderPreparationResource {
     public GetProductsResponse startPreparation(@PathVariable Integer orderNumber,
                                                 @PathVariable Integer lockerNumber,
                                                 @PathVariable String storageLevel) {
-        List<ProductDto> products = service.startPreparation(
+        List<ProductDto> products = orderPreparationService.startPreparation(
                         OrderNumber.from(orderNumber),
                         LockerNumber.from(lockerNumber),
                         StorageLevel.from(storageLevel))
@@ -49,7 +49,7 @@ public class OrderPreparationResource {
     public void addProductToLocker(@PathVariable Integer orderNumber,
                                    @PathVariable Integer lockerNumber,
                                    @PathVariable String productCode) {
-        service.addProductToLocker(
+        orderPreparationService.addProductToLocker(
                 OrderNumber.from(orderNumber),
                 LockerNumber.from(lockerNumber),
                 ProductCode.from(productCode)
@@ -62,14 +62,14 @@ public class OrderPreparationResource {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void changeLocker(@PathVariable Integer orderNumber,
                              @PathVariable Integer lockerNumber) {
-        service.changeLocker(OrderNumber.from(orderNumber), LockerNumber.from(lockerNumber));
+        orderPreparationService.changeLocker(OrderNumber.from(orderNumber), LockerNumber.from(lockerNumber));
     }
 
     // US: "terminer le casier courant" (tout cocher → renvoyer les produits restants à ranger)
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/lockers/{lockerNumber}/finish")
     public GetProductsResponse finishLocker(@PathVariable Integer lockerNumber) {
-        List<ProductDto> remaining = service.finishLocker(LockerNumber.from(lockerNumber))
+        List<ProductDto> remaining = orderPreparationService.finishLocker(LockerNumber.from(lockerNumber))
                 .stream().map(ProductDto::from).toList();
         return GetProductsResponse.builder().products(remaining).build();
     }
@@ -78,7 +78,7 @@ public class OrderPreparationResource {
     @GetMapping("/{orderNumber}/remaining/{storageLevel}")
     public GetProductsResponse getRemaining(@PathVariable Integer orderNumber,
                                             @PathVariable String storageLevel) {
-        List<ProductDto> products = service.getRemainingProducts(
+        List<ProductDto> products = orderPreparationService.getRemainingProducts(
                         OrderNumber.from(orderNumber),
                         StorageLevel.from(storageLevel))
                 .stream().map(ProductDto::from).toList();
@@ -88,7 +88,7 @@ public class OrderPreparationResource {
     // US: "passer au niveau suivant jusqu’à tout traiter"
     @GetMapping("/{orderNumber}/next-level")
     public String nextLevel(@PathVariable Integer orderNumber) {
-        return service.getNextStorageLevel(OrderNumber.from(orderNumber)).name();
+        return orderPreparationService.getNextStorageLevel(OrderNumber.from(orderNumber)).name();
     }
 
     // US: "une fois tout rangé, commande → prête à livrer"
@@ -96,6 +96,6 @@ public class OrderPreparationResource {
     @PostMapping("/{orderNumber}/finalize")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void finalizeOrder(@PathVariable Integer orderNumber) {
-        service.finalizeOrderIfComplete(OrderNumber.from(orderNumber));
+        orderPreparationService.finalizeOrderIfComplete(OrderNumber.from(orderNumber));
     }
 }

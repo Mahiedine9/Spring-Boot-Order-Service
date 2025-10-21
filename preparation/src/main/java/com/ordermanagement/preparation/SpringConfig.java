@@ -1,6 +1,7 @@
 package com.ordermanagement.preparation;
 
 import com.ordermanagement.preparation.application.OrderPickingService;
+import com.ordermanagement.preparation.application.OrderPreparationService;
 import com.ordermanagement.preparation.application.PreparationZoneService;
 import com.ordermanagement.preparation.application.ProductService;
 import com.ordermanagement.preparation.domain.port.OrderRepository;
@@ -8,8 +9,10 @@ import com.ordermanagement.preparation.domain.port.PreparationZoneRepository;
 import com.ordermanagement.preparation.domain.port.ProductRepository;
 import com.ordermanagement.preparation.infra.InMemoryOrderRepository;
 import com.ordermanagement.preparation.infra.InMemoryPreparationZoneRepository;
-import com.ordermanagement.preparation.infra.InMemoryProductRepository;
 import com.ordermanagement.preparation.infra.ProductEventPublisher;
+import com.ordermanagement.preparation.infra.jpa.JpaProductRepository;
+import com.ordermanagement.preparation.infra.jpa.JpaProductRepositoryAdapter;
+import com.ordermanagement.preparation.infra.mappers.ProductDaoMapper;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestTemplate;
@@ -28,8 +31,9 @@ public class SpringConfig {
     }
 
     @Bean
-    public ProductRepository productRepository() {
-        return new InMemoryProductRepository();
+    public ProductRepository productRepository(JpaProductRepository jpaProductRepository,
+                                               ProductDaoMapper productDaoMapper) {
+        return new JpaProductRepositoryAdapter(jpaProductRepository, productDaoMapper);
     }
 
     @Bean
@@ -48,7 +52,17 @@ public class SpringConfig {
     }
 
     @Bean
+    public OrderPreparationService preparationService(OrderRepository orderRepository) {
+        return new OrderPreparationService(orderRepository);
+    }
+
+    @Bean
     public OrderPickingService aislePickingService(ProductRepository productRepository) {
         return new OrderPickingService(productRepository);
+    }
+
+    @Bean
+    ProductDaoMapper productDaoMapper() {
+        return new ProductDaoMapper();
     }
 }
