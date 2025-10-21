@@ -7,8 +7,11 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "orders", schema = "withdrawal_db")
-@Getter @Setter
-@NoArgsConstructor @AllArgsConstructor @Builder
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class OrderDao {
 
     @Id
@@ -25,7 +28,7 @@ public class OrderDao {
     private String status;
 
     @Column(name = "dock_number")
-    private Integer dockNumber; // nullable
+    private Integer dockNumber;
 
     @Column(name = "customer_user_id", nullable = false)
     private Long customerUserId;

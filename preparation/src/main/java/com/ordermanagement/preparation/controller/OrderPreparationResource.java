@@ -28,6 +28,7 @@ public class OrderPreparationResource {
     @NonNull
     private final OrderPreparationService orderPreparationService;
 
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     @GetMapping("/to-prepare")
     public OrderNumbersResponse getOrdersToPrepare() {
         List<Integer> orderNumbers = orderPreparationService.getOrdersToPrepare()
@@ -40,7 +41,7 @@ public class OrderPreparationResource {
                 .build();
     }
 
-    @PreAuthorize("hasRole('EMPLOYEE')")
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     @PostMapping("/{orderNumber}/start/{lockerNumber}/level/{storageLevel}")
     public GetProductsResponse startPreparation(@PathVariable Integer orderNumber,
                                                 @PathVariable Integer lockerNumber,
@@ -59,7 +60,7 @@ public class OrderPreparationResource {
                 .build();
     }
 
-    @PreAuthorize("hasRole('EMPLOYEE')")
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     @PostMapping("/{orderNumber}/locker/{lockerNumber}/product/{productCode}")
     public void addProductToLocker(@PathVariable Integer orderNumber,
                                    @PathVariable Integer lockerNumber,
@@ -72,7 +73,7 @@ public class OrderPreparationResource {
         );
     }
 
-    @PreAuthorize("hasRole('EMPLOYEE')")
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     @PostMapping("/{orderNumber}/locker/{lockerNumber}/change")
     public void changeLocker(@PathVariable Integer orderNumber,
                              @PathVariable Integer lockerNumber) {
@@ -83,7 +84,7 @@ public class OrderPreparationResource {
         );
     }
 
-    @PreAuthorize("hasRole('EMPLOYEE')")
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     @PostMapping("/lockers/{lockerNumber}/finish")
     public GetProductsResponse finishLocker(@PathVariable Integer lockerNumber) {
 
@@ -98,7 +99,7 @@ public class OrderPreparationResource {
                 .build();
     }
 
-    @PreAuthorize("hasRole('EMPLOYEE')")
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     @GetMapping("/{orderNumber}/remaining/{storageLevel}")
     public GetProductsResponse getRemainingProducts(@PathVariable Integer orderNumber,
                                                     @PathVariable String storageLevel) {
@@ -115,7 +116,7 @@ public class OrderPreparationResource {
                 .build();
     }
 
-    @PreAuthorize("hasRole('EMPLOYEE')")
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     @GetMapping("/{orderNumber}/next-level")
     public NextStorageLevelResponse getNextStorageLevel(@PathVariable Integer orderNumber) {
         StorageLevel nextLevel = orderPreparationService.getNextStorageLevel(
@@ -127,7 +128,7 @@ public class OrderPreparationResource {
                 .build();
     }
 
-    @PreAuthorize("hasRole('EMPLOYEE')")
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     @PostMapping("/{orderNumber}/finalize")
     public void finalizeOrderIfComplete(@PathVariable Integer orderNumber) {
         orderPreparationService.finalizeOrderIfComplete(OrderNumber.from(orderNumber));

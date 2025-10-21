@@ -7,13 +7,15 @@ import com.ordermanagement.preparation.domain.model.OrderStatus;
 import com.ordermanagement.preparation.domain.model.Product;
 import com.ordermanagement.preparation.infra.dao.OrderDao;
 import com.ordermanagement.preparation.infra.dao.ProductDao;
+import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
+@RequiredArgsConstructor
 public class OrderDaoMapper {
 
-    private final ProductDaoMapper productDaoMapper = new ProductDaoMapper();
+    private final ProductDaoMapper productDaoMapper;
 
     public OrderDao toDao(Order order) {
         if (order == null) return null;

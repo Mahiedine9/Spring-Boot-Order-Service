@@ -3,15 +3,10 @@ package com.ordermanagement.withdrawal.infra.mappers;
 import com.ordermanagement.withdrawal.domain.model.Order;
 import com.ordermanagement.withdrawal.domain.model.OrderStatus;
 import com.ordermanagement.withdrawal.infra.dao.OrderDao;
-import org.springframework.stereotype.Component;
 
-import java.util.Set;
-import java.util.stream.Collectors;
+public class OrderDaoMapper {
 
-@Component
-public class OrderMapper {
-
-    public static OrderDao toEntity(Order d) {
+    public OrderDao toDao(Order d) {
         return OrderDao.builder()
                 .orderId(d.getOrderId())
                 .totalAmount(d.getTotalAmount())
@@ -23,7 +18,7 @@ public class OrderMapper {
                 .build();
     }
 
-    public static Order toDomain(OrderDao e) {
+    public Order toDomain(OrderDao e) {
         return Order.builder()
                 .orderId(e.getOrderId())
                 .totalAmount(e.getTotalAmount())
@@ -33,9 +28,5 @@ public class OrderMapper {
                 .customerUserId(e.getCustomerUserId())
                 .lastStatusChange(e.getLastStatusChange())
                 .build();
-    }
-
-    public Set<Order> toDomainSet(Set<OrderDao> entities) {
-        return entities.stream().map(OrderMapper::toDomain).collect(Collectors.toSet());
     }
 }

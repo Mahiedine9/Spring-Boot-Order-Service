@@ -105,7 +105,7 @@ CREATE TABLE IF NOT EXISTS withdrawal_db.orders (
                                                     order_id            BIGINT PRIMARY KEY,
                                                     total_amount        NUMERIC(10,2) NOT NULL,
                                                     ready_at            TIMESTAMP NULL,
-                                                    status              TEXT NOT NULL CHECK (status IN ('PENDING','READY_TO_DELIVER','WAITING_AT_DOCK','DELIVERED','CANCELLED')),
+                                                    status              TEXT NOT NULL CHECK (status IN ('PENDING','READY_TO_DELIVER','READY_TO_DELIVER','DELIVERED','CANCELLED')),
                                                     dock_number         INTEGER NULL,
                                                     customer_user_id    BIGINT NOT NULL,
                                                     last_status_change  TIMESTAMP NOT NULL
@@ -115,7 +115,7 @@ INSERT INTO withdrawal_db.orders
 (order_id, total_amount, ready_at, status, dock_number, customer_user_id, last_status_change)
 VALUES
     (1, 50.00, NOW(), 'READY_TO_DELIVER', NULL, 7,  NOW()),
-    (2, 75.25, NOW() - INTERVAL '1 hour', 'WAITING_AT_DOCK', NULL, 10, NOW() - INTERVAL '1 hour'),
+    (2, 75.25, NOW() - INTERVAL '1 hour', 'READY_TO_DELIVER', NULL, 10, NOW() - INTERVAL '1 hour'),
     (3, 120.50, NOW(), 'PENDING', 12, 42, NOW()),
     (4, 15.75, NOW() - INTERVAL '2 day', 'DELIVERED', 10, 99, NOW() - INTERVAL '2 day'),
     (6, 200.00, NOW() - INTERVAL '3 hour', 'READY_TO_DELIVER', NULL, 33, NOW() - INTERVAL '3 hour')
@@ -127,13 +127,11 @@ ON CONFLICT (order_id) DO UPDATE
         customer_user_id = EXCLUDED.customer_user_id,
         last_status_change = EXCLUDED.last_status_change;
 
--- Table des clients
 CREATE TABLE IF NOT EXISTS withdrawal_db.clients (
     client_id BIGINT PRIMARY KEY,
     name      TEXT NOT NULL
 );
 
--- Données d'exemple pour clients (IDs choisis pour correspondre aux orders ci-dessus)
 INSERT INTO withdrawal_db.clients (client_id, name)
 VALUES
     (7, 'Dupont'),
@@ -144,7 +142,6 @@ VALUES
 ON CONFLICT (client_id) DO UPDATE
     SET name = EXCLUDED.name;
 
--- Table des pickup tickets (DAO JPA correspondante)
 CREATE TABLE IF NOT EXISTS withdrawal_db.pickup_tickets (
     ticket_id               BIGSERIAL PRIMARY KEY,
     order_id                BIGINT NOT NULL,
@@ -156,10 +153,8 @@ CREATE TABLE IF NOT EXISTS withdrawal_db.pickup_tickets (
     ended_at                TIMESTAMP NULL
 );
 
--- Index utile pour recherche par barcode
 CREATE INDEX IF NOT EXISTS idx_withdrawal_pickup_ticket_barcode ON withdrawal_db.pickup_tickets (barcode);
 
--- Données d'exemple pour pickup_tickets (ON CONFLICT sur barcode pour idempotence)
 INSERT INTO withdrawal_db.pickup_tickets
 (order_id, dock_number, barcode, customer_no_snapshot, customer_name_snapshot, created_at, ended_at)
 VALUES
@@ -175,7 +170,6 @@ ON CONFLICT (barcode) DO UPDATE
         customer_name_snapshot = EXCLUDED.customer_name_snapshot,
         created_at = EXCLUDED.created_at,
         ended_at = EXCLUDED.ended_at;
-
 
 -- AUTH
 

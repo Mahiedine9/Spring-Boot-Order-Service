@@ -5,7 +5,7 @@ import com.ordermanagement.withdrawal.domain.model.Order;
 import com.ordermanagement.withdrawal.domain.model.OrderStatus;
 import com.ordermanagement.withdrawal.domain.port.OrderRepository;
 import com.ordermanagement.withdrawal.infra.dao.OrderDao;
-import com.ordermanagement.withdrawal.infra.mappers.OrderMapper;
+import com.ordermanagement.withdrawal.infra.mappers.OrderDaoMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
@@ -17,18 +17,19 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class OrderRepositoryAdapter implements OrderRepository {
 
-    private final OrderJpaRepository jpa;
+    private final OrderJpaRepository orderJpaRepository;
+    private final OrderDaoMapper orderDaoMapper;
 
     @Override
     public Optional<Order> findById(Long id) {
-        return jpa.findById(id).map(OrderMapper::toDomain);
+        return orderJpaRepository.findById(id).map(orderDaoMapper::toDomain);
     }
 
     @Override
     public OrderCatalog get() {
-        Set<Order> orders = jpa.findAll()
+        Set<Order> orders = orderJpaRepository.findAll()
                 .stream()
-                .map(OrderMapper::toDomain)
+                .map(orderDaoMapper::toDomain)
                 .collect(Collectors.toSet());
         return OrderCatalog.with(orders);
     }
@@ -37,15 +38,15 @@ public class OrderRepositoryAdapter implements OrderRepository {
     public void save(OrderCatalog catalog) {
         Set<OrderDao> entities = catalog.getOrders()
                 .stream()
-                .map(OrderMapper::toEntity)
+                .map(orderDaoMapper::toDao)
                 .collect(Collectors.toSet());
-        jpa.saveAll(entities);
+        orderJpaRepository.saveAll(entities);
     }
 
     @Override
     public Optional<Order> findOrderByCustomer(Long customerUserId) {
-        return jpa.findFirstByCustomerUserIdAndStatus(
+        return orderJpaRepository.findFirstByCustomerUserIdAndStatus(
                         customerUserId, OrderStatus.READY_TO_DELIVER.name())
-                .map(OrderMapper::toDomain);
+                .map(orderDaoMapper::toDomain);
     }
 }

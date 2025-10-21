@@ -17,6 +17,7 @@ import com.ordermanagement.withdrawal.infra.jpa.DeliveryDockJpaRepository;
 import com.ordermanagement.withdrawal.infra.jpa.DeliveryDockRepositoryAdapter;
 import com.ordermanagement.withdrawal.infra.jpa.OrderJpaRepository;
 import com.ordermanagement.withdrawal.infra.jpa.OrderRepositoryAdapter;
+import com.ordermanagement.withdrawal.infra.mappers.OrderDaoMapper;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestTemplate;
@@ -39,8 +40,9 @@ public class SpringConfig {
     }
 
     @Bean
-    public OrderRepository orderRepository(OrderJpaRepository jpa) {
-        return new OrderRepositoryAdapter(jpa);
+    public OrderRepository orderRepository(OrderJpaRepository orderJpaRepository,
+                                           OrderDaoMapper orderDaoMapper) {
+        return new OrderRepositoryAdapter(orderJpaRepository, orderDaoMapper);
     }
 
     @Bean
@@ -103,5 +105,10 @@ public class SpringConfig {
                 orderService,
                 dockService
         );
+    }
+
+    @Bean
+    public OrderDaoMapper orderMapper() {
+        return new OrderDaoMapper();
     }
 }

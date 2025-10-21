@@ -80,7 +80,7 @@ public class SpringConfig {
     }
 
     @Bean
-    public OrderDaoMapper orderDaoMapper() {
-        return new OrderDaoMapper();
+    public OrderDaoMapper orderDaoMapper(ProductDaoMapper productDaoMapper) {
+        return new OrderDaoMapper(productDaoMapper);
     }
 }
