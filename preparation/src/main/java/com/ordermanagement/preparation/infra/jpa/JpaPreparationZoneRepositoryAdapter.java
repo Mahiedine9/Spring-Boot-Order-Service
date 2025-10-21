@@ -17,10 +17,10 @@ public class JpaPreparationZoneRepositoryAdapter implements PreparationZoneRepos
 
     @Override
     public void save(PreparationZoneCatalog preparationZoneCatalog) {
-        var daos = preparationZoneCatalog.getPreparationZones().stream()
+        var preparationZoneDaos = preparationZoneCatalog.getPreparationZones().stream()
                 .map(preparationZoneDaoMapper::toDao)
                 .toList();
-        jpaPreparationZoneRepository.saveAll(daos);
+        jpaPreparationZoneRepository.saveAll(preparationZoneDaos);
     }
 
     @Override

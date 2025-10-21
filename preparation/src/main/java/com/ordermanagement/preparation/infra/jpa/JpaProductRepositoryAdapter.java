@@ -42,10 +42,12 @@ public class JpaProductRepositoryAdapter implements ProductRepository {
 
     @Override
     public void save(ProductCatalog catalog) {
-        List<ProductDao> daos = catalog.getProducts().stream()
+        List<ProductDao> productDaos = catalog.getProducts().stream()
                 .map(productDaoMapper::toDao)
                 .toList();
-        jpaProductRepository.saveAll(daos);
+
+        jpaProductRepository.deleteAll();
+        jpaProductRepository.saveAll(productDaos);
     }
 
     @Override
