@@ -159,7 +159,7 @@ INSERT INTO withdrawal_db.pickup_tickets
 VALUES
     (1, 13, 'TICKET-1001', 'CUST-7',  'Dupont', NOW() - INTERVAL '2 hour', NULL),
     (2, 15, 'TICKET-1002', 'CUST-10', 'Moreau', NOW() - INTERVAL '3 hour', NULL),
-    (3, NULL, 'TICKET-1003', 'CUST-42', 'Martin', NOW() - INTERVAL '1 hour', NULL),
+    (3, 10, 'TICKET-1003', 'CUST-42', 'Martin', NOW() - INTERVAL '1 hour', NULL),
     (4, NULL, 'TICKET-1004', 'CUST-99', 'Durand', NOW() - INTERVAL '2 day', NOW() - INTERVAL '1 day')
 ON CONFLICT (barcode) DO UPDATE
     SET order_id = EXCLUDED.order_id,
