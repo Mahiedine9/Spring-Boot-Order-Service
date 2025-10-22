@@ -138,9 +138,7 @@ docker compose up --build -d
 
 Kafka non intégré dans l’application principale : le module principal n’implémente pas Kafka car cela cohabite mal avec Gherkin/Cucumber durant les tests (lifecycle Spring, initialisation des consumers/producers, gestion du broker/ports et synchronisation des scénarios).
 
-Implémentation côté withdrawal-kafka : l’intégration Kafka est réalisée sur la branche `withdrawal-kafka`
-
-État des tests : cependant, depuis cette séparation, les tests ne passent plus. Une stabilisation de la configuration de test (context Spring, beans Kafka, topics) est à prévoir.
+Implémentation : l’intégration Kafka est réalisée sur la branche `withdrawal-kafka`
 
 ---
 
