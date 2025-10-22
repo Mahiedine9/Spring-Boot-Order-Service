@@ -1,4 +1,4 @@
-# Projet SRA1 — Groupe B
+# 🚧 Projet SRA1 — Groupe B
 
 Ce dépôt contient l'application du projet de semestre : préparation et retrait des commandes.
 Il est composé de trois modules principaux :
@@ -11,7 +11,7 @@ Ce README explique l'architecture, le rôle de chaque module, le flux événemen
 
 ---
 
-## Architecture générale
+## 📐 Architecture générale
 
 L'application suit une architecture hexagonale (ports & adapters) :
 
@@ -25,7 +25,43 @@ Cette séparation permet de tester la logique métier indépendamment des mécan
 
 ---
 
-## Modules
+## 🛠 Technologies
+
+Ce projet utilise les technologies and frameworks suivants:
+
+- 🟢 **Spring Boot** – core framework for building REST APIs and microservices  
+  (`spring-boot-starter-web`, `spring-boot-starter-security`, `spring-boot-starter-data-jpa`, `spring-boot-starter-jdbc`)
+
+- 🔐 **Spring Security & OAuth2** – authentication and authorization  
+  (`spring-boot-starter-oauth2-resource-server`, `spring-security-test`)
+
+- 🐘 **PostgreSQL** – relational database for persistence  
+  (`postgresql`)
+
+- 🎵 **Kafka** – event-driven communication between services  
+  (`spring-kafka`)
+
+- 🔑 **JSON Web Tokens (JWT)** – token-based authentication  
+  (`jjwt-api`, `jjwt-impl`, `jjwt-jackson`)
+
+- ✍️ **Lombok** – boilerplate code reduction for models  
+  (`lombok`)
+
+- ✅ **Hibernate Validator** – bean validation  
+  (`hibernate-validator`)
+
+- ⚡ **Spring DevTools** – hot reload for development  
+  (`spring-boot-devtools`)
+
+- 🧪 **Testing & BDD** – unit and integration testing with JUnit and Cucumber  
+  (`spring-boot-starter-test`, `junit-platform-suite`, `cucumber-java`, `cucumber-spring`, `cucumber-junit-platform-engine`)
+
+- 📜 **Jakarta Annotations** – standard annotations  
+  (`jakarta.annotation-api`)
+
+---
+
+## 🧩 Modules
 
 ### authservice
 - Rôle : gestion des employés, authentification et autorisation.
@@ -54,14 +90,9 @@ Endpoints (exemples) :
 - Persistence : JPA/DAO pour `orders`, `delivery_docks`, `pickup_tickets`, `clients`.
 - Kafka consumer : met à jour l'état des commandes lorsque le module `preparation` publie une commande prête.
 
-Endpoints (exemples) :
-
-- POST /checkin/{clientId}
-- GET /docks
-
 ---
 
-## Flux événementiel (Kafka)
+## 📢 Flux événementiel (Kafka)
 
 Le projet utilise Kafka pour propager les événements entre `preparation` et `withdrawal`.
 Composants et topics typiques :
@@ -72,64 +103,37 @@ Composants et topics typiques :
 
 ---
 
-## Base de données
+## 🛢 Base de données
 
 Le script d'initialisation se trouve dans `script/sql/init_schema.sql` et crée les schémas/tables :
 - `preparation_db.products`, `preparation_db.preparation_zone`
 - `withdrawal_db.delivery_docks`, `withdrawal_db.orders`, `withdrawal_db.clients`, `withdrawal_db.pickup_tickets`
 - `auth_db.employees`
 
-Pour initialiser la base (Postgres) si vous n'utilisez pas Docker Compose :
-
-```bash
-psql -h <host> -U <user> -d <database> -f script/sql/init_schema.sql
-```
-
 ---
 
-## Démarrage (local / Docker)
+## 🐳 Démarrage
 
 Le projet est conçu pour être démarré via Docker Compose :
 
 ```bash
-# Démarrer tous les services (DB, Kafka, modules) en mode détaché
-docker-compose up -d
-
-# Pour voir les logs d'un service
-docker-compose logs -f withdrawal
+# Démarrer tous les services depuis la racine du projet
+docker compose up --build -d
 ```
 
-Si on souhaite lancer un service localement sans Docker Compose:
+---
+
+## 🧪 Tests
+
+- Exécuter les tests unitaires / d'intégration via Maven:
 
 ```bash
-# Exemple : démarrer seulement le module withdrawal
-cd withdrawal
-mvn spring-boot:run
+mvn clean test
 ```
 
 ---
 
-## Tester l'API (exemples)
-
-Voici quelques exemples de requêtes curl pour interagir avec les modules :
-
----
-
-## Tests
-
-- Exécuter les tests unitaires / d'intégration par module :
-
-```bash
-# Exécuter les tests du module preparation
-mvn -pl preparation test
-
-# Exécuter les tests du module withdrawal
-mvn -pl withdrawal test
-```
-
----
-
-## Équipe
+## 👤 Équipe
 
 - Lucas Deloison
 - Quentin Robert
