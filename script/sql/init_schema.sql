@@ -31,6 +31,13 @@ CREATE TABLE IF NOT EXISTS preparation_db.orders (
                                                      locker_number INTEGER
 );
 
+CREATE TABLE IF NOT EXISTS preparation_db.preparations(
+    id SERIAL PRIMARY KEY,
+    order_id INTEGER,
+    employee_id INT,
+    prepare_at TIMESTAMP
+);
+
 ALTER TABLE preparation_db.products
     ADD CONSTRAINT fk_order
         FOREIGN KEY (order_id)
