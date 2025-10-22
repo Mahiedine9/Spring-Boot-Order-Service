@@ -1,19 +1,17 @@
 package com.ordermanagement.preparation.infra;
 
-import com.ordermanagement.preparation.domain.event.ProductEvent;
+import com.ordermanagement.preparation.domain.event.OrderReadyEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.stereotype.Component;
 
-@Component
 @RequiredArgsConstructor
-public class ProductEventPublisher {
+public class OrderReadyEventPublisher {
 
     private final KafkaTemplate<String, Object> kafkaTemplate;
 
-    private static final String TOPIC = "product.events";
+    private static final String TOPIC = "orders.events";
 
-    public void publish(ProductEvent event) {
+    public void publish(OrderReadyEvent event) {
         kafkaTemplate.send(TOPIC, event);
     }
 }

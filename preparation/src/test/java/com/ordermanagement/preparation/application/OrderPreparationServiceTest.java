@@ -1,8 +1,18 @@
 package com.ordermanagement.preparation.application;
 
 import com.ordermanagement.preparation.component.OrderCatalog;
-import com.ordermanagement.preparation.domain.model.*;
+import com.ordermanagement.preparation.domain.model.Aisle;
+import com.ordermanagement.preparation.domain.model.Location;
+import com.ordermanagement.preparation.domain.model.LockerNumber;
+import com.ordermanagement.preparation.domain.model.Order;
+import com.ordermanagement.preparation.domain.model.OrderNumber;
+import com.ordermanagement.preparation.domain.model.OrderStatus;
+import com.ordermanagement.preparation.domain.model.Product;
+import com.ordermanagement.preparation.domain.model.ProductCode;
+import com.ordermanagement.preparation.domain.model.Shelf;
+import com.ordermanagement.preparation.domain.model.StorageLevel;
 import com.ordermanagement.preparation.domain.port.OrderRepository;
+import com.ordermanagement.preparation.infra.OrderReadyEventPublisher;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -26,6 +36,9 @@ class OrderPreparationServiceTest {
 
     private OrderPreparationService service;
 
+    @Mock
+    private OrderReadyEventPublisher orderReadyEventPublisher;
+
     private Order order;
     private OrderNumber orderNumber;
     private LockerNumber locker5;
@@ -33,12 +46,11 @@ class OrderPreparationServiceTest {
 
     private Product pAmbientNotPicked;
     private Product pChilledNotPicked;
-    private Product pChilledPicked;
     private Product pFrozenNotPicked;
 
     @BeforeEach
     void setUp() {
-        service = new OrderPreparationService(orderRepository);
+        service = new OrderPreparationService(orderRepository, orderReadyEventPublisher);
 
         orderNumber = OrderNumber.from(101);
         locker5 = LockerNumber.from(5);
@@ -64,7 +76,7 @@ class OrderPreparationServiceTest {
                 .isPicked(false)
                 .build();
 
-        pChilledPicked = Product.builder()
+        Product pChilledPicked = Product.builder()
                 .productCode(ProductCode.from("C345"))
                 .productLabel("Yogurt")
                 .location(Location.of(Aisle.C, Shelf.of(3)))

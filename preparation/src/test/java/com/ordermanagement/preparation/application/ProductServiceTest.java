@@ -1,31 +1,33 @@
 package com.ordermanagement.preparation.application;
 
 import com.ordermanagement.preparation.component.ProductCatalog;
-import com.ordermanagement.preparation.domain.event.ProductEvent;
-import com.ordermanagement.preparation.domain.event.ProductLocationAssigned;
 import com.ordermanagement.preparation.domain.exception.ProductServiceException;
-import com.ordermanagement.preparation.domain.model.*;
+import com.ordermanagement.preparation.domain.model.Aisle;
+import com.ordermanagement.preparation.domain.model.Location;
+import com.ordermanagement.preparation.domain.model.Product;
+import com.ordermanagement.preparation.domain.model.ProductCode;
+import com.ordermanagement.preparation.domain.model.Shelf;
+import com.ordermanagement.preparation.domain.model.StorageLevel;
 import com.ordermanagement.preparation.domain.port.ProductRepository;
 import com.ordermanagement.preparation.infra.InMemoryProductRepository;
-import com.ordermanagement.preparation.infra.ProductEventPublisher;
+import com.ordermanagement.preparation.infra.OrderReadyEventPublisher;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
 class ProductServiceTest {
 
     private ProductRepository productRepository;
 
-    @Mock private ProductEventPublisher productEventPublisher;
+    @Mock private OrderReadyEventPublisher orderReadyEventPublisher;
 
     private ProductService service;
 
@@ -61,22 +63,13 @@ class ProductServiceTest {
         inMem.save(ProductCatalog.with(Set.of(pA, pB)));
         productRepository = inMem;
 
-        service = new ProductService(productRepository, productEventPublisher);
+        service = new ProductService(productRepository);
     }
 
     @Test
     void assignLocationToProduct_sets_location_saves_catalog_and_publishes_event() {
         Location newLocation = Location.of(Aisle.A, Shelf.of(5));
-
-        ArgumentCaptor<ProductEvent>   eventCaptor   = ArgumentCaptor.forClass(ProductEvent.class);
-
         service.assignLocationToProduct(codeA, newLocation);
-
-        verify(productEventPublisher).publish(eventCaptor.capture());
-        ProductEvent evt = eventCaptor.getValue();
-        assertThat(evt).isInstanceOf(ProductLocationAssigned.class);
-        ProductLocationAssigned pla = (ProductLocationAssigned) evt;
-        assertThat(pla.getProduct()).isEqualTo(pA);
 
         Set<Product> saved = productRepository.get().getProducts();
         assertThat(saved).contains(pA, pB);

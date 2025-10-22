@@ -104,6 +104,7 @@ ON CONFLICT (number) DO UPDATE
 
 CREATE TABLE IF NOT EXISTS withdrawal_db.orders (
                                                     order_id            BIGINT PRIMARY KEY,
+                                                    order_number        INTEGER UNIQUE NOT NULL,
                                                     total_amount        NUMERIC(10,2) NOT NULL,
                                                     ready_at            TIMESTAMP NULL,
                                                     status              TEXT NOT NULL CHECK (status IN ('PENDING','READY_TO_DELIVER','READY_TO_DELIVER','DELIVERED','CANCELLED')),
@@ -113,14 +114,15 @@ CREATE TABLE IF NOT EXISTS withdrawal_db.orders (
 );
 
 INSERT INTO withdrawal_db.orders
-(order_id, total_amount, ready_at, status, dock_number, customer_user_id, last_status_change)
+(order_id, order_number, total_amount, ready_at, status, dock_number, customer_user_id, last_status_change)
 VALUES
-    (1, 50.00, NOW() - INTERVAL '2 hour', 'READY_TO_DELIVER', 13, 7, NOW() - INTERVAL '2 hour'),
-    (2, 75.25, NOW() - INTERVAL '3 hour', 'READY_TO_DELIVER', 15, 10, NOW() - INTERVAL '3 hour'),
-    (3, 120.50, NOW() - INTERVAL '1 hour', 'PENDING', null, 42, NOW() - INTERVAL '1 hour'),
-    (4, 15.75, NOW() - INTERVAL '2 day', 'DELIVERED', null, 99, NOW() - INTERVAL '2 day')
+    (1, 165, 50.00, NOW() - INTERVAL '2 hour', 'READY_TO_DELIVER', 13, 7, NOW() - INTERVAL '2 hour'),
+    (2, 167, 75.25, NOW() - INTERVAL '3 hour', 'READY_TO_DELIVER', 15, 10, NOW() - INTERVAL '3 hour'),
+    (3, 177, 120.50, NOW() - INTERVAL '1 hour', 'PENDING', NULL, 42, NOW() - INTERVAL '1 hour'),
+    (4, 188, 15.75, NOW() - INTERVAL '2 day', 'DELIVERED', NULL, 99, NOW() - INTERVAL '2 day')
 ON CONFLICT (order_id) DO UPDATE
-    SET total_amount = EXCLUDED.total_amount,
+    SET order_number = EXCLUDED.order_number,
+        total_amount = EXCLUDED.total_amount,
         ready_at = EXCLUDED.ready_at,
         status = EXCLUDED.status,
         dock_number = EXCLUDED.dock_number,

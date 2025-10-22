@@ -8,7 +8,7 @@ import com.ordermanagement.preparation.domain.port.OrderRepository;
 import com.ordermanagement.preparation.domain.port.PreparationZoneRepository;
 import com.ordermanagement.preparation.domain.port.ProductRepository;
 import com.ordermanagement.preparation.infra.InMemoryPreparationZoneRepository;
-import com.ordermanagement.preparation.infra.ProductEventPublisher;
+import com.ordermanagement.preparation.infra.OrderReadyEventPublisher;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.context.annotation.Bean;
@@ -22,9 +22,8 @@ public class SpringTestConfig {
     private OrderRepository orderRepository;
 
     @Bean
-    public ProductService productService(ProductRepository productRepository,
-                                         ProductEventPublisher productEventPublisher) {
-        return new ProductService(productRepository, productEventPublisher);
+    public ProductService productService(ProductRepository productRepository) {
+        return new ProductService(productRepository);
     }
 
     @Bean
@@ -43,7 +42,8 @@ public class SpringTestConfig {
     }
 
     @Bean
-    public OrderPreparationService orderPreparationService(OrderRepository orderRepository) {
-        return new OrderPreparationService(orderRepository);
+    public OrderPreparationService orderPreparationService(OrderRepository orderRepository,
+                                                           OrderReadyEventPublisher orderReadyEventPublisher) {
+        return new OrderPreparationService(orderRepository, orderReadyEventPublisher);
     }
 }

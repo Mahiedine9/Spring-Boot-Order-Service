@@ -1,10 +1,13 @@
 package com.ordermanagement.preparation.application;
 
 import com.ordermanagement.preparation.component.OrderCatalog;
+import com.ordermanagement.preparation.domain.event.OrderReadyEvent;
 import com.ordermanagement.preparation.domain.model.*;
 import com.ordermanagement.preparation.domain.port.OrderRepository;
+import com.ordermanagement.preparation.infra.OrderReadyEventPublisher;
 import lombok.RequiredArgsConstructor;
 
+import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
@@ -15,6 +18,7 @@ import java.util.stream.Collectors;
 public class OrderPreparationService {
 
     private final OrderRepository orderRepository;
+    private final OrderReadyEventPublisher orderReadyEventPublisher;
 
     public List<Order> getOrdersToPrepare() {
         return orderRepository.get().getOrders().stream()
@@ -98,6 +102,13 @@ public class OrderPreparationService {
 
         if (allPicked) {
             order.setStatus(OrderStatus.READY_TO_DELIVER);
+
+            orderReadyEventPublisher.publish(
+                    OrderReadyEvent.builder()
+                            .orderNumber(order.getOrderNumber().getValue())
+                            .readyAt(LocalDateTime.now())
+                            .build()
+            );
         }
 
         saveUpdatedOrder(order, currentCatalog);

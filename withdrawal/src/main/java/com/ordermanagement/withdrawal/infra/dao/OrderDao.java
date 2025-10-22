@@ -18,6 +18,9 @@ public class OrderDao {
     @Column(name = "order_id", unique = true)
     private Long orderId;
 
+    @Column(name = "order_number", unique = true, nullable = false)
+    private Integer orderNumber;
+
     @Column(name = "total_amount", nullable = false)
     private Double totalAmount;
 

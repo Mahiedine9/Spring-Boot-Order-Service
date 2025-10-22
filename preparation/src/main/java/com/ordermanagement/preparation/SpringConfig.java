@@ -7,8 +7,7 @@ import com.ordermanagement.preparation.application.ProductService;
 import com.ordermanagement.preparation.domain.port.OrderRepository;
 import com.ordermanagement.preparation.domain.port.PreparationZoneRepository;
 import com.ordermanagement.preparation.domain.port.ProductRepository;
-import com.ordermanagement.preparation.infra.InMemoryOrderRepository;
-import com.ordermanagement.preparation.infra.ProductEventPublisher;
+import com.ordermanagement.preparation.infra.OrderReadyEventPublisher;
 import com.ordermanagement.preparation.infra.jpa.JpaOrderRepository;
 import com.ordermanagement.preparation.infra.jpa.JpaOrderRepositoryAdapter;
 import com.ordermanagement.preparation.infra.jpa.JpaPreparationZoneRepository;
@@ -25,9 +24,8 @@ import org.springframework.web.client.RestTemplate;
 @Configuration
 public class SpringConfig {
     @Bean
-    public ProductService productService(ProductRepository productRepository,
-                                         ProductEventPublisher productEventPublisher) {
-        return new ProductService(productRepository, productEventPublisher);
+    public ProductService productService(ProductRepository productRepository) {
+        return new ProductService(productRepository);
     }
 
     @Bean
@@ -60,8 +58,9 @@ public class SpringConfig {
     }
 
     @Bean
-    public OrderPreparationService preparationService(OrderRepository orderRepository) {
-        return new OrderPreparationService(orderRepository);
+    public OrderPreparationService preparationService(OrderRepository orderRepository,
+                                                      OrderReadyEventPublisher orderReadyEventPublisher) {
+        return new OrderPreparationService(orderRepository, orderReadyEventPublisher);
     }
 
     @Bean

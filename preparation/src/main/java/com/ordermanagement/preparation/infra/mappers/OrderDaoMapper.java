@@ -10,7 +10,6 @@ import com.ordermanagement.preparation.infra.dao.ProductDao;
 import lombok.RequiredArgsConstructor;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 public class OrderDaoMapper {
@@ -40,7 +39,7 @@ public class OrderDaoMapper {
         List<Product> products = orderDao.getProducts() != null
                 ? orderDao.getProducts().stream()
                 .map(productDaoMapper::toDomain)
-                .collect(Collectors.toList())
+                .toList()
                 : List.of();
 
         return Order.builder()
