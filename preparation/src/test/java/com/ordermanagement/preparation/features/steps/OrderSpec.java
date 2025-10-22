@@ -228,7 +228,7 @@ public class OrderSpec {
     @Quand("l'employé termine la préparation de la commande {int}")
     public void l_employe_termine_la_preparation_de_la_commande(int orderNumber) {
         try {
-            orderPreparationService.finalizeOrderIfComplete(OrderNumber.from(orderNumber));
+            orderPreparationService.finalizeOrderIfComplete(OrderNumber.from(orderNumber), 1L);
         } catch (Throwable e) {
             throwable = e;
         }

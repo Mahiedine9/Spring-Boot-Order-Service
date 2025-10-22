@@ -2,7 +2,8 @@ package com.ordermanagement.preparation.domain.model;
 
 public enum OrderStatus {
     PENDING,
-    READY_TO_DELIVER;
+    READY_TO_DELIVER,
+    DELIVERED;
 
     public static OrderStatus from(String value) {
 

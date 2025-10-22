@@ -1,14 +1,12 @@
 package com.ordermanagement.preparation.application;
 
 import com.ordermanagement.preparation.component.ProductCatalog;
-import com.ordermanagement.preparation.domain.event.ProductLocationAssigned;
 import com.ordermanagement.preparation.domain.exception.ProductServiceException;
 import com.ordermanagement.preparation.domain.model.Location;
 import com.ordermanagement.preparation.domain.model.Product;
 import com.ordermanagement.preparation.domain.model.ProductCode;
 import com.ordermanagement.preparation.domain.model.StorageLevel;
 import com.ordermanagement.preparation.domain.port.ProductRepository;
-import com.ordermanagement.preparation.infra.ProductEventPublisher;
 import lombok.RequiredArgsConstructor;
 
 import java.util.Objects;
@@ -19,7 +17,6 @@ import java.util.stream.Collectors;
 public class ProductService {
 
     private final ProductRepository productRepository;
-    private final ProductEventPublisher productEventPublisher;
 
     public void assignLocationToProduct(ProductCode productCode,
                                         Location productLocation) {
@@ -30,12 +27,6 @@ public class ProductService {
         product.setLocation(productLocation);
 
         updateCatalogWith(product);
-
-        productEventPublisher.publish(
-                ProductLocationAssigned.builder()
-                        .product(product)
-                        .build()
-        );
     }
 
     public void assignStorageLevelToProduct(ProductCode productCode, StorageLevel storageLevel) {

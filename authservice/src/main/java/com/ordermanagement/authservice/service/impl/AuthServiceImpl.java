@@ -38,7 +38,7 @@ public class AuthServiceImpl implements AuthService {
             Authentication authentication = new UsernamePasswordAuthenticationToken(loginForm.getLogin(), null, List.of());
             Optional<Employee> employee = employeeRepository.findByLogin(loginForm.getLogin());
             if (employee.isPresent()) {
-                return jwtService.generateToken(authentication, employee.get().getRole());
+                return jwtService.generateToken(authentication, employee.get().getRole(), employee.get().getEmployeeId());
             }
         }
         return null;
