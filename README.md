@@ -69,6 +69,10 @@ Composants et topics typiques :
 - Topic `orders.ready` : message publié par `preparation` lorsque la commande est prête.
   - Payload : `{ "orderId": 123, "readyAt": "2025-10-21T..." }`
 - `withdrawal` consomme ce topic et met à jour l'état de `orders` (`READY_TO_DELIVER`).
+- 
+- Topic `orders.delivered` : message publié par `withdrawal` lorsque la commande est livrée.
+  - Payload : `{ "orderId": 123, "deliveredAt": "2025-10-21T..." }`
+- `preparation` consomme ce topic et met à jour l'état de `orders` (`DELIVERED`).
 
 ---
 
@@ -92,19 +96,8 @@ psql -h <host> -U <user> -d <database> -f script/sql/init_schema.sql
 Le projet est conçu pour être démarré via Docker Compose :
 
 ```bash
-# Démarrer tous les services (DB, Kafka, modules) en mode détaché
+# Démarrer tous les services (DB, Kafka, modules)
 docker-compose up -d
-
-# Pour voir les logs d'un service
-docker-compose logs -f withdrawal
-```
-
-Si on souhaite lancer un service localement sans Docker Compose:
-
-```bash
-# Exemple : démarrer seulement le module withdrawal
-cd withdrawal
-mvn spring-boot:run
 ```
 
 ---
@@ -121,10 +114,7 @@ Voici quelques exemples de requêtes curl pour interagir avec les modules :
 
 ```bash
 # Exécuter les tests du module preparation
-mvn -pl preparation test
-
-# Exécuter les tests du module withdrawal
-mvn -pl withdrawal test
+mvn clean test
 ```
 
 ---
