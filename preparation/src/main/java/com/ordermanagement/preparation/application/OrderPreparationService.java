@@ -93,7 +93,7 @@ public class OrderPreparationService {
         saveUpdatedOrder(targetOrder, currentCatalog);
     }
 
-    public void finalizeOrderIfComplete(OrderNumber orderNumber) {
+    public void finalizeOrderIfComplete(OrderNumber orderNumber, Long employeeId) {
         OrderCatalog currentCatalog = orderRepository.get();
 
         Order order = currentCatalog.getOrders().stream()
@@ -109,7 +109,7 @@ public class OrderPreparationService {
             Preparation preparation = Preparation.builder()
                 .id(null)
                 .orderId(order.getOrderNumber().getValue())
-                .employeeId(null)
+                .employeeId(employeeId)
                 .prepareAt(LocalDateTime.now())
                 .build();
         

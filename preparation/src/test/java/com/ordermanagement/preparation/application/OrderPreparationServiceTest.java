@@ -149,7 +149,7 @@ class OrderPreparationServiceTest {
         pChilledNotPicked.setPicked(true);
         pFrozenNotPicked.setPicked(true);
 
-        service.finalizeOrderIfComplete(orderNumber);
+        service.finalizeOrderIfComplete(orderNumber, 1L);
 
         assertThat(order.getStatus()).isEqualTo(OrderStatus.READY_TO_DELIVER);
         ArgumentCaptor<OrderCatalog> catalogCaptor = ArgumentCaptor.forClass(OrderCatalog.class);

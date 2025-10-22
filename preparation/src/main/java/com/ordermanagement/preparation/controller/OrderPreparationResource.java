@@ -12,9 +12,12 @@ import com.ordermanagement.preparation.domain.model.StorageLevel;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -27,6 +30,8 @@ public class OrderPreparationResource {
 
     @NonNull
     private final OrderPreparationService orderPreparationService;
+
+    private final JwtDecoder jwtDecoder;
 
     @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     @GetMapping("/to-prepare")
@@ -130,7 +135,15 @@ public class OrderPreparationResource {
 
     @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     @PostMapping("/{orderNumber}/finalize")
-    public void finalizeOrderIfComplete(@PathVariable Integer orderNumber) {
-        orderPreparationService.finalizeOrderIfComplete(OrderNumber.from(orderNumber));
+    public void finalizeOrderIfComplete(@RequestHeader("Authorization") String authorizationHeader, @PathVariable Integer orderNumber) {
+
+        Long employeeId = 0L;
+        if (authorizationHeader != null) {
+                String token = authorizationHeader.replace("Bearer ", "");
+                Jwt jwt = jwtDecoder.decode(token);
+                employeeId = Long.parseLong(jwt.getClaimAsString("employeeId"));
+        }
+        
+        orderPreparationService.finalizeOrderIfComplete(OrderNumber.from(orderNumber), employeeId);
     }
 }

@@ -156,9 +156,9 @@ class OrderPreparationResourceTest {
 
     @Test
     void finalizeOrderIfComplete_shouldCallService() {
-        orderPreparationResource.finalizeOrderIfComplete(101);
+        orderPreparationResource.finalizeOrderIfComplete(null, 101);
 
-        verify(orderPreparationService).finalizeOrderIfComplete(OrderNumber.from(101));
+        verify(orderPreparationService).finalizeOrderIfComplete(OrderNumber.from(101), 0L);
         verifyNoMoreInteractions(orderPreparationService);
     }
 }
