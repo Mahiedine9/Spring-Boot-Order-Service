@@ -30,11 +30,11 @@ public class SecurityConfig {
 
     public SecurityConfig() {
         byte[] decodedKey = Base64.getDecoder().decode(STATIC_SECRET);
-        this.jwtSecretKey = new SecretKeySpec(decodedKey, 0, decodedKey.length, "HmacSHA256");;
+        this.jwtSecretKey = new SecretKeySpec(decodedKey, 0, decodedKey.length, "HmacSHA256");
     }
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http, JwtAuthenticationFilter jwtFilter) throws Exception {
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         return http
                 .csrf(AbstractHttpConfigurer::disable)
                 .headers(headers -> headers

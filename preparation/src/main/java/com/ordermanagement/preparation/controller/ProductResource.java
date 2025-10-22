@@ -1,12 +1,11 @@
 package com.ordermanagement.preparation.controller;
 
-import com.ordermanagement.preparation.application.PreparationZoneService;
 import com.ordermanagement.preparation.application.ProductService;
+import com.ordermanagement.preparation.controller.dto.AssignLocationResponse;
 import com.ordermanagement.preparation.controller.dto.AssignStorageLevelResponse;
+import com.ordermanagement.preparation.controller.dto.GetProductsResponse;
 import com.ordermanagement.preparation.controller.dto.LocationDto;
 import com.ordermanagement.preparation.controller.dto.ProductDto;
-import com.ordermanagement.preparation.controller.dto.AssignLocationResponse;
-import com.ordermanagement.preparation.controller.dto.GetProductsResponse;
 import com.ordermanagement.preparation.domain.model.Location;
 import com.ordermanagement.preparation.domain.model.ProductCode;
 import com.ordermanagement.preparation.domain.model.StorageLevel;
@@ -21,14 +20,15 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-@RequiredArgsConstructor
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/products")
 public class ProductResource {
 
     @NonNull
     private final ProductService productService;
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping
     public GetProductsResponse getProductsWithoutLocation() {
         final List<ProductDto> products = productService.findProductsWithoutLocation()
@@ -41,6 +41,7 @@ public class ProductResource {
                 .build();
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/all")
     public GetProductsResponse getAllProducts() {
         final List<ProductDto> products = productService.findAllProducts()

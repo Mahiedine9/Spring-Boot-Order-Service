@@ -16,7 +16,7 @@ public enum StorageLevel {
 
     public static StorageLevel from(String value) {
 
-        return switch (value) {
+        return switch (value.toLowerCase()) {
             case "courant", "ambient" -> AMBIENT;
             case "frais", "chilled" -> CHILLED;
             case "surgelés", "frozen" -> FROZEN;

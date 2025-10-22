@@ -1,6 +1,7 @@
 package com.ordermanagement.preparation.application;
 
 import com.ordermanagement.preparation.component.PreparationZoneCatalog;
+import com.ordermanagement.preparation.domain.exception.PreparationZoneNotFoundException;
 import com.ordermanagement.preparation.domain.model.PreparationZone;
 import com.ordermanagement.preparation.domain.model.StorageLevel;
 import com.ordermanagement.preparation.domain.port.PreparationZoneRepository;
@@ -13,7 +14,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Set;
 
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -60,16 +62,84 @@ class PreparationZoneServiceTest {
     }
 
     @Test
-    void delete_preparation_zone_saves_updated_catalog() { // TODO : reverify with endpoint
+    void delete_preparation_zone_saves_updated_catalog() {
         ArgumentCaptor<PreparationZoneCatalog> catalogArgumentCaptor = ArgumentCaptor.forClass(PreparationZoneCatalog.class);
 
-        // When
         preparationZoneService.deletePreparationZone("Zone 1");
 
-        // Then
         verify(preparationZoneRepository).save(catalogArgumentCaptor.capture());
 
         Set<PreparationZone> savedZones = catalogArgumentCaptor.getValue().getPreparationZones();
         assertThat(savedZones.stream().noneMatch(zone -> zone.getName().equals("Zone 1"))).isTrue();
+    }
+
+    @Test
+    void getPreparationZonesByStorageLevel_returns_only_ambient() {
+        Set<PreparationZone> result =
+                preparationZoneService.getPreparationZonesByStorageLevel(StorageLevel.AMBIENT);
+
+        assertThat(result.stream().map(PreparationZone::getName).toList())
+                .containsExactlyInAnyOrder("Zone 1", "Zone 4");
+    }
+
+    @Test
+    void createPreparationZone_replaces_existing_zone_with_same_name() {
+        PreparationZone updated = PreparationZone.builder()
+                .name("Zone 2")
+                .number(999)
+                .capacity(777)
+                .storageLevel(StorageLevel.FROZEN)
+                .build();
+
+        ArgumentCaptor<PreparationZoneCatalog> captor = ArgumentCaptor.forClass(PreparationZoneCatalog.class);
+
+        preparationZoneService.createPreparationZone(updated);
+
+        verify(preparationZoneRepository).save(captor.capture());
+        Set<PreparationZone> saved = captor.getValue().getPreparationZones();
+
+        assertThat(saved.stream().anyMatch(z ->
+                z.getName().equals("Zone 2")
+                        && z.getNumber().equals(999)
+                        && z.getCapacity().equals(777)
+                        && z.getStorageLevel() == StorageLevel.FROZEN
+        )).isTrue();
+    }
+
+    @Test
+    void updatePreparationZone_updates_by_number_and_saves() {
+        PreparationZone updated = PreparationZone.builder()
+                .name("Zone 2 (upd)")
+                .number(551)
+                .capacity(999)
+                .storageLevel(StorageLevel.FROZEN)
+                .build();
+
+        ArgumentCaptor<PreparationZoneCatalog> captor = ArgumentCaptor.forClass(PreparationZoneCatalog.class);
+
+        preparationZoneService.updatePreparationZone(updated);
+
+        verify(preparationZoneRepository).save(captor.capture());
+        Set<PreparationZone> saved = captor.getValue().getPreparationZones();
+
+        assertThat(saved.stream().anyMatch(z ->
+                z.getNumber().equals(551)
+                        && z.getName().equals("Zone 2 (upd)")
+                        && z.getCapacity().equals(999)
+                        && z.getStorageLevel() == StorageLevel.FROZEN
+        )).isTrue();
+    }
+
+    @Test
+    void updatePreparationZone_throws_when_number_not_found() {
+        PreparationZone unknown = PreparationZone.builder()
+                .name("Zone X")
+                .number(9999)
+                .capacity(1)
+                .storageLevel(StorageLevel.AMBIENT)
+                .build();
+
+        assertThatThrownBy(() -> preparationZoneService.updatePreparationZone(unknown))
+                .isInstanceOf(PreparationZoneNotFoundException.class);
     }
 }

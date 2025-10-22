@@ -1,10 +1,15 @@
 package com.ordermanagement.preparation.application;
 
 import com.ordermanagement.preparation.component.OrderCatalog;
+import com.ordermanagement.preparation.component.PreparationCatalog;
+import com.ordermanagement.preparation.domain.event.OrderReadyEvent;
 import com.ordermanagement.preparation.domain.model.*;
 import com.ordermanagement.preparation.domain.port.OrderRepository;
+import com.ordermanagement.preparation.domain.port.PreparationRepository;
+import com.ordermanagement.preparation.infra.OrderReadyEventPublisher;
 import lombok.RequiredArgsConstructor;
 
+import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
@@ -15,6 +20,8 @@ import java.util.stream.Collectors;
 public class OrderPreparationService {
 
     private final OrderRepository orderRepository;
+    private final OrderReadyEventPublisher orderReadyEventPublisher;
+    private final PreparationRepository preparationRepository;
 
     public List<Order> getOrdersToPrepare() {
         return orderRepository.get().getOrders().stream()
@@ -30,7 +37,6 @@ public class OrderPreparationService {
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Order not found: " + orderNumber));
 
-        // Assign locker if not already assigned
         if (targetOrder.getLockerNumber() == null || !targetOrder.getLockerNumber().equals(lockerNumber)) {
             targetOrder.setLockerNumber(lockerNumber);
         }
@@ -87,7 +93,7 @@ public class OrderPreparationService {
         saveUpdatedOrder(targetOrder, currentCatalog);
     }
 
-    public void finalizeOrderIfComplete(OrderNumber orderNumber) {
+    public void finalizeOrderIfComplete(OrderNumber orderNumber, Long employeeId) {
         OrderCatalog currentCatalog = orderRepository.get();
 
         Order order = currentCatalog.getOrders().stream()
@@ -96,8 +102,25 @@ public class OrderPreparationService {
                 .orElseThrow(() -> new IllegalArgumentException("Order not found: " + orderNumber));
 
         boolean allPicked = order.getProducts().stream().allMatch(Product::isPicked);
+
         if (allPicked) {
             order.setStatus(OrderStatus.READY_TO_DELIVER);
+
+            Preparation preparation = Preparation.builder()
+                .id(null)
+                .orderId(order.getOrderNumber().getValue())
+                .employeeId(employeeId)
+                .prepareAt(LocalDateTime.now())
+                .build();
+        
+            preparationRepository.save(PreparationCatalog.with(Set.of(preparation)));
+            
+            orderReadyEventPublisher.publish(
+                    OrderReadyEvent.builder()
+                            .orderNumber(order.getOrderNumber().getValue())
+                            .readyAt(LocalDateTime.now())
+                            .build()
+            );
         }
 
         saveUpdatedOrder(order, currentCatalog);

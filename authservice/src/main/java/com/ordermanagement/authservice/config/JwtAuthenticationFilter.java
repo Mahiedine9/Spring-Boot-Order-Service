@@ -51,7 +51,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 SecurityContextHolder.getContext().setAuthentication(authentication);
 
             } catch (JwtException e) {
-                // Token invalide → on ne met rien dans le contexte
+                // do nothing if token is invalid
             }
         }
 
