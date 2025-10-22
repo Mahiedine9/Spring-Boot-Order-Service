@@ -1,0 +1,661 @@
+{
+	"info": {
+		"_postman_id": "8b15e18c-9b1f-43b2-b47a-2d1340d2a871",
+		"name": "Withdrawal",
+		"description": "Postman collection for com.ordermanagement.withdrawal endpoints (check-in, docks, orders, delivery validation & scan).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "43017957",
+		"_collection_link": "https://restless-shadow-76629.postman.co/workspace/My-Workspace~3379dc33-d4d5-4e03-8998-59fa2cc35349/collection/49415347-8b15e18c-9b1f-43b2-b47a-2d1340d2a871?action=share&source=collection_link&creator=43017957"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Employee register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employeeName\": \"Houssam\",\n    \"login\": \"emp1\",\n    \"password\": \"toto\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Employee login withdrawal",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"login\": \"admin\",\n    \"password\": \"admin\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8082/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Check-in (Customer)",
+			"item": [
+				{
+					"name": "Customer check-in",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/checkin/{{customerNo}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"checkin",
+								"{{customerNo}}"
+							]
+						},
+						"description": "Creates a PickupTicket for a customer.\nPath var: customerNo (Long). Returns PickupTicketDto."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Docks (Admin)",
+			"item": [
+				{
+					"name": "List docks",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{adminToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/docks",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"docks"
+							]
+						},
+						"description": "List all delivery docks. Requires role ADMIN."
+					},
+					"response": []
+				},
+				{
+					"name": "Get dock by number",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{adminToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/docks/{{number}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"docks",
+								"{{number}}"
+							]
+						},
+						"description": "Get a dock by its number. Requires role ADMIN."
+					},
+					"response": []
+				},
+				{
+					"name": "Create new dock",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{adminToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"number\": 31,\n  \"coordinate\": {\n    \"x\": 23,\n    \"y\": 30\n  },\n  \"size\": {\n    \"width\": 5000,\n    \"length\": 330\n  }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/docks",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"docks"
+							]
+						},
+						"description": "Create a new dock. Requires role ADMIN.\nCreateDockRequest: {number:int, coordinate:{x:int,y:int}, size:{width:int,length:int}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Update existing dock",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{adminToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"coordinate\": {\n    \"x\": 23,\n    \"y\": 29\n  },\n  \"size\": {\n    \"width\": 10000,\n    \"length\": 300\n  },\n  \"available\": false\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/docks/{{number}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"docks",
+								"{{number}}"
+							]
+						},
+						"description": "Update dock partially/fully. Requires role ADMIN.\nUpdateDockRequest: coordinate? size? available?"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete dock",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{adminToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/docks/{{number}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"docks",
+								"{{number}}"
+							]
+						},
+						"description": "Delete a dock by number. Requires role ADMIN."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Orders (Employee)",
+			"item": [
+				{
+					"name": "List all orders",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{employeeToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/orders",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"orders"
+							]
+						},
+						"description": "List all orders; returns Set<ReadyOrderDto>."
+					},
+					"response": []
+				},
+				{
+					"name": "Get order by id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{employeeToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/orders/{{orderId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"orders",
+								"{{orderId}}"
+							]
+						},
+						"description": "Get order by its id."
+					},
+					"response": []
+				},
+				{
+					"name": "Get orders ready by customer user id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{employeeToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/orders/customer/{{customerUserId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"orders",
+								"customer",
+								"{{customerUserId}}"
+							]
+						},
+						"description": "Find order by customer user id."
+					},
+					"response": []
+				},
+				{
+					"name": "List orders waiting at dock",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{employeeToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/orders/waiting",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"orders",
+								"waiting"
+							]
+						},
+						"description": "List orders in WAITING_AT_DOCK state."
+					},
+					"response": []
+				},
+				{
+					"name": "Scan ticket barcode",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{employeeToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/delivery/scan/{{barcode}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"delivery",
+								"scan",
+								"{{barcode}}"
+							]
+						},
+						"description": "Scan a barcode and return TicketScanInfoDto."
+					},
+					"response": []
+				},
+				{
+					"name": "Update order status",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{employeeToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/orders/3/status?status=READY_TO_DELIVER",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"orders",
+								"3",
+								"status"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "READY_TO_DELIVER"
+								}
+							]
+						},
+						"description": "Update an order status via query param ?status=READY_TO_DELIVER (etc.)."
+					},
+					"response": []
+				},
+				{
+					"name": "Validate delivery",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{employeeToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/delivery/validate/{{barcode}}/{{employeeId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"delivery",
+								"validate",
+								"{{barcode}}",
+								"{{employeeId}}"
+							]
+						},
+						"description": "Validate a delivery by barcode and employee id. Returns 200 OK."
+					},
+					"response": []
+				},
+				{
+					"name": "Assign dock to order",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{employeeToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/orders/1/assign-dock/{{dockNumber}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"orders",
+								"1",
+								"assign-dock",
+								"{{dockNumber}}"
+							]
+						},
+						"description": "Assign a dock to an order. Returns 200 OK."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{adminToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8082"
+		},
+		{
+			"key": "token",
+			"value": "PASTE_JWT_HERE"
+		},
+		{
+			"key": "customerNo",
+			"value": "1001"
+		},
+		{
+			"key": "number",
+			"value": "30"
+		},
+		{
+			"key": "orderId",
+			"value": "5001"
+		},
+		{
+			"key": "dockNumber",
+			"value": "27"
+		},
+		{
+			"key": "customerUserId",
+			"value": "2001"
+		},
+		{
+			"key": "barcode",
+			"value": "PK-ABC-123456"
+		},
+		{
+			"key": "employeeId",
+			"value": "7001"
+		},
+		{
+			"key": "adminToken",
+			"value": ""
+		},
+		{
+			"key": "employeeToken",
+			"value": "",
+			"type": "default"
+		}
+	]
+}

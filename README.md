@@ -112,6 +112,17 @@ Le script d'initialisation se trouve dans `script/sql/init_schema.sql` et crée 
 
 ---
 
+## 📬 Collections Postman
+
+Le dossier `/script/postman` contient deux collections **Postman** pour tester les API des différents modules :
+
+- 🧑‍💼 `preparation.postman_collection.json` – endpoints pour la préparation de commandes
+- 📦 `withdrawal.postman_collection.json` – endpoints pour le retrait des commandes.
+
+Ces collections permettent de tester facilement les API sans avoir à écrire de code. Il suffit d'importer les fichiers dans Postman et d'exécuter les requêtes.
+
+---
+
 ## 🐳 Démarrage
 
 Le projet est conçu pour être démarré via Docker Compose :
