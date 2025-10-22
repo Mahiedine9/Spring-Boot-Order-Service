@@ -5,6 +5,7 @@ import com.ordermanagement.preparation.application.OrderPreparationService;
 import com.ordermanagement.preparation.application.PreparationZoneService;
 import com.ordermanagement.preparation.application.ProductService;
 import com.ordermanagement.preparation.domain.port.OrderRepository;
+import com.ordermanagement.preparation.domain.port.PreparationRepository;
 import com.ordermanagement.preparation.domain.port.PreparationZoneRepository;
 import com.ordermanagement.preparation.domain.port.ProductRepository;
 import com.ordermanagement.preparation.infra.InMemoryPreparationZoneRepository;
@@ -20,6 +21,9 @@ public class SpringTestConfig {
 
     @MockBean
     private OrderRepository orderRepository;
+
+    @MockBean
+    private PreparationRepository preparationRepository;
 
     @Bean
     public ProductService productService(ProductRepository productRepository) {
@@ -43,7 +47,8 @@ public class SpringTestConfig {
 
     @Bean
     public OrderPreparationService orderPreparationService(OrderRepository orderRepository,
-                                                           OrderReadyEventPublisher orderReadyEventPublisher) {
-        return new OrderPreparationService(orderRepository, orderReadyEventPublisher);
+                                                           OrderReadyEventPublisher orderReadyEventPublisher,
+                                                           PreparationRepository preparationRepository) {
+        return new OrderPreparationService(orderRepository, orderReadyEventPublisher, preparationRepository);
     }
 }

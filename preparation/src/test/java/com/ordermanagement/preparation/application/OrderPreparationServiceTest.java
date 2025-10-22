@@ -12,6 +12,7 @@ import com.ordermanagement.preparation.domain.model.ProductCode;
 import com.ordermanagement.preparation.domain.model.Shelf;
 import com.ordermanagement.preparation.domain.model.StorageLevel;
 import com.ordermanagement.preparation.domain.port.OrderRepository;
+import com.ordermanagement.preparation.domain.port.PreparationRepository;
 import com.ordermanagement.preparation.infra.OrderReadyEventPublisher;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -34,6 +35,9 @@ class OrderPreparationServiceTest {
     @Mock
     private OrderRepository orderRepository;
 
+    @Mock 
+    private PreparationRepository preparationRepository;
+
     private OrderPreparationService service;
 
     @Mock
@@ -50,7 +54,7 @@ class OrderPreparationServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new OrderPreparationService(orderRepository, orderReadyEventPublisher);
+        service = new OrderPreparationService(orderRepository, orderReadyEventPublisher, preparationRepository);
 
         orderNumber = OrderNumber.from(101);
         locker5 = LockerNumber.from(5);

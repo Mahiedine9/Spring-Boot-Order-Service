@@ -1,9 +1,11 @@
 package com.ordermanagement.preparation.application;
 
 import com.ordermanagement.preparation.component.OrderCatalog;
+import com.ordermanagement.preparation.component.PreparationCatalog;
 import com.ordermanagement.preparation.domain.event.OrderReadyEvent;
 import com.ordermanagement.preparation.domain.model.*;
 import com.ordermanagement.preparation.domain.port.OrderRepository;
+import com.ordermanagement.preparation.domain.port.PreparationRepository;
 import com.ordermanagement.preparation.infra.OrderReadyEventPublisher;
 import lombok.RequiredArgsConstructor;
 
@@ -19,6 +21,7 @@ public class OrderPreparationService {
 
     private final OrderRepository orderRepository;
     private final OrderReadyEventPublisher orderReadyEventPublisher;
+    private final PreparationRepository preparationRepository;
 
     public List<Order> getOrdersToPrepare() {
         return orderRepository.get().getOrders().stream()
@@ -103,6 +106,15 @@ public class OrderPreparationService {
         if (allPicked) {
             order.setStatus(OrderStatus.READY_TO_DELIVER);
 
+            Preparation preparation = Preparation.builder()
+                .id(null)
+                .orderId(order.getOrderNumber().getValue())
+                .employeeId(null)
+                .prepareAt(LocalDateTime.now())
+                .build();
+        
+            preparationRepository.save(PreparationCatalog.with(Set.of(preparation)));
+            
             orderReadyEventPublisher.publish(
                     OrderReadyEvent.builder()
                             .orderNumber(order.getOrderNumber().getValue())
