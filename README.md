@@ -106,7 +106,7 @@ Composants et topics typiques :
 ## 🛢 Base de données
 
 Le script d'initialisation se trouve dans `script/sql/init_schema.sql` et crée les schémas/tables :
-- `preparation_db.products`, `preparation_db.preparation_zone`
+- `preparation_db.products`, `preparation_db.preparation_zone`, `preparation_db.orders`
 - `withdrawal_db.delivery_docks`, `withdrawal_db.orders`, `withdrawal_db.clients`, `withdrawal_db.pickup_tickets`
 - `auth_db.employees`
 
